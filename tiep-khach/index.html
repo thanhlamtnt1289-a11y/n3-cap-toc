@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nói sao cho lịch sự ở quán</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hài nhẹ, gần gũi như đồng nghiệp chỉ nhau ở quầy
+   IDEA: tờ thẻ hướng dẫn dán trong bếp quán, có nhân vật bánh mì “Pan-sensei” chấm điểm
+   PICTURE: bộ thẻ lướt ngang Đừng nói (gạch đỏ) / Hãy nói (xanh), có furigana
+   COLOUR and TYPE: nền trắng, mực xanh đen, đỏ cà chua, xanh rau, vàng mù tạt; M PLUS Rounded 1c + Be Vietnam Pro
+   LAYOUT: thanh chủ đề, bộ thẻ ở giữa, chế độ “Ca làm” để chơi */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121722);--card:light-dark(#f5f6f9,#1b2232);--ink:light-dark(#1d2433,#eceff6);--mute:light-dark(#5d6679,#a2abbe);--line:light-dark(#e1e4ec,#2c3549);--red:light-dark(#d6453d,#ff7b72);--redbg:light-dark(#fdeeed,#3a1f22);--grn:light-dark(#1f8a4c,#5ed493);--grnbg:light-dark(#eaf7ef,#16301f);--mus:#f2b632}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.jp{font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;word-break:keep-all;line-break:strict}
+.c{display:inline-block}
+rt{font-size:.42em;font-weight:500;color:var(--mute)}
+.wrap{max-width:1100px;margin:auto;padding:0 max(4vw,16px)}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px "Be Vietnam Pro";cursor:pointer}
+.btn:hover{border-color:var(--ink)}.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+.muted{color:var(--mute);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:22px 0 8px}
+.hd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.hd h1{font-size:clamp(28px,4.4vw,44px);line-height:1.08;margin:0;text-wrap:balance}
+.hd p{margin:6px 0 0;color:var(--mute);max-width:60ch}
+.mascot{width:clamp(78px,12vw,112px);height:auto}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
+.modes .btn.on{background:var(--mus);border-color:var(--mus);color:#1d2433}
+.cats{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
+.cats button{flex:none;min-height:40px;padding:6px 14px;border-radius:20px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "Be Vietnam Pro";cursor:pointer;white-space:nowrap}
+.cats button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+</style>
+<header class="wrap">
+  <div class="hd">
+    <svg class="mascot" viewBox="0 0 120 110" aria-label="Pan-sensei, nhân vật bánh mì">
+      <ellipse cx="60" cy="102" rx="40" ry="6" fill="#000" opacity=".12"/>
+      <path d="M14 62c0-30 20-48 46-48s46 18 46 48c0 20-12 32-46 32S14 82 14 62z" fill="#e8a44c"/>
+      <path d="M22 60c0-24 16-38 38-38s38 14 38 38" fill="none" stroke="#f6c77e" stroke-width="5" stroke-linecap="round"/>
+      <path d="M38 30l6 10M60 24v12M82 30l-6 10" stroke="#c97d2b" stroke-width="4" stroke-linecap="round"/>
+      <rect x="18" y="66" width="84" height="10" rx="5" fill="#5db86f"/>
+      <circle cx="46" cy="54" r="5" fill="#1d2433"/><circle cx="74" cy="54" r="5" fill="#1d2433"/>
+      <circle cx="47.5" cy="52.5" r="1.6" fill="#fff"/><circle cx="75.5" cy="52.5" r="1.6" fill="#fff"/>
+      <path d="M52 62q8 7 16 0" fill="none" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="37" cy="62" r="4" fill="#f08a7e" opacity=".7"/><circle cx="83" cy="62" r="4" fill="#f08a7e" opacity=".7"/>
+      <path d="M30 40q-2-14 12-20" fill="none" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/>
+      <rect x="28" y="38" width="20" height="5" rx="2.5" fill="#1d2433" transform="rotate(-25 38 40)"/>
+    </svg>
+    <div>
+      <h1>Nói sao cho lịch sự ở quán</h1>
+      <p>Pan-sensei sưu tầm <span id="nS">59</span> câu “lỡ miệng” hay gặp ở quầy, kèm câu nói chuẩn có furigana. Xem thẻ để học, rồi chơi “Ca làm” xem khách còn quay lại không.</p>
+    </div>
+  </div>
+  <div class="modes" role="tablist">
+    <button class="btn on" data-m="the" role="tab" aria-selected="true">Thẻ học</button>
+    <button class="btn" data-m="ca" role="tab" aria-selected="false">Chơi: Ca làm hôm nay</button>
+  </div>
+</header>
+
+<style>
+.deck{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(100%,560px);scroll-snap-align:center;background:var(--card);border-radius:22px;padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:var(--mus);opacity:.18}
+.chip{align-self:flex-start;display:flex;gap:8px;align-items:center;background:var(--ink);color:var(--bg);border-radius:20px;padding:4px 12px 4px 4px;font-weight:700;font-size:14px;white-space:nowrap}
+.chip b{background:var(--mus);color:#1d2433;border-radius:14px;padding:1px 10px}
+.card h2{font-size:clamp(24px,3.6vw,32px);line-height:1.15;margin:0;text-wrap:balance;position:relative}
+.bx{border-radius:16px;padding:14px 16px;border:2px solid}
+.bx .lb{font-weight:800;font-size:13px;display:flex;gap:6px;align-items:center}
+.bx .lb i{width:20px;height:20px;border-radius:10px;display:grid;place-items:center;color:#fff;font-style:normal;font-size:12px}
+.no{background:var(--redbg);border-color:color-mix(in srgb,var(--red) 35%,transparent)}.no .lb{color:var(--red)}.no .lb i{background:var(--red)}
+.no .jp{font-size:clamp(20px,3vw,24px);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px;color:color-mix(in srgb,var(--red) 70%,var(--ink));margin:6px 0 2px}
+.no .vi{color:var(--red);font-weight:600}
+.ok{background:var(--grnbg);border-color:color-mix(in srgb,var(--grn) 40%,transparent);position:relative}.ok .lb{color:var(--grn)}.ok .lb i{background:var(--grn)}
+.ok .jp{font-size:clamp(22px,3.4vw,28px);font-weight:800;line-height:2;margin:4px 0 0}
+.ok .vi{color:var(--grn);font-weight:700}
+.ok.hid .jp,.ok.hid .vi{filter:blur(9px);user-select:none}
+.ok .rev{display:none;position:absolute;inset:40px 16px auto;justify-content:center}
+.ok.hid .rev{display:flex}
+.say{border:0;background:var(--grn);color:#fff;border-radius:18px;min-height:36px;padding:4px 14px;font:700 14px "Be Vietnam Pro";cursor:pointer;margin-top:6px}
+.tip{display:flex;gap:10px;align-items:flex-start}
+.tip i{flex:none;width:28px;height:28px;border-radius:8px;background:var(--mus);color:#1d2433;display:grid;place-items:center;font-style:normal;font-weight:800}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.got{min-height:40px;padding:4px 14px;border-radius:20px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px "Be Vietnam Pro";cursor:pointer}
+.got.on{background:var(--grn);border-color:var(--grn);color:#fff}
+.nav{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.dots{display:flex;gap:5px;flex-wrap:wrap;max-width:60%}
+.dots span{width:8px;height:8px;border-radius:4px;background:var(--line)}.dots span.on{width:24px;background:var(--ink)}.dots span.g{background:var(--grn)}
+.opt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 10px}
+.opt label{display:flex;gap:6px;align-items:center;min-height:40px;cursor:pointer}
+</style>
+<main class="wrap">
+<section id="v-the">
+  <div class="cats" id="cats"></div>
+  <div class="opt"><label><input type="checkbox" id="hide"> Che câu đúng (tự đoán trước rồi chạm để xem)</label><span class="muted" id="prog"></span></div>
+  <div class="deck" id="deck" tabindex="0" aria-label="Bộ thẻ, dùng phím trái phải để chuyển"></div>
+  <div class="nav"><button class="btn" id="prev">← Trước</button><div class="dots" id="dots"></div><button class="btn" id="next">Sau →</button></div>
+</section>
+
+<style>
+#v-ca{display:none}
+.shift{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:18px;align-items:start;margin-top:8px}
+.stage{background:var(--card);border-radius:22px;padding:clamp(18px,3vw,28px)}
+.meter{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;margin-bottom:12px}
+.meter span{white-space:nowrap}
+.cust{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.cust svg{width:72px;height:72px;flex:none}
+.bubble{background:var(--bg);border-radius:16px;padding:10px 14px;position:relative;font-weight:600}
+.choice{display:grid;gap:10px;margin-top:12px}
+.choice button{text-align:left;min-height:56px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:19px;line-height:1.8}
+.choice button:hover{border-color:var(--ink)}
+.choice button.good{border-color:var(--grn);background:var(--grnbg)}.choice button.bad{border-color:var(--red);background:var(--redbg)}
+.react{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--bg);display:none}
+.react.on{display:block}
+.side{background:var(--card);border-radius:22px;padding:18px}
+.side h3{margin:0 0 6px;font-size:18px}
+.stars{font-size:26px;letter-spacing:2px;color:var(--mus);white-space:nowrap}
+.end{text-align:center}
+.end b{font-size:clamp(28px,5vw,40px);display:block;line-height:1.1}
+@media(max-width:760px){.shift{grid-template-columns:1fr}}
+</style>
+<section id="v-ca">
+  <div class="shift">
+    <div class="stage" id="stage"></div>
+    <aside class="side">
+      <h3>Luật chơi</h3>
+      <p class="muted" style="margin-top:0">Một ca có 10 khách. Mỗi khách đến kèm một tình huống, bạn chọn câu nói. Nói chuẩn thì khách vui và cộng sao, lỡ miệng thì khách cau mày. Sai câu nào, câu đó quay lại ở ca sau để ôn.</p>
+      <h3>Kỷ lục</h3><div id="best" class="muted"></div>
+      <h3 style="margin-top:12px">Danh hiệu theo số sao</h3>
+      <ul class="muted" style="padding-left:18px;margin:4px 0">
+        <li>10 sao: 接客の神 (thần tiếp khách)</li><li>8–9 sao: 看板スタッフ (bộ mặt của quán)</li><li>5–7 sao: 新人さん (lính mới)</li><li>0–4 sao: Khách đang viết review 1 sao…</li></ul>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<style>
+footer{padding:28px 0 40px}
+</style>
+<footer class="wrap muted">Câu chữ do Pan-sensei soạn để luyện tiếp khách. Mỗi quán có quy định riêng, hãy theo hướng dẫn (マニュアル) của quán bạn.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* chunk "/" và ruby 漢字[よみ] */
+const jp=s=>s.split('/').map(c=>`<span class="c">${esc(c).replace(/([一-鿿々〇]+)\[(.+?)\]/g,'<ruby>$1<rt>$2</rt></ruby>')}</span>`).join('');
+const plain=s=>s.replace(/\[.+?\]/g,'').replace(/\//g,'');
+
+const CATS=[['all','Tất cả'],['don','Đón khách'],['goi','Gọi món'],['tien','Thanh toán'],['su','Sự cố'],['dt','Điện thoại'],['dn','Với đồng nghiệp'],['tien2','Tiễn khách']];
+/* [nhóm, tình huống, câu sai, dịch vui, câu đúng, nghĩa, mẹo] */
+const S=[
+['don','Khách vừa bước vào quán','いらっしゃい。/何人？','“Vô đi. Mấy mống?”','いらっしゃいませ。/何名様[なんめいさま]で/しょうか。','Xin chào quý khách, quý khách đi mấy người ạ?','Đếm khách dùng 何名様, không dùng 何人 như đếm người thường.'],
+['don','Hết chỗ, phải nhờ khách đợi','満席だから/待って。','“Hết ghế rồi, đứng đó chờ đi.”','申[もう]し訳[わけ]ございません。/ただいま/満席[まんせき]で/ございます。/少々[しょうしょう]/お待[ま]ち/いただけますか。','Xin lỗi quý khách, hiện quán đã kín chỗ. Quý khách đợi một chút được không ạ?','お待ちいただけますか: nhờ khách đợi một cách khiêm nhường, dưới dạng câu hỏi.'],
+['don','Dẫn khách tới bàn','あそこ/座って。','“Ra kia ngồi.”','お席[せき]へ/ご案内[あんない]/いたします。/こちらへ/どうぞ。','Tôi xin dẫn quý khách tới chỗ ngồi. Mời đi lối này ạ.','ご案内いたします là câu cửa miệng khi dẫn khách đi đâu đó.'],
+['don','Hỏi ăn tại chỗ hay mang về','ここで/食う？/持ってく？','“Ăn đây hay ôm về?”','店内[てんない]で/お召[め]し上[あ]がりですか、/お持[も]ち帰[かえ]りですか。','Quý khách dùng tại quán hay mang về ạ?','食う là từ rất suồng sã. Với khách luôn dùng 召し上がる.'],
+['goi','Hỏi khách chọn món chưa','で、/何に/すんの？','“Rồi, ăn gì nói lẹ.”','ご注文[ちゅうもん]は/お決[き]まり/でしょうか。','Quý khách đã chọn món chưa ạ?','でしょうか mềm và lịch sự hơn ですか.'],
+['goi','Hỏi khách chọn loại bánh','パン/どれ？/早く。','“Bánh nào? Lẹ lên.”','パンは/どちらに/なさいますか。','Quý khách chọn loại bánh nào ạ?','なさる là tôn kính ngữ của する. どちら lịch sự hơn どれ.'],
+['goi','Hỏi rau muốn thêm hay bớt','野菜、/全部/入れちゃうね。','“Rau nhét hết nha.”','お野菜[やさい]は/いかが/なさいますか。/抜[ぬ]きたい/ものは/ございますか。','Rau quý khách muốn thế nào ạ? Có loại nào muốn bỏ ra không ạ?','いかがなさいますか dùng để hỏi ý khách, câu nào cũng hợp.'],
+['goi','Khách hỏi mà mình không biết','知らないっす。','“Hông biết á.”','確認[かくにん]/いたしますので、/少々[しょうしょう]/お待[ま]ち/ください。','Tôi xin kiểm tra lại, quý khách vui lòng đợi một chút ạ.','Đừng bao giờ nói 知らない với khách. Hãy nói sẽ kiểm tra.'],
+['goi','Món khách gọi đã hết','それ、/もう/ないよ。','“Món đó hết sạch rồi.”','申[もう]し訳[わけ]ございません。/あいにく/品切[しなぎ]れで/ございます。','Thành thật xin lỗi, món này hiện đã hết ạ.','あいにく = thật không may, làm câu báo tin xấu nhẹ đi.'],
+['goi','Hỏi khách có cần túi không','袋/いる？','“Túi lấy hông?”','袋[ふくろ]は/ご利用[りよう]に/なりますか。','Quý khách có dùng túi không ạ?','ご利用になる là tôn kính ngữ của 利用する.'],
+['goi','Đọc lại đơn cho khách','えーと、/たぶん/これで/OK。','“Ờm… chắc vậy là được.”','ご注文[ちゅうもん]を/確認[かくにん]/いたします。','Tôi xin đọc lại đơn của quý khách ạ.','Đọc lại từng món rồi kết thúc bằng 以上でよろしいでしょうか.'],
+['tien','Báo tổng tiền','890円に/なります。','“Sẽ… biến thành 890 yên (biến hình à?)”','890円[えん]で/ございます。','Của quý khách là 890 yên ạ.','になります là “バイト敬語” sai, nghe như món đồ đang biến hình. Hãy nói でございます.'],
+['tien','Nhận tiền của khách','1000円から/お預かり/します。','“Nhận TỪ 1000 yên (rồi tới đâu?)”','1000円[えん]/お預[あず]かり/いたします。','Tôi xin nhận 1000 yên ạ.','Không thêm から. Chỉ cần: số tiền + お預かりいたします.'],
+['tien','Trả tiền thừa','110円の/お返しに/なります。','“Tiền thừa đang hóa thân thành 110 yên…”','110円[えん]の/お釣[つ]りで/ございます。','Tiền thừa của quý khách là 110 yên ạ.','Lại là になります. Đổi thành でございます.'],
+['tien','Hỏi cách thanh toán','カード？/現金？/どっち？','“Quẹt thẻ hay tiền mặt, chọn lẹ.”','お支払[しはら]いは/いかが/なさいますか。','Quý khách muốn thanh toán bằng cách nào ạ?','Hỏi mở, để khách tự chọn: thẻ, tiền mặt hay mã QR.'],
+['tien','Thẻ của khách không dùng được','このカード、/ダメっすね。','“Thẻ này toang rồi.”','恐[おそ]れ入[い]りますが、/こちらの/カードは/ご利用[りよう]/いただけない/ようです。','Xin lỗi quý khách, có vẻ thẻ này không sử dụng được ạ.','ようです làm câu mềm đi, không đổ lỗi cho khách.'],
+['tien','Hỏi khách gọi đủ món chưa','以上で/よろしかった/でしょうか。','“Như vậy là… đã từng được chưa?”','以上[いじょう]で/よろしい/でしょうか。','Như vậy là đủ chưa ạ?','Dùng thì quá khứ よろしかった ở đây là sai. Chuyện đang diễn ra thì dùng よろしい.'],
+['su','Lỡ làm đổ nước lên khách','あ、/やべ。','“Á, toang.”','大変[たいへん]/失礼[しつれい]/いたしました。/お召[め]し物[もの]は/大丈夫[だいじょうぶ]/でしょうか。','Thành thật xin lỗi quý khách. Quần áo của quý khách có sao không ạ?','お召し物 = quần áo (tôn kính). Xin lỗi trước, hỏi han sau.'],
+['su','Khách phàn nàn đợi lâu','混んでるから/仕方ないです。','“Đông thì ráng chịu.”','大変[たいへん]/お待[ま]たせして/申[もう]し訳[わけ]/ございません。','Thành thật xin lỗi vì đã để quý khách đợi lâu.','Đừng giải thích lý do trước. Xin lỗi trước đã.'],
+['su','Mang nhầm món cho khách','あ、間違えた。/じゃあ/これで/いい？','“Lộn rồi, ăn đỡ món này nha?”','申[もう]し訳[わけ]ございません。/すぐに/お取[と]り替[か]え/いたします。','Thành thật xin lỗi, tôi sẽ đổi lại ngay ạ.','お取り替えいたします: khiêm nhường ngữ dạng お＋Vます＋いたす.'],
+['su','Việc vượt quyền, phải gọi quản lý','わかんないんで、/店長/呼びます。','“Hổng biết, kêu sếp ra.”','責任者[せきにんしゃ]を/呼[よ]んで/まいりますので、/少々[しょうしょう]/お待[ま]ち/ください。','Tôi xin đi gọi người phụ trách, quý khách vui lòng đợi một chút ạ.','まいる là khiêm nhường ngữ của 行く/来る. Nói 責任者 nghe chuyên nghiệp hơn 店長.'],
+['su','Khách để quên đồ','忘れ物！/おーい！','“Ê! Bỏ quên đồ kìa!”','お客様[きゃくさま]、/お忘[わす]れ物[もの]で/ございます。','Thưa quý khách, quý khách để quên đồ ạ.','Gọi お客様 thay cho “おーい”.'],
+['su','Khách hỏi nhà vệ sinh','便所？/奥。','“Chỗ ỉa hả? Trong kia.”','お手洗[てあら]いは/奥[おく]の/右手[みぎて]に/ございます。','Nhà vệ sinh ở phía trong, bên tay phải ạ.','お手洗い là cách nói đẹp. 便所 nghe rất thô.'],
+['dt','Nhấc máy điện thoại của quán','もしもし、/誰？','“Alo, ai đó?”','お電話[でんわ]/ありがとう/ございます。/〇〇店[てん]で/ございます。','Cảm ơn quý khách đã gọi điện. Đây là cửa hàng 〇〇 ạ.','Điện thoại công việc thì không mở đầu bằng もしもし.'],
+['dt','Nghe điện thoại không rõ','え？/聞こえないん/だけど。','“Hả? Nói lớn lên coi.”','恐[おそ]れ入[い]りますが、/お電話[でんわ]が/少々[しょうしょう]/遠[とお]い/ようです。','Xin lỗi, hình như đường dây hơi nhỏ ạ.','Câu kinh điển: đổ cho “điện thoại ở xa”, không đổ cho giọng khách.'],
+['dt','Hỏi tên khách đặt chỗ','名前は？','“Tên gì?”','恐[おそ]れ入[い]りますが、/お名前[なまえ]を/伺[うかが]っても/よろしい/でしょうか。','Xin phép cho tôi hỏi tên quý khách được không ạ?','伺う là khiêm nhường ngữ của 聞く.'],
+['dt','Khách gọi tìm cửa hàng trưởng đang vắng','店長さんは/今/いらっしゃいません。','“Ngài cửa hàng trưởng hiện không có mặt” (tâng sếp trước mặt khách)','店長[てんちょう]の/田中[たなか]は、/ただいま/外出[がいしゅつ]して/おります。','Cửa hàng trưởng Tanaka hiện đang ra ngoài ạ.','Nói với người ngoài về người phía mình: bỏ さん, dùng khiêm nhường ngữ おります.'],
+['dn','Gọi xin nghỉ vì ốm','今日、/無理っす。/休みます。','“Nay hông nổi, nghỉ nha.”','申[もう]し訳[わけ]ございません。/体調[たいちょう]が/悪[わる]いため、/本日[ほんじつ]は/お休[やす]みを/いただけない/でしょうか。','Xin lỗi, hôm nay tôi không được khỏe, cho tôi xin nghỉ được không ạ?','お休みをいただく: xin nghỉ một cách khiêm tốn. Gọi càng sớm càng tốt.'],
+['dn','Nhờ đồng nghiệp đổi ca','シフト/変わって。','“Đổi ca cho tui coi.”','来週[らいしゅう]の/土曜日[どようび]の/シフトを/代[か]わって/いただけない/でしょうか。','Bạn có thể đổi ca thứ Bảy tuần sau với tôi được không?','Thay người khác dùng chữ 代わる, không phải 変わる. Đề N3 rất hay bẫy chỗ này.'],
+['dn','Báo sắp đến trễ','ちょっと/遅れるわ。','“Trễ xíu nha.”','申[もう]し訳[わけ]ございません。/電車[でんしゃ]が/遅[おく]れて/おりまして、/10分[じゅっぷん]ほど/遅[おく]れます。','Xin lỗi, tàu bị trễ nên tôi sẽ đến muộn khoảng 10 phút.','Nói rõ lý do và số phút. Báo trước giờ vào ca.'],
+['dn','Rời quầy một chút','トイレ/行ってくる。','“Đi đái cái.”','少々[しょうしょう]/外[はず]します。/お願[ねが]い/できますか。','Tôi rời quầy một chút, nhờ bạn trông giúp được không?','Không cần nói đi đâu. 外す = tạm rời khỏi chỗ.'],
+['dn','Hết ca, về trước đồng nghiệp','じゃ、/帰るね。','“Tui dzề.”','お先[さき]に/失礼[しつれい]/します。','Tôi xin phép về trước.','Người ở lại sẽ đáp: お疲れ様でした.'],
+['tien2','Tiễn khách ra về','ありがとね〜','“Cảm ơn nha bồ.”','ありがとう/ございました。/またの/お越[こ]しを/お待[ま]ちして/おります。','Cảm ơn quý khách. Rất mong quý khách lại ghé.','お越し = tôn kính của 来ること. お待ちしております là khiêm nhường ngữ.']
+].map((x,i)=>({i,c:x[0],t:x[1],b:x[2],bv:x[3],g:x[4],gv:x[5],n:x[6]}));
+const CN=Object.fromEntries(CATS);
+let cat='all',list=S,idx=0,got=new Set(store.get('qGot',[]));
+
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+const cardH=(s,n,tot)=>`<article class="card" data-i="${s.i}">
+  <div class="chip"><b>${String(n).padStart(2,'0')}/${String(tot).padStart(2,'0')}</b>${esc(CN[s.c])}</div>
+  <h2>${esc(s.t)}</h2>
+  <div class="bx no"><div class="lb"><i>✕</i>ĐỪNG NÓI</div><div class="jp">${jp(s.b)}</div><div class="vi">${esc(s.bv)}</div></div>
+  <div class="bx ok${$('#hide').checked?' hid':''}"><div class="lb"><i>✓</i>HÃY NÓI</div><div class="jp">${jp(s.g)}</div><div class="vi">${esc(s.gv)}</div><button class="say" data-say="${esc(plain(s.g))}">▶ Nghe</button><div class="rev"><button class="btn pri">Chạm để xem câu đúng</button></div></div>
+  <div class="tip"><i>!</i><div>${esc(s.n)}</div></div>
+  <div class="foot"><button class="got${got.has(s.i)?' on':''}" data-got="${s.i}">${got.has(s.i)?'Đã thuộc':'Đánh dấu đã thuộc'}</button></div>
+</article>`;
+const render=()=>{list=cat==='all'?S:S.filter(s=>s.c===cat);idx=0;$('#deck').innerHTML=list.map((s,k)=>cardH(s,k+1,list.length)).join('');$('#deck').scrollLeft=0;dots();prog()};
+const dots=()=>{$('#dots').innerHTML=list.map((s,k)=>`<span class="${k===idx?'on':''} ${got.has(s.i)&&k!==idx?'g':''}"></span>`).join('')};
+const prog=()=>{$('#prog').textContent=`Đã thuộc ${got.size}/${S.length} câu`};
+const go=k=>{idx=Math.max(0,Math.min(list.length-1,k));const el=$('#deck').children[idx];if(el)el.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});dots()};
+$('#cats').innerHTML=CATS.map(c=>`<button data-c="${c[0]}" class="${c[0]===cat?'on':''}">${c[1]}</button>`).join('');
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;[...$('#cats').children].forEach(x=>x.classList.toggle('on',x===b));render()});
+$('#prev').addEventListener('click',()=>go(idx-1));$('#next').addEventListener('click',()=>go(idx+1));
+$('#deck').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(idx+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(idx-1)}});
+let st;$('#deck').addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const d=$('#deck'),w=d.children[0]?.offsetWidth+16||1;const k=Math.round(d.scrollLeft/w);if(k!==idx){idx=k;dots()}},80)});
+$('#deck').addEventListener('click',e=>{const s=e.target.closest('.say');if(s){say(s.dataset.say);return}
+  const r=e.target.closest('.ok.hid');if(r){r.classList.remove('hid');return}
+  const g=e.target.closest('.got');if(g){const i=+g.dataset.got;got.has(i)?got.delete(i):got.add(i);store.set('qGot',[...got]);g.classList.toggle('on',got.has(i));g.textContent=got.has(i)?'Đã thuộc':'Đánh dấu đã thuộc';dots();prog()}});
+$('#hide').addEventListener('change',()=>document.querySelectorAll('#deck .ok').forEach(o=>o.classList.toggle('hid',$('#hide').checked)));
+render();
+
+/* ===== Ca làm ===== */
+const face=m=>{const mouth=m>0?'M24 44q12 10 24 0':m<0?'M24 48q12-9 24 0':'M26 46h20',brow=m<0?'<path d="M20 24l10 4M52 24l-10 4" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/>':'';
+  return`<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="32" fill="${m<0?'#f4a29a':m>0?'#ffd77a':'#f3dcb8'}"/><circle cx="26" cy="32" r="4" fill="#1d2433"/><circle cx="46" cy="32" r="4" fill="#1d2433"/>${brow}<path d="${mouth}" fill="none" stroke="#1d2433" stroke-width="3.5" stroke-linecap="round"/></svg>`};
+const NAMES=['Ông chú đi làm về','Cô sinh viên vội vàng','Bà cụ dễ thương','Anh nhân viên văn phòng','Khách du lịch hơi lạc','Cặp đôi đang hẹn hò','Bác tài xế taxi','Mẹ dắt hai đứa nhỏ','Khách quen ngày nào cũng tới','Chú khó tính đeo kính'];
+const GOOD=['Khách gật gù: 「いい店だね」 (quán dễ thương ghê).','Khách mỉm cười, hứa tuần sau quay lại.','Khách ghi nhận: thái độ 5 sao.','Khách quay sang khen bạn với người đi cùng.','Pan-sensei giơ ngón cái: đúng chuẩn sách.'];
+const BAD=['Khách nhíu mày, rút điện thoại ra viết review 1 sao…','Khách im lặng 3 giây. Không khí đông đá.','Đồng nghiệp đứng sau lấy tay che mặt.','Cửa hàng trưởng đứng xa nghe thấy, ho nhẹ một tiếng.','Khách hỏi lại: 「え？」 với ánh mắt khó hiểu.'];
+let C={};
+const pickQ=(sw)=>{const miss=store.get('qMiss',[]),pool=shuf(sw?S.filter(s=>s.c==='sw'):S);const first=shuf(pool.filter(s=>miss.includes(s.i))).slice(0,4);return[...first,...pool.filter(s=>!first.includes(s))].slice(0,10)};
+const startShift=(sw)=>{C={sw,q:pickQ(sw),k:0,stars:0,names:shuf(NAMES),done:false};drawQ()};
+const drawQ=()=>{const s=C.q[C.k];C.done=false;const opts=shuf([{t:s.g,ok:1},{t:s.b,ok:0}]);C.opts=opts;
+  $('#stage').innerHTML=`<div class="meter"><span>Khách ${C.k+1}/10</span><span class="stars">${'★'.repeat(C.stars)}${'☆'.repeat(10-C.stars)}</span></div>
+  <div class="cust" id="cu">${face(0)}<div><b>${esc(C.names[C.k])}</b><div class="bubble">Tình huống: ${esc(s.t)}</div></div></div>
+  <b>Bạn sẽ nói…</b><div class="choice">${opts.map((o,j)=>`<button class="jp" data-j="${j}">${jp(o.t)}</button>`).join('')}</div>
+  <div class="react" id="re"></div>`};
+const best=()=>{const b=store.get('qBest',null);$('#best').textContent=b===null?'Chưa chơi ca nào.':`${b}/10 sao`};
+const title=n=>n>=10?'接客の神 (thần tiếp khách)':n>=8?'看板スタッフ (bộ mặt của quán)':n>=5?'新人さん (lính mới)':'Khách đang viết review 1 sao…';
+$('#stage').addEventListener('click',e=>{
+  if(e.target.closest('#nx')){C.k++;if(C.k<10)drawQ();else{const b=store.get('qBest',null);if(b===null||C.stars>b)store.set('qBest',C.stars);best();
+    $('#stage').innerHTML=`<div class="end">${face(C.stars>=7?1:C.stars>=5?0:-1).replace('<svg','<svg style="width:96px;height:96px"')}<b>${C.stars}/10 sao</b><p>Danh hiệu: <b style="font-size:20px;display:inline">${esc(title(C.stars))}</b></p><p class="muted">Những câu bạn chọn sai sẽ xuất hiện lại ở ca sau.</p><button class="btn pri" id="again">Vào ca mới</button></div>`}return}
+  if(e.target.closest('#again')){startShift(C.sw);return}
+  const sy=e.target.closest('.say');if(sy){say(sy.dataset.say);return}
+  const b=e.target.closest('.choice button');if(!b||C.done)return;C.done=true;const s=C.q[C.k],ok=C.opts[+b.dataset.j].ok;
+  const miss=new Set(store.get('qMiss',[]));if(ok){C.stars++;miss.delete(s.i)}else miss.add(s.i);store.set('qMiss',[...miss]);
+  [...document.querySelectorAll('#stage .choice button')].forEach((x,j)=>{if(C.opts[j].ok)x.classList.add('good');else if(x===b)x.classList.add('bad')});
+  $('#cu').firstElementChild.outerHTML=face(ok?1:-1);
+  $('#re').innerHTML=`<b>${esc((ok?GOOD:BAD)[Math.random()*5|0])}</b><p style="margin:6px 0">${ok?'':`Câu đúng: <span class="jp">${jp(s.g)}</span><br>`}${esc(s.gv)}</p><p class="muted" style="margin:0">Mẹo: ${esc(s.n)}</p><p style="margin:8px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="say" data-say="${esc(plain(s.g))}">▶ Nghe câu đúng</button><button class="btn pri" id="nx">${C.k<9?'Khách tiếp theo →':'Kết thúc ca'}</button></p>`;
+  $('#re').classList.add('on');document.querySelector('.meter .stars').textContent='★'.repeat(C.stars)+'☆'.repeat(10-C.stars)});
+best();
+
+
+$('#nS').textContent=S.length;
+/* ===== Đổi chế độ ===== */
+const mode=m=>{document.querySelectorAll('.modes .btn').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});$('#v-the').style.display=m==='the'?'block':'none';$('#v-ca').style.display=m==='ca'?'block':'none';if(m==='ca'&&!C.q)startShift();if(location.hash.slice(1)!==m)history.replaceState(null,'','#'+m)};
+document.querySelector('.modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)mode(b.dataset.m)});
+const fromHash=()=>{const h=location.hash.slice(1);mode(h==='ca'?'ca':'the')};addEventListener('hashchange',fromHash);fromHash();
+}
+</script>
+</body>
+</html>
