@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>N3 cấp tốc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif+JP:wght@500;700&family=Noto+Sans+JP:wght@400;700&family=Klee+One:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: thầy luyện thi nghiêm túc, gọn gàng, thực dụng
+   IDEA: tờ phiếu trả lời マークシート + con dấu 朱 của giám khảo
+   PICTURE: bảng đếm ngược ngày thi với 3 phần thi như các ô tô màu
+   COLOUR and TYPE: giấy trắng, mực chàm 藍, dấu son 朱; Be Vietnam Pro + Noto Serif JP
+   LAYOUT: thanh tab ngang, mỗi tab một công cụ dùng được ngay */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--card:light-dark(#f3f5fa,#182033);--line:light-dark(#d9deea,#2a3550);--ink:light-dark(#1b2540,#e8ecf5);--mute:light-dark(#5b6684,#9aa6c2);--ai:light-dark(#22346e,#8fa8f0);--shu:light-dark(#c8352a,#ff7a6b);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.jp,.c{font-family:"Noto Sans JP",sans-serif;word-break:keep-all;line-break:strict}
+.c{display:inline-block}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:auto}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h3{font-size:18px;margin:22px 0 8px}
+button,input,select{font:inherit;color:inherit}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer}
+.btn:hover{border-color:var(--ai)}.btn.pri{background:var(--ai);color:var(--bg);border-color:var(--ai)}
+:focus-visible{outline:3px solid var(--shu);outline-offset:2px}
+.muted{color:var(--mute);font-size:14px}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--ai);color:#fff}
+.top .band{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.top h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 10px}
+.top p{margin:0;opacity:.9;max-width:56ch}
+.sheet{background:#fff;color:#1b2540;border-radius:14px;padding:20px;box-shadow:0 12px 0 rgba(0,0,0,.18)}
+.cd{display:flex;align-items:baseline;gap:10px}
+.cd b{font-size:clamp(56px,9vw,84px);line-height:1;color:#c8352a;font-family:"Noto Serif JP",serif}
+.cd input{border:1px solid #d9deea;border-radius:8px;padding:6px 8px;font-size:16px;min-height:44px}
+.parts{display:grid;gap:8px;margin-top:14px}
+.part{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;font-size:14px}
+.bub{display:flex;gap:5px;grid-column:1/-1}
+.bub i{flex:1;height:12px;border-radius:6px;border:1.5px solid #22346e}
+.bub i.f{background:#22346e}
+@media(max-width:760px){.top .band{grid-template-columns:1fr}}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .scroll{display:flex;gap:4px;padding:6px max(4vw,12px);max-width:1240px;margin:auto}
+nav.tabs a{flex:none;padding:10px 14px;border-radius:10px;text-decoration:none;color:var(--mute);font-weight:600;white-space:nowrap}
+nav.tabs a.on{background:var(--card);color:var(--ai)}
+nav.tabs a.p{color:var(--shu)}
+.probtn{flex:none;margin-left:auto;min-height:40px;padding:6px 14px;border-radius:20px;border:1.5px solid var(--shu);background:var(--bg);color:var(--shu);font-weight:800;cursor:pointer;white-space:nowrap}
+body.pro .probtn{background:var(--shu);color:#fff}
+body:not(.pro) .pro-only{display:none!important}
+.xp{margin:4px 0 14px;padding:12px;border-radius:12px;background:#eef1f8}
+.xpt{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.xpt b{color:#22346e;font-size:20px}.xpt .jp{font-weight:700}
+.xpt .stk{margin-left:auto;color:#c8352a;font-weight:800;white-space:nowrap}
+.xpb{height:10px;border-radius:5px;background:#d9deea;overflow:hidden;margin:6px 0}.xpb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22346e,#c8352a);transition:width .5s}
+.snd{border:0;background:none;color:#22346e;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;min-height:32px;padding:0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,40px);opacity:0;z-index:30;background:var(--ai);color:var(--bg);padding:10px 18px;border-radius:24px;font-weight:700;transition:.25s;pointer-events:none;white-space:nowrap;max-width:92vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}#toast.bad{background:var(--shu);color:#fff}#toast.lv{background:#e9b949;color:#1b2540}
+.story{border-left:4px solid #e9b949;background:color-mix(in srgb,#e9b949 14%,transparent);padding:8px 12px;border-radius:0 10px 10px 0;margin:10px 0}
+</style>
+<header class="top"><div class="band">
+  <div>
+    <h1>N3 cấp tốc: Hán tự, kính ngữ, ngữ cảnh</h1>
+    <p>Học Hán tự qua âm Hán Việt, đoán âm On theo quy luật, ôn ngữ pháp bằng câu điền chỗ trống và luyện kính ngữ dùng được ở cửa hàng. Tiến độ thẻ nhớ lưu trên trình duyệt này.</p>
+  </div>
+  <div class="sheet">
+    <div class="cd"><b id="days">–</b><span>ngày đến kỳ thi</span></div>
+    <label class="muted" for="exd">Ngày thi (JLPT 12/2026 là CN 6/12):</label>
+    <input type="date" id="exd" value="2026-12-06">
+    <div class="xp"><div class="xpt"><b id="lvN">Lv 1</b><span class="jp" id="lvT"></span><span class="stk" id="stk"></span></div><div class="xpb"><i id="xpBar"></i></div><div class="muted" id="xpTxt" style="color:#5b6684"></div><button class="snd" id="snd">Âm thanh: bật</button></div>
+    <div class="parts" id="parts"></div>
+  </div>
+</div></header>
+<nav class="tabs"><div class="scroll" id="nav"></div></nav>
+
+<style>
+.view{display:none}.view.on{display:block}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.box{background:var(--card);border-radius:14px;padding:18px}
+.box ul{margin:6px 0 0;padding-left:20px}.box li{margin:4px 0}
+.day{border-left:4px solid var(--shu);padding-left:14px}
+.day b{color:var(--shu)}
+</style>
+<main>
+<section class="view band" id="v-lo-trinh">
+  <h2>Lộ trình 3 ngày trước kỳ thi</h2>
+  <div class="grid2">
+    <div class="box day"><b>Hôm nay, 3/12: Chữ và từ</b><ul>
+      <li>Đọc 13 quy luật Hán Việt sang âm On (tab “Mẹo Hán Việt”)</li>
+      <li>Thẻ nhớ Hán tự: 2 lượt, mỗi lượt 20 thẻ</li>
+      <li>Chơi “Đoán âm On” 30 câu, ghi lại chữ sai</li></ul></div>
+    <div class="box day"><b>Thứ Sáu, 4/12: Ngữ pháp và đọc hiểu</b><ul>
+      <li>41 mẫu ngữ pháp: bật chế độ “Che đáp án”, tự đoán trước khi xem</li>
+      <li>Tab “Học như LLM”: làm hết 16 câu, đọc phần giải thích manh mối</li>
+      <li>Đọc 2 bài 読解 trong sách và luôn đọc câu hỏi trước</li></ul></div>
+    <div class="box day"><b>Thứ Bảy, 5/12: Thi thử và nghỉ</b><ul>
+      <li>Làm 2 đề “Thi thử” có bấm giờ, chỉ ôn lại câu sai</li>
+      <li>Nghe 聴解 30 phút (đề mẫu trên jlpt.jp)</li>
+      <li>Tối: chuẩn bị đồ, ngủ sớm và không học thêm chữ mới</li></ul></div>
+    <div class="box"><b>Ngày thi, CN 6/12</b><ul>
+      <li>Mang 受験票, ảnh dán sẵn, bút chì HB, tẩy, đồng hồ thường (không dùng đồng hồ thông minh)</li>
+      <li>Điện thoại tắt nguồn hẳn, không chỉ để im lặng</li>
+      <li>Không để trống câu nào vì sai không bị trừ điểm</li>
+      <li>Phần 文法・読解: ngữ pháp tối đa 25 phút, còn lại để đọc hiểu</li></ul></div>
+  </div>
+  <h3>Cấu trúc đề N3 và điểm đỗ</h3>
+  <div class="scroll"><table class="tbl stack">
+    <thead><tr><th>Phần thi</th><th>Thời gian</th><th>Thang điểm</th><th>Điểm liệt</th></tr></thead>
+    <tbody>
+    <tr><td>言語知識（文字・語彙）</td><td>30 phút</td><td rowspan="2">言語知識 0–60</td><td rowspan="2">19</td></tr>
+    <tr><td>言語知識（文法）・読解</td><td>70 phút</td></tr>
+    <tr><td>(trong đó) 読解</td><td></td><td>0–60</td><td>19</td></tr>
+    <tr><td>聴解</td><td>40 phút</td><td>0–60</td><td>19</td></tr>
+    <tr><td><b>Tổng</b></td><td>140 phút</td><td>180</td><td><b>Đỗ: ≥ 95</b></td></tr>
+    </tbody></table></div>
+  <p class="muted">Nếu đợt 12/2026 chưa kịp, hãy đổi ngày thi ở ô phía trên sang đợt tháng 7/2027 (thường là Chủ nhật đầu tháng 7, xem ngày chính thức trên jlpt.jp). App sẽ tự đếm lại.</p>
+</section>
+
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:13px;color:var(--mute);font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 16px}
+.tools input[type=search]{flex:1 1 220px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);font-size:16px}
+.kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.kc{background:var(--card);border:1.5px solid transparent;border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;min-height:44px}
+.kc:hover,.kc.sel{border-color:var(--ai)}
+.kc .k{font:700 34px/1.1 "Noto Serif JP",serif}
+.kc .h{font-size:12px;font-weight:600;color:var(--shu);white-space:nowrap}
+.kc .lv{display:flex;gap:2px;justify-content:center;margin-top:4px}.kc .lv i{width:6px;height:6px;border-radius:3px;background:var(--line)}.kc .lv i.f{background:var(--ok)}
+.kwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:18px;align-items:start}
+.kd{position:sticky;top:64px;background:var(--card);border-radius:14px;padding:20px}
+.kd .big{font:700 96px/1 "Noto Serif JP",serif;color:var(--ai)}
+.kd .hv{font-size:22px;font-weight:800;color:var(--shu)}
+.kd dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:12px 0}.kd dt{color:var(--mute);font-size:14px}
+.ex{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
+.ex span{white-space:nowrap}
+.voc{list-style:none;padding:0;margin:6px 0;display:grid;gap:6px}
+.voc li{display:grid;grid-template-columns:36px auto auto minmax(0,1fr);gap:4px 10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}
+.vw{font-size:19px;font-weight:700;white-space:nowrap}.vr{color:var(--mute);white-space:nowrap}.vh{color:var(--shu);font-size:13px;white-space:nowrap}
+.say{width:32px;height:32px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ai);cursor:pointer;font-size:12px;align-self:center}
+@media(max-width:420px){.voc li{grid-template-columns:36px minmax(0,1fr)}.vr,.vm{grid-column:2}}
+.wp{position:relative;width:240px;max-width:100%;aspect-ratio:1;border:2px solid var(--shu);border-radius:6px;background:linear-gradient(to right,transparent calc(50% - .5px),color-mix(in srgb,var(--shu) 35%,transparent) calc(50% - .5px) calc(50% + .5px),transparent 0),linear-gradient(to bottom,transparent calc(50% - .5px),color-mix(in srgb,var(--shu) 35%,transparent) calc(50% - .5px) calc(50% + .5px),transparent 0),var(--bg)}
+.wpg{position:absolute;inset:0;display:grid;place-items:center;font:600 190px/1 "Klee One","Noto Serif JP",serif;color:var(--ink);opacity:.16;pointer-events:none}
+.wp canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+@media(max-width:860px){.kwrap{grid-template-columns:1fr}.kd{position:static;order:-1}}
+</style>
+<section class="view band" id="v-han-tu">
+  <h2>148 Hán tự N3 kèm âm Hán Việt</h2>
+  <div class="tools">
+    <input type="search" id="kq" placeholder="Tìm: 経, kinh, kinh tế, けい…" aria-label="Tìm Hán tự">
+    <select id="kf" class="btn" aria-label="Lọc"><option value="all">Tất cả</option><option value="due">Cần ôn</option><option value="new">Chưa học</option><option value="ok">Đã thuộc</option></select>
+    <button class="btn pri" id="fcStart">Ôn thẻ nhớ (20 thẻ)</button>
+  </div>
+  <div class="kwrap"><div class="kg" id="kg"></div><aside class="kd" id="kd"></aside></div>
+</section>
+
+<style>
+.fc{position:fixed;inset:0;background:rgba(10,15,30,.6);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.fc.on{display:flex}
+.fcb{background:var(--bg);border-radius:18px;padding:24px;width:min(460px,100%);text-align:center}
+.fcb .big{font:700 110px/1.1 "Noto Serif JP",serif;color:var(--ai)}
+.fcb .row{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+</style>
+<div class="fc" id="fc" role="dialog" aria-modal="true" aria-label="Thẻ nhớ"><div class="fcb" id="fcb"></div></div>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.rule{background:var(--card);border-radius:12px;padding:14px}
+.rule .f{font-weight:800}.rule .to{font-family:"Noto Sans JP";color:var(--shu);font-weight:700}
+.rule .eg{margin-top:6px;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 12px}.rule .eg span{white-space:nowrap}
+.game{background:var(--card);border-radius:14px;padding:20px;margin-top:20px}
+.q{font:700 64px/1.1 "Noto Serif JP",serif;color:var(--ai)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:12px}
+.opts .btn{font-family:"Noto Sans JP","Be Vietnam Pro";font-size:17px}
+.opts .btn.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}
+.opts .btn.bad{border-color:var(--shu);background:color-mix(in srgb,var(--shu) 12%,var(--bg))}
+.fb{margin-top:12px;min-height:24px}
+</style>
+<section class="view band" id="v-han-viet">
+  <h2>Mẹo Hán Việt: đoán âm On từ âm Hán Việt</h2>
+  <p>Âm On (音読み) và âm Hán Việt cùng bắt nguồn từ tiếng Hán trung cổ, nên giữa hai bên có quy luật khá đều. Biết âm Hán Việt là bạn đoán đúng phần lớn âm On. Thanh điệu (sắc, huyền…) không ảnh hưởng gì.</p>
+  <h3>Quy luật phần vần (cuối âm)</h3><div class="rules" id="rEnd"></div>
+  <h3>Quy luật phụ âm đầu</h3><div class="rules" id="rHead"></div>
+  <h3>Mẹo bộ phận chỉ âm (形声文字)</h3>
+  <p class="muted">Các chữ có chung một bộ phận chỉ âm thường đọc giống nhau. Học một chữ gốc là mở khóa được cả nhóm.</p>
+  <div class="rules" id="rFam"></div>
+  <div class="game">
+    <b>Trò chơi: Đoán âm On</b> <span class="muted" id="gScore"></span>
+    <div class="q jp" id="gQ"></div><div id="gHv" class="muted"></div>
+    <div class="opts" id="gO"></div><div class="fb" id="gF"></div>
+    <button class="btn" id="gN">Câu tiếp</button>
+  </div>
+</section>
+
+<style>
+.gl{display:grid;gap:10px}
+.gi{background:var(--card);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:4px 18px}
+.gi .g{font:700 18px "Noto Sans JP";color:var(--ai)}
+.gi .s{font-size:18px;line-height:1.9}
+.gi .s b{color:var(--shu)}
+.gi .blank{display:inline-block;min-width:4em;border-bottom:2px solid var(--shu);cursor:pointer;color:transparent}
+.gi .blank.show{color:var(--shu);font-weight:700}
+@media(max-width:600px){.gi{grid-template-columns:1fr}}
+</style>
+<section class="view band" id="v-ngu-phap">
+  <h2>41 mẫu ngữ pháp N3 hay ra đề</h2>
+  <div class="tools"><input type="search" id="gq" placeholder="Tìm mẫu hoặc nghĩa…" aria-label="Tìm ngữ pháp">
+    <label class="btn"><input type="checkbox" id="gHide"> Che đáp án (bấm vào chỗ trống để xem)</label></div>
+  <div class="gl" id="gl"></div>
+</section>
+
+<style>
+.kgo td:nth-child(n+2){font-family:"Noto Sans JP"}
+.ph{display:grid;gap:8px}
+.ph div{background:var(--card);border-radius:10px;padding:10px 14px}
+.ph .jp{font-size:17px}
+.warn{border-left:4px solid var(--shu);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0;margin-top:10px}
+</style>
+<section class="view band" id="v-kinh-ngu">
+  <h2>Kính ngữ (敬語): tôn kính, khiêm nhường, lịch sự</h2>
+  <div class="grid2">
+    <div class="box"><b>尊敬語 Tôn kính</b><br>Nâng hành động của <b>người khác</b> (khách, cấp trên).<br><span class="jp">お＋Vます＋になる ・ V（ら）れる ・ お＋Vます＋ください</span></div>
+    <div class="box"><b>謙譲語 Khiêm nhường</b><br>Hạ hành động của <b>mình / phía mình</b>.<br><span class="jp">お/ご＋Vます＋する（いたす）・ Vさせていただく</span></div>
+    <div class="box"><b>丁寧語 Lịch sự</b><br>Làm câu trang trọng, không xét ai làm.<br><span class="jp">です→でございます ・ いい→よろしい ・ ある→ございます</span></div>
+  </div>
+  <h3>Động từ kính ngữ đặc biệt (phải thuộc lòng)</h3>
+  <div class="scroll"><table class="tbl stack kgo"><thead><tr><th>Nghĩa</th><th>Thường</th><th>尊敬語</th><th>謙譲語</th></tr></thead><tbody id="kgt"></tbody></table></div>
+  <h3>Câu kính ngữ dùng ở quầy cửa hàng / nhà hàng</h3>
+  <div class="ph" id="kph"></div>
+  <div class="pro-only">
+    <h3>Pro: quy tắc trong / ngoài (内と外)</h3>
+    <div class="grid2">
+      <div class="box"><b>Nói với người ngoài về người phía mình</b><br>Dùng <b>khiêm nhường</b>, kể cả khi đó là cấp trên của mình, và bỏ さん.<br><span class="jpc">✕ 店長の田中さんは|いらっしゃいません。</span><br><span class="jpc">○ 店長の田中は|ただいま|外出して|おります。</span></div>
+      <div class="box"><b>Lỗi kính ngữ kép (二重敬語)</b><br>Không chồng hai lớp tôn kính lên nhau.<br><span class="jp">✕ おっしゃられる → ○ おっしゃる</span><br><span class="jp">✕ ご覧になられる → ○ ご覧になる</span><br><span class="jp">✕ お伺いいたします (kép, nhưng nhiều người vẫn dùng)</span></div>
+      <div class="box"><b>Thứ tự suy nghĩ khi làm bài kính ngữ</b><ol style="margin:6px 0 0;padding-left:20px"><li>Ai là người làm hành động?</li><li>Người đó thuộc phía “trên/ngoài” hay phía “mình”?</li><li>Phía trên/ngoài → 尊敬語, phía mình → 謙譲語</li></ol></div>
+    </div>
+    <div class="game"><b>Luyện kính ngữ theo tình huống</b><div id="qKd"></div></div>
+  </div>
+  <div class="warn"><b>Lỗi “バイト敬語” nên tránh:</b> 「1000円<u>から</u>お預かりします」→ nói 「1000円お預かりします」; 「こちら<u>になります</u>」→ 「こちらでございます」; 「よろしかったでしょうか」→ 「よろしいでしょうか」. Đề N3 và người Nhật lớn tuổi đều coi các câu này là chưa chuẩn.</div>
+</section>
+
+<style>
+.llm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.llm .box b{color:var(--ai)}
+.cx{background:var(--card);border-radius:14px;padding:20px;margin-top:20px}
+.cx .s{font-size:22px;line-height:2}
+.cx .s .c{padding:0 3px;border-radius:6px;transition:background .3s}
+.cx .s .c.att{background:color-mix(in srgb,var(--shu) 22%,transparent)}
+.cx .s .mask{border-bottom:3px solid var(--shu);min-width:3.5em;text-align:center}
+.steps{counter-reset:s;display:grid;gap:8px;padding:0;list-style:none}
+.steps li{background:var(--card);border-radius:10px;padding:10px 14px 10px 48px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:10px;width:24px;height:24px;border-radius:12px;background:var(--ai);color:var(--bg);text-align:center;font-weight:800;font-size:14px;line-height:24px}
+</style>
+<section class="view band" id="v-ngu-canh">
+  <h2>Học như một mô hình ngôn ngữ lớn: đoán từ tiếp theo từ ngữ cảnh</h2>
+  <p>Mô hình ngôn ngữ không học từ điển. Nó đọc hàng tỷ câu, che từ tiếp theo, đoán, rồi tự sửa khi đoán sai. Bạn có thể dùng đúng cơ chế đó cho tiếng Nhật:</p>
+  <div class="llm">
+    <div class="box"><b>Dự đoán từ tiếp theo → Cloze</b><br>Đừng học 「約束」 riêng lẻ. Hãy học 「約束を｜守る」, che 守る đi rồi tự đoán.</div>
+    <div class="box"><b>Attention → Nhìn manh mối</b><br>Trước khi chọn đáp án, khoanh từ quyết định nghĩa: trợ từ を/に, chủ ngữ là ai (khách hay mình), vế sau khẳng định hay phủ định.</div>
+    <div class="box"><b>Token → Bộ phận + Hán Việt</b><br>Mô hình tách 経済 thành 経＋済. Bạn tách thành KINH＋TẾ, nên gặp 経験 hay 返済 là đoán được ngay.</div>
+    <div class="box"><b>Embedding → Học theo cụm</b><br>Từ gần nghĩa thì “nằm gần nhau”. Học thành cặp và họ từ: 増加↔減少, 成功↔失敗, 勝つ↔負ける.</div>
+    <div class="box"><b>Loss → Sai thì ôn sớm</b><br>Thẻ bấm “Chưa nhớ” sẽ quay lại ngay hôm sau, thẻ “Nhớ” thì giãn dần 1→2→4→7→15 ngày.</div>
+    <div class="box"><b>Fine-tune → Ngữ liệu của chính bạn</b><br>Câu ở chỗ làm (quầy, ca làm, giao hàng) bạn đọc hằng ngày là dữ liệu tốt nhất. Mỗi ngày chép 3 câu thật vào sổ rồi che từ khóa.</div>
+  </div>
+  <h3>Quy trình 5 bước mỗi ngày (20 phút)</h3>
+  <ol class="steps">
+    <li><b>Nạp:</b> đọc to 10 câu có từ mới, nhìn cả câu chứ không nhìn từ lẻ</li>
+    <li><b>Che:</b> che từ khóa hoặc mẫu ngữ pháp</li>
+    <li><b>Đoán:</b> nói to đáp án trước khi xem, kể cả khi không chắc</li>
+    <li><b>Đối chiếu:</b> đúng thì giãn lịch ôn, sai thì ghi lại manh mối mình đã bỏ qua</li>
+    <li><b>Tạo câu:</b> tự viết 1 câu mới với từ đó (tự sinh đầu ra như mô hình)</li>
+  </ol>
+  <div class="cx">
+    <b>Luyện: chọn “token” tiếp theo</b> <span class="muted" id="cScore"></span>
+    <p class="muted">Sau khi chọn, phần tô đỏ là các từ mà “attention” cần nhìn vào để chọn đúng.</p>
+    <div class="s jp" id="cS"></div>
+    <div class="opts" id="cO"></div><div class="fb" id="cF"></div>
+    <button class="btn" id="cN">Câu tiếp</button>
+  </div>
+</section>
+
+<style>
+.ex-h{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.timer{font:800 28px "Be Vietnam Pro";color:var(--shu);white-space:nowrap}
+.mq{background:var(--card);border-radius:14px;padding:16px;margin-top:12px}
+.mq .qt{font-size:15px;color:var(--mute)}
+.mq .qs{font-size:22px;margin:6px 0}
+.res{font-size:20px;margin-top:16px}
+</style>
+<section class="view band" id="v-thi-thu">
+  <div class="ex-h"><h2>Thi thử nhanh: 20 câu, 20 phút</h2><span class="timer" id="tm">20:00</span></div>
+  <p class="muted">Đề trộn: cách đọc từ, âm Hán Việt, ngữ pháp điền chỗ trống và kính ngữ. Mỗi lần bấm sẽ ra một đề mới.</p>
+  <button class="btn pri" id="mStart">Bắt đầu đề mới</button>
+  <button class="btn pri pro-only" id="mPro" style="background:var(--shu);border-color:var(--shu)">Đề Pro: 30 câu, 30 phút</button>
+  <div id="mBody"></div>
+</section>
+
+<style>
+.qp{font-size:22px;line-height:1.9;margin:6px 0}
+.qp small{display:block;font-size:14px;color:var(--mute);line-height:1.5}
+.pair{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px}
+.pair div{background:var(--card);border-radius:10px;padding:10px 12px}
+.pair .jp{font-size:17px;font-weight:700}
+.vs{display:grid;gap:12px}
+.vs .box h4{margin:0 0 6px;font-size:17px;color:var(--ai)}
+.vs .jp{font-size:16px}
+.cf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.cf .box .ks{font:700 30px "Noto Serif JP",serif;color:var(--ai);letter-spacing:.1em}
+.passage{background:var(--card);border-radius:14px;padding:18px;font-size:18px;line-height:2}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) auto;gap:10px;align-items:center}
+.bar .t{height:14px;border-radius:7px;background:var(--line);overflow:hidden}.bar .t i{display:block;height:100%;background:var(--ok)}
+.bar .t i.lo{background:var(--shu)}
+.bar span{white-space:nowrap;font-size:14px}
+@media(max-width:600px){.bar{grid-template-columns:1fr auto}.bar .t{grid-column:1/-1;grid-row:2}}
+</style>
+
+<style>
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;align-items:start}
+.gbox{background:var(--card);border-radius:16px;padding:16px}
+.ghead{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ghead span{white-space:nowrap;font-weight:700}
+.rain{position:relative;height:380px;border-radius:12px;overflow:hidden;background:linear-gradient(#22346e,#3b4f94);touch-action:manipulation}
+.rk{position:absolute;top:0;width:64px;height:64px;margin-left:-32px;border-radius:14px;display:grid;place-items:center;font:700 38px "Noto Serif JP",serif;color:#1b2540;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.rk.tg{outline:4px solid #e9b949}
+.rk.pop{transition:scale .2s,opacity .2s;scale:1.6;opacity:0}
+.rain .floor{position:absolute;left:0;right:0;bottom:0;height:6px;background:#c8352a}
+.ov{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff;background:rgba(15,20,32,.6);padding:16px;gap:10px}
+.ov b{font-size:28px}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mc{aspect-ratio:1;border-radius:12px;border:0;background:var(--ai);color:transparent;font:700 clamp(15px,3.6vw,30px) "Noto Serif JP","Be Vietnam Pro",serif;cursor:pointer;transition:transform .2s,background .2s}
+.mc.up{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ai)}
+.mc.hv{font-family:"Be Vietnam Pro";font-size:clamp(12px,2.4vw,16px)}
+.mc.ok{background:color-mix(in srgb,var(--ok) 20%,var(--bg));color:var(--ok);box-shadow:none;cursor:default}
+</style>
+<section class="view band" id="v-tro-choi">
+  <h2>Trò chơi: vừa chơi vừa thuộc chữ</h2>
+  <p>Mỗi câu đúng ở bất kỳ phần nào trong app đều được cộng điểm kinh nghiệm (XP). Trả lời đúng liên tiếp sẽ có combo và được cộng thêm. Mục tiêu mỗi ngày là 100 XP để giữ chuỗi ngày học.</p>
+  <div class="games">
+    <div class="gbox">
+      <div class="ghead"><b>Mưa chữ Hán</b><span id="rInfo">Mạng: 3 · Điểm: 0</span></div>
+      <div class="rain" id="rain"><div class="floor"></div><div class="ov" id="rOv"><b>Mưa chữ Hán</b><span>Chữ rơi xuống, hãy chọn đúng âm Hán Việt của chữ có viền vàng trước khi nó chạm đất. Chữ rơi càng lúc càng nhanh.</span><button class="btn pri" id="rGo" style="justify-self:center">Bắt đầu</button></div></div>
+      <div class="opts" id="rO"></div><div class="fb" id="rF"></div>
+    </div>
+    <div class="gbox">
+      <div class="ghead"><b>Lật thẻ ghép cặp</b><span id="mInfo">0 giây</span></div>
+      <p class="muted" style="margin-top:0">Lật 2 thẻ: một chữ Hán và đúng âm Hán Việt của nó. Ghép hết 8 cặp càng nhanh càng tốt.</p>
+      <div class="mm" id="mm"></div>
+      <div class="fb" id="mF"></div>
+      <button class="btn" id="mmNew">Ván mới</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.mpw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:16px;align-items:start}
+.mpbox{background:var(--card);border-radius:16px;padding:10px}
+#mmapF{position:relative;height:520px}#mmapF>svg{position:absolute;inset:0;width:100%;height:100%}
+#mmap .ed{stroke-width:2;fill:none}
+#mmap .ed.w{stroke:var(--ai);opacity:.45}#mmap .ed.a,#mmap .ed.aw{stroke:var(--shu);stroke-dasharray:6 5}#mmap .ed.t{stroke:#d59a1c}#mmap .ed.o{stroke:#2a8a8a;stroke-dasharray:2 4}#mmap .ed.k{stroke:var(--ai);opacity:.3}
+#mmap .nd{cursor:pointer}#mmap .nd:focus{outline:none}#mmap .nd:focus-visible circle,#mmap .nd:focus-visible rect{stroke:var(--shu);stroke-width:4}
+#mmap circle,#mmap rect{fill:var(--bg);stroke:var(--ai);stroke-width:2}
+#mmap .c0 circle{fill:var(--ai)}#mmap .c0 .kt{fill:var(--bg)}
+#mmap .a circle,#mmap .aw rect{stroke:var(--shu)}#mmap .t circle{stroke:#d59a1c}#mmap .o circle{stroke:#2a8a8a}
+#mmap .kt{font-family:"Noto Serif JP",serif;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+#mmap .wt{font-family:"Noto Sans JP",sans-serif;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central;font-size:15px}
+#mmap .lb{font-size:11px;font-weight:700;fill:var(--mute);text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:4px}
+#mmap .lb.hv{fill:var(--shu)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:6px 4px}
+.lg i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:4px}
+.trail{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:8px 0}
+.trail button{min-height:36px;padding:2px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font:700 18px "Noto Serif JP",serif;cursor:pointer}
+.trail span{color:var(--mute)}
+#mpInfo .big{font:700 64px/1 "Noto Serif JP",serif;color:var(--ai)}
+#mpInfo .hv{font-size:20px;font-weight:800;color:var(--shu)}
+.slots{display:flex;gap:8px;margin:10px 0}.slots span{width:56px;height:56px;border-radius:12px;border:2px dashed var(--line);display:grid;place-items:center;font:700 32px "Noto Serif JP",serif;color:var(--ai)}
+.pal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:340px}.pal .btn{font:700 26px "Noto Serif JP",serif;min-height:56px}
+.flip{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.flip .box div{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.flip .jp{font-size:20px;font-weight:700}
+@media(max-width:860px){.mpw{grid-template-columns:1fr}#mmapF{height:440px}}
+</style>
+<section class="view band" id="v-so-do">
+  <h2>Sơ đồ chữ: đi từ chữ này sang chữ khác</h2>
+  <p>Mỗi chữ Hán là một nút trong mạng lưới, giống như cách mô hình ngôn ngữ nối các token. Bấm vào <b>chữ Hán</b> để đi tiếp sang chữ đó, bấm vào <b>từ</b> để xem cách ghép âm Hán Việt. Mỗi chữ khám phá lần đầu được +2 XP.</p>
+  <div class="tools">
+    <input type="search" id="mpQ" placeholder="Nhảy tới chữ: 経, kinh, tăng…" aria-label="Chọn chữ trung tâm">
+    <button class="btn" id="mpRand">Chữ ngẫu nhiên</button>
+  </div>
+  <div class="trail" id="mpTrail"></div>
+  <div class="mpw">
+    <div class="mpbox">
+      <div class="lg"><span><i style="border-color:var(--ai)"></i>từ chứa chữ</span><span><i style="border-color:var(--shu);border-top-style:dashed"></i>trái nghĩa</span><span><i style="border-color:#d59a1c"></i>cùng chủ đề</span><span><i style="border-color:#2a8a8a;border-top-style:dotted"></i>cùng âm On</span></div>
+      <div class="fig" id="mmapF"><svg id="mmap" role="img" aria-label="Sơ đồ liên kết chữ Hán"></svg></div>
+    </div>
+    <aside class="box" id="mpInfo"></aside>
+  </div>
+
+  <div class="game"><b>Phòng thí nghiệm ghép chữ</b> <span class="muted" id="labSc"></span>
+    <p class="muted" style="margin:4px 0 0">Đọc âm Hán Việt rồi chọn đúng các chữ Hán theo thứ tự để ghép thành từ tiếng Nhật.</p>
+    <div class="qp" id="labQ"></div><div class="slots" id="labS"></div><div class="pal" id="labP"></div><div class="fb" id="labF"></div>
+    <button class="btn" id="labN">Từ khác</button>
+  </div>
+
+  <h3>Đảo chữ là đổi nghĩa</h3>
+  <p class="muted">Cùng hai chữ nhưng đổi thứ tự thì nghĩa hoàn toàn khác. Chú ý bẫy 階段: âm Hán Việt là “giai đoạn” nhưng nghĩa lại là <b>cầu thang</b>.</p>
+  <div class="flip" id="flipL"></div>
+  <h3>Tiếng Việt nói ngược thứ tự</h3>
+  <p class="muted">Nhiều từ Hán Việt mà tiếng Việt đảo vị trí hai chữ so với tiếng Nhật. Biết điều này thì tránh được lỗi chọn sai chữ trong bài.</p>
+  <div class="flip" id="revL"></div>
+
+  <h3>Mẹo cho não “thêm nếp nhăn”</h3>
+  <p class="muted">Học không làm não có thêm nếp nhăn thật. Thứ tăng lên là các kết nối giữa các tế bào thần kinh, và những kỹ thuật dưới đây giúp tạo kết nối nhanh nhất.</p>
+  <div class="llm">
+    <div class="box"><b>Tự nhớ lại thay vì đọc lại</b><br>Tự nhớ lại đáp án mạnh hơn hẳn đọc lại nhiều lần. Hãy dùng thẻ nhớ, che đáp án và đoán trước.</div>
+    <div class="box"><b>Liên tưởng thành mạng lưới</b><br>Mỗi chữ mới hãy nối với ít nhất 3 thứ: một từ ghép, một chữ trái nghĩa và một câu chuyện. Sơ đồ phía trên làm đúng việc này.</div>
+    <div class="box"><b>Học trộn</b><br>Trộn Hán tự, ngữ pháp và kính ngữ trong cùng một buổi. Lúc đầu thấy khó hơn nhưng nhớ lâu hơn học riêng từng loại. Đề Pro được làm theo cách trộn này.</div>
+    <div class="box"><b>Hình và chữ đi cùng nhau</b><br>Câu chuyện nhớ chữ cộng với tự vẽ chữ bằng ngón tay lên bàn. Não lưu cả hình lẫn lời nên có hai đường để nhớ lại.</div>
+    <div class="box"><b>Cung điện ký ức ở chỗ làm</b><br>Gắn chữ vào vị trí quen thuộc ở chỗ làm: lò nướng = 焼, tủ lạnh = 冷, quầy thu ngân = 払 và 税込, cửa ra vào = 案内. Mỗi lần đi qua, gọi tên chữ trong đầu.</div>
+    <div class="box"><b>Giải thích cho người khác</b><br>Giải thích một mẫu ngữ pháp bằng tiếng Việt cho người khác trong 1 phút. Chỗ nào bị vấp chính là chỗ bạn chưa hiểu.</div>
+    <div class="box"><b>Câu chuyện về chính mình</b><br>Đặt câu với từ mới về đời mình, ví dụ 「来月、家を建てることにした」. Thông tin liên quan đến bản thân được não ưu tiên nhớ.</div>
+    <div class="box"><b>Ngủ đủ trước ngày thi</b><br>Trí nhớ được củng cố trong lúc ngủ. Thức khuya học thêm đêm thứ Bảy thì mất nhiều hơn được.</div>
+  </div>
+</section>
+
+<section class="view band" id="v-bien-am">
+  <h2>Pro: biến âm khi ghép chữ (đọc đúng từ ghép)</h2>
+  <p>Đề 文字・語彙 hay gài bẫy ở chỗ này: biết âm On của từng chữ rồi mà ghép lại vẫn đọc sai. Chỉ cần nắm 5 quy luật dưới đây.</p>
+  <div class="rules">
+    <div class="rule"><span class="f">1. Âm ngắt (促音化)</span><div class="muted">Âm trước kết thúc bằng ク・キ・ツ・チ, âm sau bắt đầu bằng hàng カ・サ・タ・ハ → biến thành っ</div><div class="eg jp"><span>学＋校 → がっこう</span><span>結＋果 → けっか</span><span>出＋席 → しゅっせき</span></div></div>
+    <div class="rule"><span class="f">2. ハ → パ (bán trọc)</span><div class="muted">Hàng ハ đứng sau っ hoặc ン thường thành パ・ピ・プ・ペ・ポ</div><div class="eg jp"><span>失敗 しっぱい</span><span>発表 はっぴょう</span><span>心配 しんぱい</span><span>散歩 さんぽ</span></div></div>
+    <div class="rule"><span class="f">3. Âm đục (連濁)</span><div class="muted">Âm Kun đứng thứ hai thường bị đục hóa: か→が, た→だ, ひ→び</div><div class="eg jp"><span>手紙 てがみ</span><span>人々 ひとびと</span><span>本棚 ほんだな</span></div></div>
+    <div class="rule"><span class="f">4. Đổi nguyên âm</span><div class="muted">Một số âm Kun đổi e → a khi đứng đầu từ ghép</div><div class="eg jp"><span>雨 あめ → 雨傘 あまがさ</span><span>船 ふね → 船便 ふなびん</span><span>酒 さけ → 酒屋 さかや</span></div></div>
+    <div class="rule"><span class="f">5. Chọn On hay Kun</span><div class="muted">Chữ đứng một mình có okurigana → Kun. Ghép 2 chữ Hán → thường On. Ngoại lệ: 重箱読み (On+Kun) và 湯桶読み (Kun+On)</div><div class="eg jp"><span>番組 ばんぐみ</span><span>台所 だいどころ</span><span>手本 てほん</span><span>見本 みほん</span></div></div>
+    <div class="rule"><span class="f">6. Đọc đặc biệt (熟字訓)</span><div class="muted">Đọc cả từ, không ghép theo từng chữ được, nên phải thuộc lòng</div><div class="eg jp"><span>今日 きょう</span><span>大人 おとな</span><span>果物 くだもの</span><span>上手 じょうず</span><span>下手 へた</span><span>土産 みやげ</span><span>眼鏡 めがね</span><span>景色 けしき</span></div></div>
+  </div>
+  <div class="game"><b>Luyện: ghép âm cho đúng</b><div id="qBa"></div></div>
+</section>
+
+<section class="view band" id="v-tu-tha">
+  <h2>Pro: tự động từ và tha động từ (自動詞・他動詞)</h2>
+  <p>Năm nào đề N3 cũng có. Cách nhận ra nhanh: <b>が + tự động từ</b> (sự việc tự xảy ra), <b>を + tha động từ</b> (có người tác động).</p>
+  <div class="rules">
+    <div class="rule"><span class="f">〜aる ↔ 〜eる</span><div class="eg jp"><span>決まる／決める</span><span>始まる／始める</span><span>上がる／上げる</span></div></div>
+    <div class="rule"><span class="f">〜える ↔ 〜やす</span><div class="eg jp"><span>増える／増やす</span><span>冷える／冷やす</span></div></div>
+    <div class="rule"><span class="f">〜う ↔ 〜える</span><div class="eg jp"><span>届く／届ける</span><span>続く／続ける</span><span>開く／開ける</span></div></div>
+    <div class="rule"><span class="f">〜れる ↔ 〜る・す</span><div class="eg jp"><span>壊れる／壊す</span><span>割れる／割る</span><span>売れる／売る</span></div></div>
+    <div class="rule"><span class="f">〜iる ↔ 〜おす</span><div class="eg jp"><span>落ちる／落とす</span><span>起きる／起こす</span></div></div>
+    <div class="rule"><span class="f">Mẹo vàng</span><div class="muted">Động từ kết thúc bằng 〜す gần như chắc chắn là tha động từ. Ghép thêm 〜ている/〜てある: <span class="jp">ドアが開いている</span> (trạng thái) ／ <span class="jp">ドアが開けてある</span> (có người đã mở sẵn).</div></div>
+  </div>
+  <h3>28 cặp hay ra đề</h3><div class="pair" id="jtList"></div>
+  <div class="game"><b>Luyện: chọn đúng theo trợ từ が／を</b><div id="qJt"></div></div>
+</section>
+
+<section class="view band" id="v-phan-biet">
+  <h2>Pro: phân biệt những thứ dễ nhầm</h2>
+  <h3>Mẫu ngữ pháp dễ nhầm</h3><div class="vs" id="vsG"></div>
+  <h3>Chữ Hán giống mặt: nhìn bộ thủ và âm Hán Việt</h3><div class="cf" id="cfK"></div>
+  <h3>Từ đồng âm: âm Hán Việt giúp phân biệt</h3>
+  <p class="muted">Tiếng Nhật đọc giống hệt nhau, nhưng âm Hán Việt lại khác. Đây là lợi thế lớn của người Việt.</p>
+  <div class="pair" id="hmList"></div>
+  <div class="game"><b>Luyện: chọn đúng chữ Hán theo ngữ cảnh</b><div id="qHm"></div></div>
+</section>
+
+<section class="view band" id="v-doc-hieu">
+  <h2>Pro: đọc hiểu (読解) và từ nối</h2>
+  <div class="grid2">
+    <div class="box"><b>Chiến thuật làm bài</b><ul>
+      <li>Đọc câu hỏi trước, rồi mới đọc bài</li>
+      <li>Câu hỏi 「筆者の言いたいことは？」 → đáp án thường ở đoạn cuối, sau つまり／〜のではないだろうか</li>
+      <li>Câu hỏi 「〜とあるが、なぜか」 → tìm から／ため／なぜなら gần chỗ gạch chân</li>
+      <li>Câu hỏi về それ／これ → đọc câu ngay trước đó</li>
+      <li>Bài thông báo (情報検索): khoanh ngày, giờ, giá và các từ ただし／〜以外</li></ul></div>
+    <div class="box"><b>Từ nối quyết định hướng của đoạn văn</b><div class="scroll"><table class="tbl" id="cnT"></table></div></div>
+  </div>
+  <div class="game"><b>Luyện từ nối</b><div id="qCn"></div></div>
+  <div id="psg"></div>
+</section>
+
+<section class="view band" id="v-diem-yeu">
+  <h2>Pro: bảng điểm yếu của bạn</h2>
+  <p class="muted">Mọi câu bạn làm trong app (trò chơi, luyện tập, thi thử) đều được thống kê ở đây. Phần thanh đỏ (dưới 70%) là phần cần ưu tiên ôn trước kỳ thi.</p>
+  <div class="bars" id="bars"></div>
+  <h3>Hán tự bạn đang quên</h3><div class="kg" id="weakK"></div>
+  <p><button class="btn" id="stReset">Xóa thống kê</button></p>
+</section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})
+</script>
+<style>
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ===== DATA: Hán tự  chữ|HV|On|Kun|nghĩa|từ:đọc:nghĩa;... ===== */
+const K=`政|CHÍNH|セイ・ショウ|まつりごと|chính trị|政治:せいじ:chính trị
+治|TRỊ|ジ・チ|なお-る・おさ-める|cai trị, chữa|治療:ちりょう:điều trị;治る:なおる:khỏi bệnh
+経|KINH|ケイ|へ-る|trải qua, kinh|経済:けいざい:kinh tế;経験:けいけん:kinh nghiệm
+済|TẾ|サイ|す-む|xong, cứu tế|済む:すむ:xong;返済:へんさい:trả nợ
+議|NGHỊ|ギ||bàn bạc|会議:かいぎ:cuộc họp
+党|ĐẢNG|トウ||đảng|政党:せいとう:chính đảng
+選|TUYỂN|セン|えら-ぶ|chọn|選ぶ:えらぶ:chọn;選手:せんしゅ:tuyển thủ
+挙|CỬ|キョ|あ-げる|nêu, cử|選挙:せんきょ:bầu cử
+法|PHÁP|ホウ||phép, luật|方法:ほうほう:phương pháp
+律|LUẬT|リツ||luật|法律:ほうりつ:pháp luật
+権|QUYỀN|ケン||quyền|権利:けんり:quyền lợi
+利|LỢI|リ|き-く|lợi|便利:べんり:tiện lợi;利用:りよう:sử dụng
+務|VỤ|ム|つと-める|nhiệm vụ|事務:じむ:văn phòng;勤務:きんむ:làm việc
+資|TƯ|シ||vốn, tư liệu|資料:しりょう:tài liệu
+料|LIỆU|リョウ||vật liệu, phí|料金:りょうきん:tiền phí;材料:ざいりょう:nguyên liệu
+費|PHÍ|ヒ|つい-やす|chi phí|費用:ひよう:chi phí;交通費:こうつうひ:tiền đi lại
+給|CẤP|キュウ||cấp phát|給料:きゅうりょう:tiền lương
+払|PHẤT|フツ|はら-う|trả tiền|払う:はらう:trả;支払い:しはらい:thanh toán
+預|DỰ|ヨ|あず-ける|gửi|預ける:あずける:gửi;預金:よきん:tiền gửi
+貯|TRỮ|チョ|た-める|tích trữ|貯金:ちょきん:tiết kiệm
+営|DOANH|エイ|いとな-む|kinh doanh|営業:えいぎょう:kinh doanh, mở cửa
+業|NGHIỆP|ギョウ|わざ|nghề, nghiệp|産業:さんぎょう:công nghiệp;授業:じゅぎょう:giờ học
+製|CHẾ|セイ||chế tạo|製品:せいひん:sản phẩm
+品|PHẨM|ヒン|しな|đồ vật|商品:しょうひん:hàng hóa;品物:しなもの:hàng
+産|SẢN|サン|う-む|sinh, sản|生産:せいさん:sản xuất;お土産:おみやげ:quà
+輸|THÂU|ユ||vận chuyển|輸出:ゆしゅつ:xuất khẩu;輸入:ゆにゅう:nhập khẩu
+港|CẢNG|コウ|みなと|cảng|空港:くうこう:sân bay
+航|HÀNG|コウ||đi thuyền, bay|航空:こうくう:hàng không
+便|TIỆN|ベン・ビン|たよ-り|tiện, chuyến|便:びん:chuyến bay;郵便:ゆうびん:bưu điện
+荷|HÀ|カ|に|hành lý|荷物:にもつ:hành lý
+届|GIỚI||とど-く・とど-ける|gửi tới|届ける:とどける:giao tới
+配|PHỐI|ハイ|くば-る|phân phát|配達:はいたつ:giao hàng;心配:しんぱい:lo lắng
+達|ĐẠT|タツ||đạt, tới|友達:ともだち:bạn;発達:はったつ:phát triển
+送|TỐNG|ソウ|おく-る|gửi, tiễn|送料:そうりょう:phí gửi;送る:おくる:gửi
+受|THỤ|ジュ|う-ける|nhận|受付:うけつけ:quầy lễ tân;受ける:うける:nhận, dự thi
+付|PHÓ|フ|つ-く・つ-ける|gắn, kèm|付ける:つける:gắn, bật
+求|CẦU|キュウ|もと-める|yêu cầu|要求:ようきゅう:yêu cầu;求人:きゅうじん:tuyển người
+要|YẾU|ヨウ|い-る|cần|必要:ひつよう:cần thiết;重要:じゅうよう:quan trọng
+必|TẤT|ヒツ|かなら-ず|tất yếu|必ず:かならず:nhất định
+定|ĐỊNH|テイ・ジョウ|さだ-める|định|予定:よてい:dự định;定休日:ていきゅうび:ngày nghỉ cố định
+予|DỰ|ヨ||trước|予約:よやく:đặt trước;予報:よほう:dự báo
+約|ƯỚC|ヤク||hẹn, khoảng|約束:やくそく:lời hứa;約:やく:khoảng
+束|THÚC|ソク|たば|bó|花束:はなたば:bó hoa
+認|NHẬN|ニン|みと-める|công nhận|確認:かくにん:xác nhận;認める:みとめる:thừa nhận
+確|XÁC|カク|たし-か|chắc chắn|確か:たしか:chắc là;正確:せいかく:chính xác
+報|BÁO|ホウ|むく-いる|báo|情報:じょうほう:thông tin;報告:ほうこく:báo cáo
+情|TÌNH|ジョウ|なさ-け|tình cảm|感情:かんじょう:cảm xúc;事情:じじょう:hoàn cảnh
+感|CẢM|カン||cảm|感じる:かんじる:cảm thấy;感謝:かんしゃ:cảm tạ
+想|TƯỞNG|ソウ||nghĩ|感想:かんそう:cảm tưởng;予想:よそう:dự đoán
+覚|GIÁC|カク|おぼ-える・さ-める|nhớ, tỉnh|覚える:おぼえる:nhớ;目覚まし:めざまし:báo thức
+忘|VONG|ボウ|わす-れる|quên|忘れ物:わすれもの:đồ để quên
+疑|NGHI|ギ|うたが-う|nghi ngờ|疑問:ぎもん:thắc mắc
+信|TÍN|シン||tin|信じる:しんじる:tin;信号:しんごう:đèn giao thông
+頼|LẠI|ライ|たの-む・たよ-る|nhờ cậy|頼む:たのむ:nhờ;信頼:しんらい:tin cậy
+願|NGUYỆN|ガン|ねが-う|mong|お願い:おねがい:nhờ vả;願書:がんしょ:đơn đăng ký
+望|VỌNG|ボウ|のぞ-む|mong, nhìn xa|希望:きぼう:hy vọng
+希|HY|キ||hiếm, mong|希望:きぼう:nguyện vọng
+喜|HỶ|キ|よろこ-ぶ|vui|喜ぶ:よろこぶ:vui mừng
+悲|BI|ヒ|かな-しい|buồn|悲しい:かなしい:buồn
+怒|NỘ|ド|おこ-る|giận|怒る:おこる:nổi giận
+笑|TIẾU|ショウ|わら-う|cười|笑う:わらう:cười;笑顔:えがお:khuôn mặt cười
+泣|KHẤP|キュウ|な-く|khóc|泣く:なく:khóc
+痛|THỐNG|ツウ|いた-い|đau|頭痛:ずつう:đau đầu
+疲|BÌ|ヒ|つか-れる|mệt|疲れる:つかれる:mệt
+病|BỆNH|ビョウ|やまい|bệnh|病気:びょうき:bệnh;病院:びょういん:bệnh viện
+症|CHỨNG|ショウ||chứng bệnh|症状:しょうじょう:triệu chứng
+状|TRẠNG|ジョウ||tình trạng|状態:じょうたい:trạng thái
+態|THÁI|タイ||thái độ|態度:たいど:thái độ
+健|KIỆN|ケン|すこ-やか|khỏe|健康:けんこう:sức khỏe
+康|KHANG|コウ||yên ổn|健康:けんこう:sức khỏe
+命|MỆNH|メイ|いのち|mạng sống|生命:せいめい:sinh mệnh;命令:めいれい:mệnh lệnh
+死|TỬ|シ|し-ぬ|chết|死亡:しぼう:tử vong
+婚|HÔN|コン||hôn nhân|結婚:けっこん:kết hôn
+結|KẾT|ケツ|むす-ぶ|kết|結果:けっか:kết quả
+果|QUẢ|カ|は-たす|quả|果物:くだもの:trái cây
+妻|THÊ|サイ|つま|vợ|妻:つま:vợ (mình)
+夫|PHU|フ・フウ|おっと|chồng|夫:おっと:chồng;夫婦:ふうふ:vợ chồng
+娘|NƯƠNG||むすめ|con gái|娘:むすめ:con gái
+孫|TÔN|ソン|まご|cháu|孫:まご:cháu
+育|DỤC|イク|そだ-てる|nuôi dạy|教育:きょういく:giáo dục;育てる:そだてる:nuôi
+類|LOẠI|ルイ||loại|種類:しゅるい:chủng loại
+種|CHỦNG|シュ|たね|giống, hạt|種:たね:hạt giống
+例|LỆ|レイ|たと-える|ví dụ|例えば:たとえば:ví dụ
+際|TẾ|サイ|きわ|giao tiếp, lúc|国際:こくさい:quốc tế;実際:じっさい:thực tế
+関|QUAN|カン|せき|liên quan, cửa|関係:かんけい:quan hệ;玄関:げんかん:cửa ra vào
+係|HỆ|ケイ|かかり|liên hệ|係員:かかりいん:nhân viên phụ trách
+存|TỒN|ソン・ゾン||tồn tại|存在:そんざい:tồn tại;ご存じ:ごぞんじ:(ngài) biết
+在|TẠI|ザイ|あ-る|ở|現在:げんざい:hiện tại
+現|HIỆN|ゲン|あらわ-れる|hiện ra|現金:げんきん:tiền mặt
+増|TĂNG|ゾウ|ふ-える|tăng|増加:ぞうか:gia tăng;増える:ふえる:tăng
+減|GIẢM|ゲン|へ-る|giảm|減少:げんしょう:giảm;減る:へる:giảm
+加|GIA|カ|くわ-える|thêm|参加:さんか:tham gia
+参|THAM|サン|まい-る|tham, đến|参る:まいる:(khiêm) đi, đến;参考:さんこう:tham khảo
+変|BIẾN|ヘン|か-わる|đổi, lạ|変化:へんか:biến đổi;大変:たいへん:vất vả
+化|HÓA|カ・ケ|ば-ける|hóa|文化:ぶんか:văn hóa
+成|THÀNH|セイ|な-る|thành|成功:せいこう:thành công;成績:せいせき:thành tích
+功|CÔNG|コウ||công lao|成功:せいこう:thành công
+失|THẤT|シツ|うしな-う|mất|失敗:しっぱい:thất bại;失礼:しつれい:thất lễ
+敗|BẠI|ハイ|やぶ-れる|thua|失敗:しっぱい:thất bại
+勝|THẮNG|ショウ|か-つ|thắng|勝つ:かつ:thắng
+負|PHỤ|フ|ま-ける・お-う|thua, gánh|負ける:まける:thua
+戦|CHIẾN|セン|たたか-う|chiến|戦争:せんそう:chiến tranh
+争|TRANH|ソウ|あらそ-う|tranh|競争:きょうそう:cạnh tranh
+連|LIÊN|レン|つ-れる|liên tiếp|連絡:れんらく:liên lạc;連れる:つれる:dẫn theo
+絡|LẠC|ラク|から-む|quấn, liên lạc|連絡:れんらく:liên lạc
+続|TỤC|ゾク|つづ-く|tiếp tục|続ける:つづける:tiếp tục;手続き:てつづき:thủ tục
+退|THOÁI|タイ|しりぞ-く|lui|退職:たいしょく:nghỉ việc
+職|CHỨC|ショク||chức, nghề|職場:しょくば:nơi làm;職業:しょくぎょう:nghề nghiệp
+員|VIÊN|イン||thành viên|店員:てんいん:nhân viên cửa hàng;社員:しゃいん:nhân viên công ty
+客|KHÁCH|キャク・カク||khách|お客様:おきゃくさま:quý khách
+席|TỊCH|セキ||chỗ ngồi|席:せき:chỗ ngồi;出席:しゅっせき:có mặt
+番|PHIÊN|バン||lượt, số|番号:ばんごう:số;順番:じゅんばん:thứ tự
+号|HIỆU|ゴウ||số, hiệu|番号:ばんごう:số
+数|SỐ|スウ|かず・かぞ-える|số|数字:すうじ:chữ số;数える:かぞえる:đếm
+量|LƯỢNG|リョウ|はか-る|lượng|量:りょう:lượng
+温|ÔN|オン|あたた-かい|ấm|温度:おんど:nhiệt độ
+暖|NOÃN|ダン|あたた-かい|ấm (khí hậu)|暖房:だんぼう:máy sưởi
+冷|LÃNH|レイ|つめ-たい・ひ-える|lạnh|冷蔵庫:れいぞうこ:tủ lạnh;冷房:れいぼう:điều hòa lạnh
+熱|NHIỆT|ネツ|あつ-い|nóng, sốt|熱:ねつ:cơn sốt
+焼|THIÊU|ショウ|や-く|nướng|焼く:やく:nướng
+皿|MÃNH||さら|đĩa|お皿:おさら:cái đĩa
+卵|NOÃN|ラン|たまご|trứng|卵:たまご:trứng
+菜|THÁI|サイ|な|rau|野菜:やさい:rau
+塩|DIÊM|エン|しお|muối|塩:しお:muối
+油|DU|ユ|あぶら|dầu|醤油:しょうゆ:xì dầu;油:あぶら:dầu
+煙|YÊN|エン|けむり|khói|禁煙:きんえん:cấm hút thuốc
+禁|CẤM|キン||cấm|禁止:きんし:cấm
+止|CHỈ|シ|と-まる・と-める|dừng|中止:ちゅうし:hủy bỏ
+込|(chữ Nhật tự tạo)||こ-む|vào, đông|込む:こむ:đông;申し込む:もうしこむ:đăng ký
+申|THÂN|シン|もう-す|nói (khiêm)|申す:もうす:(khiêm) nói;申請:しんせい:xin cấp
+訪|PHỎNG|ホウ|たず-ねる・おとず-れる|thăm|訪問:ほうもん:thăm hỏi
+案|ÁN|アン||phương án|案内:あんない:hướng dẫn
+内|NỘI|ナイ|うち|bên trong|内容:ないよう:nội dung;店内:てんない:trong tiệm
+差|SAI|サ|さ-す|chênh lệch|差:さ:khác biệt
+違|VI|イ|ちが-う|khác, sai|違う:ちがう:khác;間違い:まちがい:lỗi sai
+返|PHẢN|ヘン|かえ-す|trả lại|返事:へんじ:trả lời;返す:かえす:trả lại
+落|LẠC|ラク|お-ちる・お-とす|rơi|落とす:おとす:đánh rơi
+過|QUÁ|カ|す-ぎる|quá, qua|過去:かこ:quá khứ;過ぎる:すぎる:quá
+個|CÁ|コ||cái, cá nhân|個人:こじん:cá nhân
+解|GIẢI|カイ|と-く|giải|理解:りかい:hiểu;解決:かいけつ:giải quyết
+決|QUYẾT|ケツ|き-める|quyết|決める:きめる:quyết định
+側|TRẮC|ソク|がわ|bên|右側:みぎがわ:bên phải
+欠|KHIẾM|ケツ|か-ける|thiếu|欠席:けっせき:vắng mặt
+危|NGUY|キ|あぶ-ない|nguy|危ない:あぶない:nguy hiểm
+険|HIỂM|ケン|けわ-しい|hiểm|危険:きけん:nguy hiểm
+保|BẢO|ホ|たも-つ|giữ|保険:ほけん:bảo hiểm
+証|CHỨNG|ショウ||chứng|保証:ほしょう:bảo đảm;証明:しょうめい:chứng minh
+税|THUẾ|ゼイ||thuế|税金:ぜいきん:tiền thuế;税込:ぜいこみ:đã gồm thuế`.trim().split('\n').map(l=>{const[k,hv,on,kun,m,ex]=l.split('|');return{k,hv,on,kun,m,ex:ex.split(';').map(e=>e.split(':'))}});
+
+/* ===== Quy luật Hán Việt ===== */
+const RE=[
+['-c, -ch','ク・キ','Vần tắc -c/-ch → kết thúc bằng ク hoặc キ',[['学','HỌC','ガク'],['薬','DƯỢC','ヤク'],['席','TỊCH','セキ'],['確','XÁC','カク']]],
+['-t','ツ・チ','Vần tắc -t → ツ hoặc チ',[['発','PHÁT','ハツ'],['失','THẤT','シツ'],['決','QUYẾT','ケツ'],['日','NHẬT','ニチ']]],
+['-p','ウ (trường âm)','Vần -p ngày xưa là フ, nay thành trường âm ～ウ',[['法','PHÁP','ホウ'],['業','NGHIỆP','ギョウ'],['入','NHẬP','ニュウ'],['給','CẤP','キュウ']]],
+['-m, -n','ン','Vần mũi -m/-n → ン',[['感','CẢM','カン'],['安','AN','アン'],['金','KIM','キン'],['険','HIỂM','ケン']]],
+['-ng (-ang, -ương, -ông, -ung)','ウ (trường âm)','Vần -ng → trường âm ～ウ (オウ・ョウ・ュウ)',[['港','CẢNG','コウ'],['場','TRƯỜNG','ジョウ'],['通','THÔNG','ツウ'],['中','TRUNG','チュウ']]],
+['-nh (-inh, -anh)','イ・ウ','Vần -nh → エイ (âm Hán) hoặc ョウ (âm Ngô)',[['経','KINH','ケイ'],['政','CHÍNH','セイ'],['命','MỆNH','メイ'],['病','BỆNH','ビョウ']]],
+['-i, -ai, -ôi, -ơi','イ','Vần kết thúc bằng -i → イ',[['会','HỘI','カイ'],['内','NỘI','ナイ'],['退','THOÁI','タイ'],['際','TẾ','サイ']]]];
+const RH=[
+['ph-','ハ行 (h, f, b)','Ph → hàng ハ: ハ・ヒ・フ・ヘ・ホ',[['方','PHƯƠNG','ホウ'],['費','PHÍ','ヒ'],['負','PHỤ','フ'],['返','PHẢN','ヘン']]],
+['h-, kh-, gi-','カ行 / ガ行','H, Kh, Gi → k/g',[['会','HỘI','カイ'],['客','KHÁCH','キャク'],['加','GIA','カ'],['合','HỢP','ゴウ']]],
+['ng-, nghi-','ガ行','Ng → g',[['議','NGHỊ','ギ'],['語','NGỮ','ゴ'],['外','NGOẠI','ガイ'],['疑','NGHI','ギ']]],
+['tr-, ch-','チ・ジ・シ','Tr/Ch → ch, j, s',[['中','TRUNG','チュウ'],['治','TRỊ','ジ'],['状','TRẠNG','ジョウ'],['政','CHÍNH','セイ']]],
+['l-','ラ行','L → r (ラ・リ・ル・レ・ロ)',[['料','LIỆU','リョウ'],['利','LỢI','リ'],['連','LIÊN','レン'],['落','LẠC','ラク']]],
+['nh-, d-','ニ・ジ / ヤ行','Nh → n/j; D → y',[['人','NHÂN','ジン'],['認','NHẬN','ニン'],['予','DỰ','ヨ'],['油','DU','ユ']]]];
+const RF=[
+['青 THANH → セイ',[['清','THANH'],['晴','TÌNH'],['精','TINH'],['静','TĨNH'],['請','THỈNH']]],
+['反 PHẢN → ハン',[['坂','PHẢN'],['板','BẢN'],['飯','PHẠN'],['販','PHÁN']]],
+['主 CHỦ → シュ/チュウ',[['住','TRÚ'],['注','CHÚ'],['柱','TRỤ'],['駐','TRÚ']]],
+['交 GIAO → コウ',[['校','HIỆU'],['効','HIỆU'],['郊','GIAO']]],
+['官 QUAN → カン',[['館','QUÁN'],['管','QUẢN'],['棺','QUAN']]],
+['寺 TỰ → ジ',[['時','THỜI'],['持','TRÌ'],['侍','THỊ']]]];
+const rcard=(r)=>`<div class="rule"><span class="f">${esc(r[0])}</span> → <span class="to">${esc(r[1])}</span><div class="muted">${esc(r[2])}</div><div class="eg jp">${r[3].map(x=>`<span>${x[0]} ${x[1]} = ${x[2]}</span>`).join('')}</div></div>`;
+$('#rEnd').innerHTML=RE.map(rcard).join('');$('#rHead').innerHTML=RH.map(rcard).join('');
+$('#rFam').innerHTML=RF.map(f=>`<div class="rule"><span class="f jp">${esc(f[0])}</span><div class="eg jp">${f[1].map(x=>`<span>${x[0]} ${x[1]}</span>`).join('')}</div></div>`).join('');
+const ruleOf=hv=>{const n=norm(hv);if(/(ch|c)$/.test(n))return RE[0];if(/t$/.test(n))return RE[1];if(/p$/.test(n))return RE[2];if(/nh$/.test(n))return RE[5];if(/ng$/.test(n))return RE[4];if(/(m|n)$/.test(n))return RE[3];if(/(i|y)$/.test(n))return RE[6];return null};
+
+/* ===== Ngữ pháp ===== */
+const G=[
+['〜ようにする','cố gắng tạo thói quen','毎日|野菜を|食べる[ようにして]|います。'],
+['〜ようになる','trở nên (có thể)','日本語の|新聞が|読める[ようになりました]。'],
+['〜ために','để (mục đích) / vì','家を|買う[ために]、|貯金して|います。'],
+['〜ことにする','tự quyết định','来月から|タバコを|やめる[ことにしました]。'],
+['〜ことになる','được quyết định (khách quan)','4月から|大阪に|転勤する[ことになりました]。'],
+['〜わけだ','thảo nào, nghĩa là','10年も|住んでいたから、|日本語が|上手な[わけだ]。'],
+['〜わけではない','không hẳn là','嫌いな[わけではない]が、|あまり|食べない。'],
+['〜わけにはいかない','không thể (vì lẽ phải)','明日は|試験だから、|休む[わけにはいかない]。'],
+['〜はずだ','chắc chắn là (suy luận)','荷物は|今日|届く[はずだ]。'],
+['〜たばかり','vừa mới','日本に|来た[ばかり]なので、|まだ|慣れません。'],
+['〜ばかり','toàn là, chỉ toàn','弟は|ゲーム[ばかり]|している。'],
+['〜ところだ','đang / sắp / vừa (thời điểm)','今、|ご飯を|食べている[ところです]。'],
+['〜うちに','trong lúc còn','若い[うちに]、|いろいろな|国へ|行きたい。'],
+['〜間に','trong khoảng (sự việc xảy ra)','留守の[間に]、|荷物が|届いた。'],
+['〜おかげで','nhờ có (tốt)','先生の[おかげで]、|合格|できました。'],
+['〜せいで','tại vì (xấu)','雨の[せいで]、|試合が|中止に|なった。'],
+['〜によって','tùy theo / bởi','国[によって]、|習慣が|違う。'],
+['〜に対して','đối với (thái độ)','お客様[に対して]、|丁寧に|話す。'],
+['〜にとって','đối với (lập trường)','私[にとって]、|家族が|一番|大切だ。'],
+['〜について','về (chủ đề)','日本の|文化[について]|調べています。'],
+['〜として','với tư cách là','留学生[として]|日本に|来ました。'],
+['〜さえ','ngay cả','ひらがな[さえ]|書けない。'],
+['〜さえ〜ば','chỉ cần ... là','薬を|飲み[さえすれば]、|治ります。'],
+['〜こそ','chính là (nhấn mạnh)','今年[こそ]、|N3に|合格したい。'],
+['〜ばかりでなく','không chỉ ... mà còn','英語[ばかりでなく]、|中国語も|話せる。'],
+['〜っぽい','hay, có vẻ','最近、|忘れ[っぽく]|なった。'],
+['〜らしい','nghe nói / đúng chất','明日は|雪が|降る[らしい]。'],
+['〜みたい','giống như','まるで|夢[みたい]だ。'],
+['〜ように','như (sau đây)','次の[ように]|書いて|ください。'],
+['〜とおりに','đúng như','地図の[とおりに]|行けば、|着きます。'],
+['〜ものだ','(hồi tưởng / lẽ thường)','子どもの頃は|よく|川で|遊んだ[ものだ]。'],
+['〜ことはない','không cần phải','心配する[ことはない]よ。'],
+['〜かわりに','thay cho','父の[かわりに]、|私が|行きます。'],
+['〜たびに','mỗi lần','この歌を|聞く[たびに]、|故郷を|思い出す。'],
+['〜ついでに','nhân tiện','買い物の[ついでに]、|銀行へ|行った。'],
+['〜てほしい','muốn người khác làm','もっと|ゆっくり|話して[ほしい]。'],
+['〜させていただく','xin phép được làm','本日は|休ませて[いただきます]。'],
+['〜（さ）せられる','bị bắt làm','子どもの頃、|毎日|ピアノを|練習[させられた]。'],
+['〜ば〜ほど','càng ... càng','練習すれば|する[ほど]|上手に|なる。'],
+['〜最中に','đúng lúc đang','会議の[最中に]、|電話が|鳴った。'],
+['〜ことから','từ việc (căn cứ)','富士山が|見える[ことから]、|富士見町と|呼ばれる。']].map(([g,m,s])=>({g,m,s,t:s.match(/\[(.+?)\]/)[1]}));
+const jp=(s,mode)=>s.split('|').map(c=>`<span class="c">${esc(c).replace(/\[(.+?)\]/,(_,t)=>mode==='blank'?`<span class="blank" tabindex="0">${t}</span>`:mode==='mask'?`<span class="mask">？</span>`:`<b>${t}</b>`)}</span>`).join('');
+const renderG=()=>{const q=norm($('#gq').value.trim()),hide=$('#gHide').checked;
+  $('#gl').innerHTML=G.filter(x=>!q||norm(x.g+x.m+x.s).includes(q)).map(x=>`<div class="gi"><div><div class="g">${esc(x.g)}</div><div class="muted">${esc(x.m)}</div></div><div class="s">${jp(x.s,hide?'blank':'')}</div></div>`).join('')||'<p class="muted">Không tìm thấy mẫu nào.</p>'};
+$('#gq').addEventListener('input',renderG);$('#gHide').addEventListener('change',renderG);
+$('#gl').addEventListener('click',e=>{if(e.target.classList.contains('blank'))e.target.classList.toggle('show')});
+$('#gl').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('blank'))e.target.classList.toggle('show')});
+
+/* ===== Kính ngữ ===== */
+const KG=[['làm','する','なさる','いたす'],['ở, có mặt','いる','いらっしゃる','おる'],['đi','行く','いらっしゃる','参る・伺う'],['đến','来る','いらっしゃる・お見えになる・お越しになる','参る'],['nói','言う','おっしゃる','申す・申し上げる'],['xem','見る','ご覧になる','拝見する'],['ăn, uống','食べる・飲む','召し上がる','いただく'],['biết','知っている','ご存じだ','存じている・存じ上げる'],['gặp','会う','お会いになる','お目にかかる'],['nghe, hỏi','聞く','お聞きになる','伺う・承る'],['thăm','訪ねる','お訪ねになる','伺う'],['cho (mình→người)','あげる','—','差し上げる'],['nhận','もらう','—','いただく'],['cho (người→mình)','くれる','くださる','—'],['mặc','着る','お召しになる','—'],['ngủ','寝る','お休みになる','—'],['cho xem','見せる','—','お目にかける・ご覧に入れる'],['hiểu, nhận lệnh','わかる','おわかりになる','かしこまる・承知する']];
+$('#kgt').innerHTML=KG.map(r=>`<tr><td>${esc(r[0])}</td><td class="jp">${esc(r[1])}</td><td class="jp">${esc(r[2])}</td><td class="jp">${esc(r[3])}</td></tr>`).join('');
+const PH=[['いらっしゃいませ。|何名様で|いらっしゃいますか。','Xin chào quý khách. Quý khách đi mấy người ạ?'],['店内で|お召し上がりですか、|お持ち帰りですか。','Quý khách dùng tại chỗ hay mang về ạ?'],['ご注文は|お決まりでしょうか。','Quý khách đã chọn món chưa ạ?'],['少々|お待ちくださいませ。','Xin quý khách vui lòng đợi một chút.'],['お待たせ|いたしました。','Xin lỗi đã để quý khách phải đợi.'],['かしこまりました。','Tôi đã rõ ạ (nhận yêu cầu).'],['申し訳ございません、|ただいま|品切れで|ございます。','Thành thật xin lỗi, món này hiện đã hết.'],['1000円|お預かりいたします。','Tôi xin nhận 1000 yên.'],['こちら、|お釣りと|レシートで|ございます。','Đây là tiền thừa và hóa đơn ạ.'],['店長は|ただいま|席を|外して|おります。','Cửa hàng trưởng hiện đang không có mặt (khiêm nhường, nói về người phía mình).'],['またの|ご来店を|お待ちして|おります。','Rất mong quý khách lại ghé.']];
+$('#kph').innerHTML=PH.map(p=>`<div><div class="jp">${jp(p[0])}</div><div class="muted">${esc(p[1])}</div></div>`).join('');
+
+/* ===== SRS (Leitner) ===== */
+const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+const GAP=[0,1,2,4,7,15];
+let S=store.get('n3srs',{});
+const st=k=>S[k]||{b:0,d:0};
+const isDue=k=>{const s=S[k];return s&&s.b<5&&s.d<=today()};
+const mark=(k,ok)=>{if(ok){addXP(5);toast('+5 XP',0,1)}const s=st(k);const b=ok?Math.min(5,s.b+1):1;S[k]={b,d:addDays(ok?GAP[b]:1)};store.set('n3srs',S)};
+
+/* ===== Hán tự grid ===== */
+let selK=K[0].k;
+const kDetail=x=>`<div class="big">${esc(x.k)}</div><div class="hv">${esc(x.hv)}</div><div>${esc(x.m)}</div>
+<dl><dt>Âm On</dt><dd class="jp">${esc(x.on||'—')}</dd><dt>Âm Kun</dt><dd class="jp">${esc(x.kun||'—')}</dd></dl>
+${STORY[x.k]?`<div class="story"><b>Câu chuyện nhớ chữ:</b> ${esc(STORY[x.k])}</div>`:''}
+${(()=>{const r=ruleOf(x.hv);return r&&x.on?`<p class="muted">Mẹo âm On: ${esc(r[2])}.</p>`:''})()}
+${(()=>{const main=x.ex.map(e=>({w:e[0],r:e[1],m:e[2]})),more=WORDS.filter(w=>w.w.includes(x.k)&&!main.some(m=>m.w===w.w)),so=x.on?K.filter(y=>y!==x&&firstOn(y)===firstOn(x)):[];
+ const row=w=>{const hv=wordHV(w.w);return`<li><button class="say" data-say="${esc(w.r||w.w)}" aria-label="Nghe ${esc(w.w)}">▶</button><span class="vw jp">${esc(w.w)}</span><span class="vr jp">${esc(w.r)}</span><span class="vm">${esc(w.m)}${hv.every(Boolean)&&hv.length>1?` <b class="vh">${esc(hv.join(' '))}</b>`:''}</span></li>`};
+ return`<h3>Từ vựng đi kèm (${main.length+more.length} từ)</h3><ul class="voc">${main.map(row).join('')}${more.map(row).join('')}</ul>`+(so.length?`<p><b>Cùng âm On ${esc(firstOn(x))}:</b> <span class="jp">${so.map(y=>esc(y.k+' '+y.hv)).join('、')}</span></p>`:'')})()}
+<h3>Luyện viết</h3>
+<div class="wp"><div class="wpg jp" id="wpG">${esc(x.k)}</div><canvas id="wpC" aria-label="Ô luyện viết chữ ${esc(x.k)}"></canvas></div>
+<div class="tools" style="margin:8px 0"><button class="btn" id="wpClr">Xóa</button><button class="btn" id="wpT">Ẩn chữ mẫu (tự viết)</button><span class="muted" id="wpN">Đã viết 0 nét</span></div>
+<p><a href="https://jisho.org/search/${encodeURIComponent(x.k+' #kanji')}" target="_blank" rel="noopener">Xem số nét và thứ tự nét của ${esc(x.k)} trên Jisho ↗</a></p>
+<details><summary>Quy tắc viết đúng thứ tự nét</summary><ul style="margin:6px 0;padding-left:20px"><li>Trên trước, dưới sau: 三</li><li>Trái trước, phải sau: 川</li><li>Ngang trước, sổ sau: 十</li><li>Phẩy (ノ) trước, mác (乀) sau: 人</li><li>Bên ngoài trước, bên trong sau, đóng khung sau cùng: 国 (囗 → 玉 → nét đáy)</li><li>Nét sổ xuyên qua giữa viết cuối: 中</li><li>Bộ 辶 viết sau cùng: 返 (反 trước, 辶 sau)</li></ul></details>
+<p><button class="btn" id="kToMap" data-k="${esc(x.k)}">Xem ${esc(x.k)} trong sơ đồ chữ</button></p>
+<p class="muted">Ôn thẻ: hộp ${st(x.k).b}/5</p>`;
+const renderK=()=>{const q=norm($('#kq').value.trim()),f=$('#kf').value;
+  const list=K.filter(x=>{if(q&&!norm([x.k,x.hv,x.m,x.on,x.kun,...x.ex.flat()].join(' ')).includes(q))return false;const s=S[x.k];if(f==='due')return isDue(x.k);if(f==='new')return!s;if(f==='ok')return s&&s.b>=4;return true});
+  $('#kg').innerHTML=list.map(x=>`<button class="kc${x.k===selK?' sel':''}" data-k="${esc(x.k)}"><div class="k">${esc(x.k)}</div><div class="h">${esc(x.hv)}</div><div class="lv">${[1,2,3,4,5].map(i=>`<i class="${st(x.k).b>=i?'f':''}"></i>`).join('')}</div></button>`).join('')||'<p class="muted">Không có chữ nào khớp.</p>';
+  $('#kd').innerHTML=kDetail(K.find(x=>x.k===selK));initPad()};
+$('#kq').addEventListener('input',renderK);$('#kf').addEventListener('change',renderK);
+$('#kg').addEventListener('click',e=>{const b=e.target.closest('.kc');if(b){selK=b.dataset.k;renderK();if(innerWidth<860)$('#kd').scrollIntoView({behavior:'smooth'})}});
+
+/* ===== Flashcards ===== */
+let deck=[],fi=0,flip=false;
+const fcDraw=()=>{const fb=$('#fcb');if(fi>=deck.length){fb.innerHTML=`<h2>Xong lượt ôn!</h2><p>${deck.length} thẻ. Thẻ chưa nhớ sẽ quay lại vào ngày mai.</p><div class="row"><button class="btn pri" data-a="close">Đóng</button></div>`;return}
+  const x=deck[fi];fb.innerHTML=`<div class="muted">${fi+1} / ${deck.length}</div><div class="big">${esc(x.k)}</div>`+(flip?`<div class="hv" style="font-size:24px;font-weight:800;color:var(--shu)">${esc(x.hv)}</div><div>${esc(x.m)}</div><div class="jp">${esc(x.on)} ／ ${esc(x.kun)}</div><div class="ex" style="justify-content:center">${x.ex.map(e=>`<span class="jp">${esc(e[0])}（${esc(e[1])}）</span>`).join('')}</div>${STORY[x.k]?`<div class="story" style="text-align:left">${esc(STORY[x.k])}</div>`:''}<div class="row"><button class="btn" data-a="no">Chưa nhớ</button><button class="btn pri" data-a="yes">Nhớ rồi</button></div>`:`<p class="muted">Đọc thầm âm Hán Việt, âm On và một từ ví dụ</p><div class="row"><button class="btn pri" data-a="flip">Lật thẻ</button><button class="btn" data-a="close">Thoát</button></div>`)};
+$('#fcStart').addEventListener('click',()=>{const due=K.filter(x=>isDue(x.k)),nw=shuf(K.filter(x=>!S[x.k]));deck=shuf([...due,...nw]).slice(0,20);if(deck.length<20)deck=[...deck,...shuf(K.filter(x=>!deck.includes(x))).slice(0,20-deck.length)];fi=0;flip=false;$('#fc').classList.add('on');fcDraw();$('#fcb button')?.focus()});
+$('#fc').addEventListener('click',e=>{const a=e.target.dataset.a;if(!a){if(e.target.id==='fc'){$('#fc').classList.remove('on');renderK()}return}
+  if(a==='flip')flip=true;else if(a==='yes'||a==='no'){mark(deck[fi].k,a==='yes');fi++;flip=false}else if(a==='close'){$('#fc').classList.remove('on');renderK();return}fcDraw();$('#fcb .btn.pri')?.focus()});
+addEventListener('keydown',e=>{if(!$('#fc').classList.contains('on'))return;if(e.key==='Escape'){$('#fc').classList.remove('on');renderK()}else if(e.key===' '&&!flip){e.preventDefault();flip=true;fcDraw()}});
+
+/* ===== Đoán âm On ===== */
+const KO=K.filter(x=>x.on);let gs={n:0,ok:0},gAns=false;
+const gNext=()=>{const x=KO[Math.random()*KO.length|0],a=x.on.split('・')[0];const others=shuf([...new Set(KO.map(y=>y.on.split('・')[0]).filter(o=>o!==a))]).slice(0,3);
+  gAns=false;$('#gQ').textContent=x.k;$('#gHv').textContent='Hán Việt: '+x.hv+' · '+x.m;$('#gF').textContent='';
+  $('#gO').innerHTML=shuf([a,...others]).map(o=>`<button class="btn" data-o="${esc(o)}" data-a="${esc(a)}" data-hv="${esc(x.hv)}" data-ex="${esc(x.ex[0][0]+'（'+x.ex[0][1]+'）')}">${esc(o)}</button>`).join('')};
+$('#gO').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||gAns)return;gAns=true;gs.n++;const ok=b.dataset.o===b.dataset.a;if(ok)gs.ok++;rec('on',ok);
+  [...$('#gO').children].forEach(c=>{if(c.dataset.o===c.dataset.a)c.classList.add('good');else if(c===b)c.classList.add('bad')});
+  const r=ruleOf(b.dataset.hv);$('#gF').textContent=(ok?'Đúng! ':'Chưa đúng. ')+'Ví dụ: '+b.dataset.ex+(r?' · Quy luật: '+r[2]:'');$('#gScore').textContent=`${gs.ok}/${gs.n} đúng`});
+$('#gN').addEventListener('click',gNext);
+
+/* ===== Ngữ cảnh (LLM) ===== */
+const CX=[
+['昨日、|電車の中に|傘を|[忘れて]|しまった。',['忘れて','落ちて','覚えて','預けて'],[1,2],'Có nơi chốn 電車の中に và đồ vật 傘を → để quên ở đâu đó = 忘れる. 落ちる là tự động từ, không đi với を.'],
+['風邪を|[ひいて]、|会社を|休みました。',['ひいて','とって','かけて','もって'],[0],'Cụm cố định: 風邪をひく. Thấy 風邪を thì token tiếp theo gần như chắc chắn là ひく.'],
+['友達に|電話を|[かけた]が、|出なかった。',['かけた','した','言った','送った'],[1,3],'電話をかける; 出なかった (không nghe máy) xác nhận đây là gọi điện.'],
+['部長は|もう|[お帰りになりました]。',['お帰りになりました','お帰りしました','帰らせていただきました','帰っておりました'],[0],'Chủ ngữ là 部長 (cấp trên) → tôn kính ngữ お〜になる. お〜する là khiêm nhường, dùng cho hành động của mình.'],
+['雨が|降っている|[のに]、|弟は|傘を|持たずに|出かけた。',['のに','ので','から','ために'],[1,5],'Trời mưa mà không mang ô → trái với mong đợi → のに. ので/から chỉ nguyên nhân thuận.'],
+['この|レストランは|予約し|[なければ]|入れません。',['なければ','ても','ながら','たら'],[4],'Cuối câu phủ định 入れません → điều kiện bắt buộc 〜なければ〜ない.'],
+['新しい|仕事に|やっと|[慣れて]|きた。',['慣れて','習って','続けて','似て'],[1,2],'〜に慣れる (quen với). やっと + てきた = cuối cùng cũng dần dần.'],
+['税金を|[払う]のを|忘れないで|ください。',['払う','渡す','送る','貯める'],[0],'Tiền phải nộp (税金, 料金) đi với 払う.'],
+['彼は|約束を|[守らない]|人だから、|信頼できない。',['守らない','取らない','かけない','つけない'],[1,4],'約束を守る / 破る. 信頼できない là manh mối nghĩa: không giữ lời.'],
+['先生の|説明を|聞いて、|やっと|[意味]が|わかった。',['意味','味','意見','気持ち'],[1,5],'Nghe giải thích → hiểu ra: 意味がわかる.'],
+['責任を|[取って]、|社長は|辞めた。',['取って','持って','やって','もらって'],[0,3],'責任を取る = chịu trách nhiệm (thường là từ chức), và 辞めた xác nhận điều đó.'],
+['熱が|ある|[ので]、|今日は|早く|帰ります。',['ので','のに','けれど','ても'],[0,1],'Sốt là lý do khách quan và lịch sự → ので.'],
+['お客様、|こちらで|[お召し上がりですか]。',['お召し上がりですか','いただきますか','食べさせますか','召し上がりいたしますか'],[0,1],'Hỏi khách → tôn kính 召し上がる. いただく là khiêm nhường, dùng cho mình.'],
+['試験に|合格する|[ために]、|毎日|3時間|勉強している。',['ために','ように','のに','までに'],[1,5],'合格する là thể ý chí → ために. ように đi với thể khả năng (合格できるように).'],
+['最近|太ってきたので、|甘い物を|[控えて]|いる。',['控えて','増やして','選んで','探して'],[1],'太ってきた (béo lên) → hạn chế đồ ngọt = 控える.'],
+['道が|込んで|いて、|会議に|[遅れて]|しまった。',['遅れて','間に合って','急いで','早くて'],[0,1,5],'Tắc đường + てしまった (tiếc nuối) → 遅れる.']];
+let cs={n:0,ok:0},ci=-1,cAns=false,cOrder=shuf(CX.map((_,i)=>i));
+const cNext=()=>{ci=(ci+1)%CX.length;if(ci===0)cOrder=shuf(cOrder);const x=CX[cOrder[ci]];cAns=false;
+  $('#cS').innerHTML=jp(x[0],'mask');$('#cF').textContent='';
+  $('#cO').innerHTML=shuf(x[1]).map(o=>`<button class="btn" data-o="${esc(o)}">${esc(o)}</button>`).join('')};
+$('#cO').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||cAns)return;cAns=true;const x=CX[cOrder[ci]],a=x[1][0],ok=b.dataset.o===a;cs.n++;if(ok)cs.ok++;rec('cx',ok);
+  [...$('#cO').children].forEach(c=>{if(c.dataset.o===a)c.classList.add('good');else if(c===b)c.classList.add('bad')});
+  $('#cS').innerHTML=jp(x[0]);[...$('#cS').children].forEach((c,i)=>{if(x[2].includes(i))c.classList.add('att')});
+  $('#cF').textContent=(ok?'Đúng. ':'Chưa đúng. ')+x[3];$('#cScore').textContent=`${cs.ok}/${cs.n} đúng`});
+$('#cN').addEventListener('click',cNext);
+
+/* ===== Thi thử ===== */
+let tmr=null,qs=[];
+const words=K.flatMap(x=>x.ex.filter(e=>/[一-龯]/.test(e[0])).map(e=>({w:e[0],r:e[1],m:e[2]})));
+const uniqW=[...new Map(words.map(w=>[w.w,w])).values()];
+const mk=(pro)=>{const out=[];
+  shuf(uniqW).slice(0,6).forEach(w=>{const d=shuf(uniqW.filter(v=>v.r!==w.r)).slice(0,3).map(v=>v.r);out.push({c:'rd',t:'Cách đọc của từ',s:w.w,o:shuf([w.r,...d]),a:w.r})});
+  shuf(K.filter(x=>!x.hv.startsWith('('))).slice(0,4).forEach(x=>{const d=shuf(K.filter(y=>y.hv!==x.hv&&!y.hv.startsWith('('))).slice(0,3).map(y=>y.hv);out.push({c:'hv',t:'Âm Hán Việt của chữ',s:x.k,o:shuf([x.hv,...d]),a:x.hv})});
+  shuf(G).slice(0,6).forEach(g=>{const d=shuf(G.filter(h=>h.t!==g.t)).slice(0,3).map(h=>h.t);out.push({c:'gr',t:'Chọn mẫu điền vào （　）',s:g.s.split('|').join('').replace(/\[.+?\]/,'（　）'),o:shuf([g.t,...d]),a:g.t})});
+  shuf(KG.filter(r=>r[2]!=='—')).slice(0,4).forEach(r=>{const a=r[2].split('・')[0];const d=shuf([...KG.filter(x=>x!==r).map(x=>x[3].split('・')[0]),...KG.filter(x=>x!==r&&x[2]!=='—').map(x=>x[2].split('・')[0])].filter(v=>v!=='—'&&v!==a));out.push({c:'kg',t:'Tôn kính ngữ (尊敬語) của',s:r[1],o:shuf([a,...[...new Set(d)].slice(0,3)]),a})});
+  if(pro)PROQ.forEach(([c,g])=>{for(let i=0;i<2;i++){const q=g();out.push({c,t:q.t,s:q.s,o:shuf(q.o),a:q.a})}});
+  return shuf(out)};
+const fin=()=>{clearInterval(tmr);let sc=0;qs.forEach((q,i)=>{const c=document.querySelector(`input[name=q${i}]:checked`);const box=$('#mq'+i);[...box.querySelectorAll('label')].forEach(l=>{const v=l.querySelector('input').value;if(v===q.a)l.classList.add('good');else if(c&&c.value===v)l.classList.add('bad')});const ok=!!(c&&c.value===q.a);rec(q.c,ok,true);if(ok)sc++});addXP(sc*8);toast(`Nộp bài: +${sc*8} XP`);
+  $('#mRes').innerHTML=`Kết quả: <b>${sc}/${qs.length}</b> (${Math.round(sc/qs.length*100)}%). ${sc/qs.length>=.65?'Đạt mức an toàn, hãy ôn lại các câu sai.':'Còn dưới 65%: hãy ôn lại phần có nhiều câu sai rồi làm đề mới.'}`;$('#mDone').disabled=true;$('#mRes').scrollIntoView({behavior:'smooth'})};
+const startM=pro=>{qs=mk(pro);clearInterval(tmr);let left=pro?1800:1200;$('#tm').textContent=pro?'30:00':'20:00';
+  $('#mBody').innerHTML=qs.map((q,i)=>`<div class="mq" id="mq${i}"><div class="qt">${i+1}. ${esc(q.t)}</div><div class="qs jp">${jp(q.s)}</div><div class="opts">${q.o.map(o=>`<label class="btn"><input type="radio" name="q${i}" value="${esc(o)}"> <span class="jp">${esc(o)}</span></label>`).join('')}</div></div>`).join('')+`<p><button class="btn pri" id="mDone">Nộp bài</button></p><div class="res" id="mRes"></div>`;
+  $('#mDone').addEventListener('click',fin);
+  tmr=setInterval(()=>{left--;$('#tm').textContent=`${String(left/60|0).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;if(left<=0)fin()},1000);$('#mBody').scrollIntoView({behavior:'smooth'})};
+$('#mStart').addEventListener('click',()=>startM(false));$('#mPro').addEventListener('click',()=>startM(true));
+
+/* ===== Đếm ngược + phần thi ===== */
+const cd=()=>{const v=$('#exd').value;store.set('n3date',v);const[y,m,d]=v.split('-').map(Number);const t=new Date(y,m-1,d),n=new Date();n.setHours(0,0,0,0);$('#days').textContent=isNaN(t)?'–':Math.max(0,Math.round((t-n)/864e5))};
+$('#exd').value=store.get('n3date','2026-12-06');$('#exd').addEventListener('change',cd);cd();
+const learned=Object.values(S).filter(s=>s.b>=3).length;
+$('#parts').innerHTML=[['言語知識（文字・語彙・文法）','0–60'],['読解','0–60'],['聴解','0–60']].map((p,i)=>`<div class="part"><span class="jp">${p[0]}</span><span class="muted">${p[1]} · liệt &lt;19</span><div class="bub">${Array.from({length:10},(_,j)=>`<i class="${i===0&&j<Math.round(learned/K.length*10)?'f':''}"></i>`).join('')}</div></div>`).join('')+`<div class="muted">Ô tô đậm = tỷ lệ Hán tự đã thuộc (${learned}/${K.length})</div>`;
+
+/* ===== PRO: thống kê ===== */
+const CAT={on:['Đoán âm On','han-viet'],cx:['Ngữ cảnh (LLM)','ngu-canh'],rd:['Cách đọc từ','han-tu'],hv:['Âm Hán Việt','han-tu'],gr:['Ngữ pháp','ngu-phap'],kg:['Kính ngữ','kinh-ngu'],ba:['Biến âm từ ghép','bien-am'],jt:['Tự / tha động từ','tu-tha'],hm:['Từ đồng âm','phan-biet'],cn:['Từ nối','doc-hieu'],dh:['Đọc hiểu','doc-hieu'],lab:['Ghép chữ Hán Việt','so-do']};
+let ST=store.get('n3stat',{});
+const rec=(c,ok,quiet)=>{const s=ST[c]||{n:0,ok:0};s.n++;if(ok)s.ok++;ST[c]=s;store.set('n3stat',ST);if(!quiet)award(ok)};
+const ALLW=uniqW;
+const renderStats=()=>{const rows=Object.keys(CAT).map(c=>({c,s:ST[c]||{n:0,ok:0}})).sort((a,b)=>(a.s.n?a.s.ok/a.s.n:2)-(b.s.n?b.s.ok/b.s.n:2));
+  $('#bars').innerHTML=rows.map(({c,s})=>{const p=s.n?Math.round(s.ok/s.n*100):0;return`<div class="bar"><a href="#${CAT[c][1]}">${CAT[c][0]}</a><div class="t"><i class="${s.n&&p<70?'lo':''}" style="width:${p}%"></i></div><span>${s.n?p+'% · '+s.ok+'/'+s.n:'chưa làm'}</span></div>`}).join('');
+  const wk=K.filter(x=>S[x.k]&&S[x.k].b<=1);$('#weakK').innerHTML=wk.length?wk.map(x=>`<a class="kc" href="#han-tu" data-k="${esc(x.k)}" style="text-decoration:none;color:inherit"><div class="k">${esc(x.k)}</div><div class="h">${esc(x.hv)}</div></a>`).join(''):'<p class="muted">Chưa có chữ nào bị đánh dấu “Chưa nhớ”.</p>'};
+$('#weakK').addEventListener('click',e=>{const a=e.target.closest('[data-k]');if(a){selK=a.dataset.k;renderK()}});
+let rs=false;$('#stReset').addEventListener('click',e=>{if(!rs){rs=true;e.target.textContent='Bấm lần nữa để xác nhận xóa';return}ST={};store.set('n3stat',ST);rs=false;e.target.textContent='Xóa thống kê';renderStats()});
+
+/* ===== PRO: khung luyện chung ===== */
+const mkQuiz=(root,cat,gen)=>{root.innerHTML=`<div class="qp"></div><div class="opts"></div><div class="fb"></div><button class="btn nx">Câu tiếp</button> <span class="muted sc"></span>`;
+  let cur,done,sc={n:0,ok:0};const $r=s=>root.querySelector(s);
+  const next=()=>{cur=gen();done=false;$r('.qp').innerHTML=`<small>${esc(cur.t)}</small><span class="jp">${jp(cur.s)}</span>`;$r('.opts').innerHTML=shuf(cur.o).map(o=>`<button class="btn" data-o="${esc(o)}">${esc(o)}</button>`).join('');$r('.fb').textContent=''};
+  $r('.opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||done)return;done=true;const ok=b.dataset.o===cur.a;rec(cat,ok);sc.n++;if(ok)sc.ok++;
+    [...$r('.opts').children].forEach(c=>{if(c.dataset.o===cur.a)c.classList.add('good');else if(c===b)c.classList.add('bad')});$r('.fb').textContent=(ok?'Đúng. ':'Chưa đúng. ')+cur.e;$r('.sc').textContent=`${sc.ok}/${sc.n} đúng`});
+  $r('.nx').addEventListener('click',next);next()};
+const pick=a=>a[Math.random()*a.length|0];
+
+/* ===== PRO: biến âm ===== */
+const BA=[['学校','がく＋こう','がっこう',['がくこう','がこう','がっごう'],'ク + hàng カ → っ'],['結果','けつ＋か','けっか',['けつか','けか','げっか'],'ツ + hàng カ → っ'],['失敗','しつ＋はい','しっぱい',['しつはい','しっはい','しつばい'],'ツ + hàng ハ → っ + パ'],['出発','しゅつ＋はつ','しゅっぱつ',['しゅつはつ','しゅっはつ','しゅつぱつ'],'ツ + hàng ハ → っぱ'],['発表','はつ＋ひょう','はっぴょう',['はつひょう','はっひょう','はつびょう'],'ツ + hàng ハ → っぴ'],['心配','しん＋はい','しんぱい',['しんはい','しんばい','しっぱい'],'ン + hàng ハ → パ'],['散歩','さん＋ほ','さんぽ',['さんほ','さんぼ','さっぽ'],'ン + hàng ハ → パ'],['国家','こく＋か','こっか',['こくか','こか','こっが'],'ク + hàng カ → っ'],['出席','しゅつ＋せき','しゅっせき',['しゅつせき','しゅせき','しゅっぜき'],'ツ + hàng サ → っ'],['手紙','て＋かみ','てがみ',['てかみ','てっかみ','てがび'],'連濁: âm Kun đứng sau bị đục hóa'],['人々','ひと＋ひと','ひとびと',['ひとひと','ひとぴと','ひっと'],'連濁 với chữ lặp 々'],['雨傘','あめ＋かさ','あまがさ',['あめかさ','あめがさ','あまかさ'],'Đổi e→a và 連濁'],['船便','ふね＋びん','ふなびん',['ふねびん','ふなべん','ふねべん'],'Đổi nguyên âm ふね→ふな'],['本棚','ほん＋たな','ほんだな',['ほんたな','ほんでな','ほったな'],'重箱読み (On+Kun) + 連濁'],['一本','いち＋ほん','いっぽん',['いちほん','いっほん','いちぼん'],'チ + hàng ハ → っぽ'],['三本','さん＋ほん','さんぼん',['さんほん','さんぽん','さっぽん'],'Ngoại lệ khi đếm: さんぼん, phải thuộc'],['結婚','けつ＋こん','けっこん',['けつこん','けこん','けっごん'],'ツ + hàng カ → っ'],['発達','はつ＋たつ','はったつ',['はつたつ','はたつ','はっだつ'],'ツ + hàng タ → っ']];
+const gBA=()=>{const x=pick(BA);return{t:'Đọc đúng từ ghép',s:`${x[0]}（${x[1]}）`,o:[x[2],...x[3]],a:x[2],e:x[4]}};
+
+/* ===== PRO: tự / tha ===== */
+const JT=[['増える','増やす','tăng','客'],['減る','減らす','giảm','ごみ'],['落ちる','落とす','rơi','財布'],['届く','届ける','tới / gửi tới','荷物'],['続く','続ける','tiếp tục','練習'],['治る','治す','khỏi / chữa','けが'],['決まる','決める','quyết định','日程'],['変わる','変える','thay đổi','予定'],['冷える','冷やす','lạnh / làm lạnh','ビール'],['壊れる','壊す','hỏng / làm hỏng','パソコン'],['割れる','割る','vỡ / làm vỡ','皿'],['汚れる','汚す','bẩn / làm bẩn','服'],['消える','消す','tắt','電気'],['集まる','集める','tập trung / gom','人'],['始まる','始める','bắt đầu','会議'],['止まる','止める','dừng','車'],['閉まる','閉める','đóng','ドア'],['開く','開ける','mở','窓'],['付く','付ける','bật, dính / gắn','エアコン'],['残る','残す','còn / để lại','料理'],['戻る','戻す','quay về / trả về','お金'],['回る','回す','quay','ハンドル'],['起きる','起こす','dậy / đánh thức','子ども'],['育つ','育てる','lớn / nuôi','野菜'],['並ぶ','並べる','xếp hàng / bày','商品'],['焼ける','焼く','chín / nướng','パン'],['売れる','売る','bán chạy / bán','サンドイッチ'],['見つかる','見つける','được tìm thấy / tìm ra','鍵']];
+$('#jtList').innerHTML=JT.map(p=>`<div><span class="jp">${esc(p[0])} ／ ${esc(p[1])}</span><div class="muted">${esc(p[2])}</div><div class="jp muted">${esc(p[3])}が${esc(p[0])} ・ ${esc(p[3])}を${esc(p[1])}</div></div>`).join('');
+const gJT=()=>{const p=pick(JT),o=pick(JT.filter(q=>q!==p)),ga=Math.random()<.5;return{t:'Chọn động từ phù hợp với trợ từ',s:`${p[3]}${ga?'が':'を'}|（　）。`,o:[p[0],p[1],o[0],o[1]],a:ga?p[0]:p[1],e:`${p[3]}が${p[0]} (tự động từ) ／ ${p[3]}を${p[1]} (tha động từ): ${p[2]}.`}};
+
+/* ===== PRO: phân biệt ===== */
+const VS=[['ために ／ ように','ために: động từ ý chí, cùng chủ ngữ. ように: thể khả năng, phủ định hoặc khác chủ ngữ.',['合格する|ために|勉強する。','合格できる|ように|勉強する。','忘れない|ように|メモする。']],
+['ことにする ／ ことになる','する: tự mình quyết định. なる: do công ty hay hoàn cảnh quyết định (nghe khiêm tốn hơn).',['辞める|ことにした。（tôi quyết）','転勤する|ことになった。（công ty quyết）']],
+['はずだ ／ わけだ ／ べきだ','はず: suy đoán có căn cứ. わけ: kết luận “thảo nào”. べき: nên, có nghĩa vụ.',['もう|着いた|はずだ。','寒い|わけだ、|雪だ。','約束は|守る|べきだ。']],
+['そうだ ／ そうだ ／ ようだ ／ らしい','Vます＋そう: trông như sắp. Thể thường＋そうだ: nghe nói. ようだ: tôi phán đoán từ quan sát. らしい: nghe đồn, thông tin gián tiếp.',['雨が|降りそうだ。','雨が|降るそうだ。','雨が|降ったようだ。','雨が|降るらしい。']],
+['うちに ／ 間に ／ 間','うちに: làm trước khi trạng thái thay đổi. 間に: xảy ra một lúc trong khoảng đó. 間: suốt cả khoảng đó.',['温かい|うちに|食べて。','寝ている|間に|雨が|降った。','夏休みの|間、|ずっと|働いた。']],
+['おかげで ／ せいで ／ ために','おかげで: nguyên nhân tốt. せいで: nguyên nhân xấu, có ý trách. ために: nguyên nhân trung tính, văn viết.',['先生の|おかげで|合格した。','雨の|せいで|遅れた。','事故の|ために|電車が|止まった。']],
+['のに ／ ても','のに: sự thật đã xảy ra, trái với mong đợi, có ý tiếc hay bất mãn. ても: giả định “dù có… thì”.',['勉強した|のに、|落ちた。','勉強しても、|わからない。']],
+['たら ／ ば ／ と ／ なら','と: hệ quả tất yếu, máy móc. ば: điều kiện cần. たら: sau khi / nếu, dùng rộng nhất. なら: “nếu là chuyện đó thì”, đáp lại lời người khác.',['ボタンを|押すと|開く。','安ければ|買う。','着いたら|電話して。','京都へ|行くなら、|新幹線が|いい。']],
+['に対して ／ にとって ／ について','に対して: thái độ, hành động hướng tới ai. にとって: đứng ở lập trường của ai mà đánh giá. について: nói hay tìm hiểu về chủ đề.',['客に対して|丁寧だ。','私にとって|大切だ。','歴史について|話す。']]];
+$('#vsG').innerHTML=VS.map(v=>`<div class="box"><h4 class="jp">${esc(v[0])}</h4><div>${esc(v[1])}</div><div class="ex">${v[2].map(s=>`<span class="jp">${jp(s)}</span>`).join('')}</div></div>`).join('');
+const CFK=[['待 持 特 時','ĐÃI (彳 đi: đợi) · TRÌ (扌 tay: cầm) · ĐẶC (牛 bò: đặc biệt) · THỜI (日: thời gian)'],['未 末','VỊ: nét trên ngắn, “chưa” (未来) · MẠT: nét trên dài, “cuối” (週末)'],['険 検 験','HIỂM (阝 đồi: nguy hiểm) · KIỂM (木: kiểm tra) · NGHIỆM (馬: thử nghiệm, 試験). Cả ba đều đọc ケン'],['責 積 績','TRÁCH (trách nhiệm) · TÍCH (禾 lúa: chất đống, 積極的) · TÍCH (糸 sợi: thành tích, 成績)'],['識 職 織','THỨC (言: tri thức, 意識) · CHỨC (耳: nghề, 職場) · CHỨC (糸: dệt, 組織)'],['側 測 則','TRẮC (亻: bên, 右側) · TRẮC (氵 nước: đo, 予測) · TẮC (quy tắc, 規則)'],['問 間 聞 開 閉','VẤN (口: hỏi) · GIAN (日: khoảng) · VĂN (耳: nghe) · KHAI (mở) · BẾ (đóng)'],['復 複 腹','PHỤC (彳: trở lại, 復習) · PHỨC (衤 áo: nhiều lớp, 複雑) · PHÚC (月 thịt: bụng, 空腹)']];
+$('#cfK').innerHTML=CFK.map(c=>`<div class="box"><div class="ks">${esc(c[0])}</div><div>${esc(c[1])}</div></div>`).join('');
+const HM=[['かんしん',[['感心','CẢM TÂM','khâm phục','彼の|努力に|（　）した。'],['関心','QUAN TÂM','quan tâm','政治に|（　）が|ない。']]],['いがい',[['意外','Ý NGOẠI','bất ngờ','試験は|（　）に|簡単だった。'],['以外','DĨ NGOẠI','ngoài ra','日曜日|（　）は|毎日|働く。']]],['きかい',[['機会','CƠ HỘI','cơ hội','日本語を|話す|（　）が|少ない。'],['機械','CƠ GIỚI','máy móc','この|（　）は|自動で|動く。']]],['かいとう',[['回答','HỒI ĐÁP','trả lời (khảo sát)','アンケートに|（　）する。'],['解答','GIẢI ĐÁP','lời giải (bài thi)','試験の|（　）用紙。']]],['いじょう',[['以上','DĨ THƯỢNG','trở lên','3人|（　）で|予約する。'],['異常','DỊ THƯỜNG','bất thường','検査で|（　）は|なかった。']]],['せいかく',[['正確','CHÍNH XÁC','chính xác','時間を|（　）に|守る。'],['性格','TÍNH CÁCH','tính cách','明るい|（　）の|人。']]],['かてい',[['家庭','GIA ĐÌNH','gia đình','温かい|（　）で|育つ。'],['過程','QUÁ TRÌNH','quá trình','結果より|（　）が|大切だ。']]],['しじ',[['指示','CHỈ THỊ','chỉ thị','店長の|（　）に|従う。'],['支持','CHI TRÌ','ủng hộ','多くの|人が|その案を|（　）した。']]],['じしん',[['自信','TỰ TÍN','tự tin','試験に|（　）が|ある。'],['地震','ĐỊA CHẤN','động đất','昨夜、|大きな|（　）が|あった。']]]];
+$('#hmList').innerHTML=HM.map(g=>`<div><span class="jp">${esc(g[0])}</span>${g[1].map(w=>`<div><span class="jp" style="font-size:20px">${esc(w[0])}</span> <b style="color:var(--shu)">${esc(w[1])}</b> · ${esc(w[2])}</div>`).join('')}</div>`).join('');
+const gHM=()=>{const g=pick(HM),w=pick(g[1]),ot=shuf(HM.filter(x=>x!==g)).slice(0,2).map(x=>pick(x[1])[0]);return{t:`Chọn chữ Hán cho「${g[0]}」`,s:w[3],o:[...g[1].map(x=>x[0]),...ot],a:w[0],e:g[1].map(x=>`${x[0]} ${x[1]} = ${x[2]}`).join(' ／ ')}};
+
+/* ===== PRO: từ nối + đọc hiểu ===== */
+const CN=[['しかし・けれども','đối lập'],['ところが','trái với dự đoán, bất ngờ'],['そのため・だから','vì thế (kết quả)'],['したがって','do đó (văn viết)'],['なぜなら〜からだ','bởi vì (giải thích)'],['つまり','tóm lại, tức là'],['例えば','ví dụ'],['一方','mặt khác (so sánh)'],['それに・さらに','hơn nữa'],['ただし','tuy nhiên (ngoại lệ, điều kiện)'],['すると','thế là, ngay sau đó'],['それとも','hay là (câu hỏi lựa chọn)']];
+$('#cnT').innerHTML=CN.map(c=>`<tr><td class="jp" style="white-space:nowrap">${esc(c[0])}</td><td>${esc(c[1])}</td></tr>`).join('');
+const CNQ=[['雨が|降った。|（　）、|試合は|中止に|なった。','そのため','Kết quả của việc mưa'],['安いと|思った。|（　）、|実際は|高かった。','ところが','Thực tế trái với điều đã nghĩ'],['毎日|営業します。|（　）、|元日は|休みです。','ただし','Nêu ngoại lệ'],['彼は|毎日|遅刻する。|（　）、|やる気が|ないのだ。','つまり','Rút ra kết luận'],['ボタンを|押した。|（　）、|ドアが|開いた。','すると','Ngay sau hành động thì xảy ra'],['都会は|便利だ。|（　）、|田舎は|自然が|豊かだ。','一方','So sánh hai phía'],['コーヒーに|しますか。|（　）、|紅茶に|しますか。','それとも','Hỏi chọn một trong hai'],['この店は|安い。|（　）、|おいしい。','それに','Thêm một ưu điểm cùng chiều'],['早く|寝た。|（　）|明日は|試験だからだ。','なぜなら','Đi cặp với 〜からだ ở cuối câu']];
+const CNW=['そのため','ところが','ただし','つまり','すると','一方','それとも','それに','なぜなら','しかし','例えば'];
+const gCN=()=>{const q=pick(CNQ);return{t:'Chọn từ nối',s:q[0],o:[q[1],...shuf(CNW.filter(w=>w!==q[1])).slice(0,3)],a:q[1],e:q[2]+'.'}};
+const PS=[{t:'Bài 1: đoạn văn ngắn (主張)',p:'最近、|店で|働く|外国人スタッフが|増えている。|言葉の|問題で|大変な|ことも|あるが、|彼らは|毎日|一生懸命|働いている。|ところが、|お客様の|中には|「日本語が|下手だ」と|怒る|人も|いる。|確かに、|敬語を|正しく|使うのは|日本人に|とっても|難しい。|大切なのは、|完璧な|日本語ではなく、|相手を|大切にする|気持ちでは|ないだろうか。',
+ q:[['「ところが」の後に書かれているのはどんなことか。',['一部の客が外国人スタッフの日本語に怒ること','外国人スタッフが増えていること','敬語は日本人にも難しいこと','スタッフが一生懸命働くこと'],'ところが báo hiệu điều trái với kỳ vọng: nhân viên chăm chỉ, ngờ đâu có khách nổi giận.'],
+   ['筆者が一番言いたいことは何か。',['完璧な日本語より相手を大切にする気持ちが大切だ','外国人は敬語を勉強するべきだ','日本人も敬語が下手だ','客は怒ってはいけない'],'Ý chính nằm ở câu cuối với 〜ではないだろうか.']]},
+ {t:'Bài 2: thông báo (情報検索)',p:'【市立図書館からの|お知らせ】|年末年始は|12月28日（月）から|1月4日（月）まで|休館します。|休館中に|本を|返す場合は、|正面入口の|返却ポストを|ご利用ください。|ただし、|CD・DVDは|壊れる|おそれが|あるため、|返却ポストには|入れないで|ください。|1月5日（火）以降に|カウンターへ|お持ちください。',
+ q:[['12月30日にDVDを返したい。どうすればいいか。',['1月5日以降にカウンターへ持っていく','12月30日に返却ポストに入れる','1月4日にカウンターへ持っていく','12月30日にカウンターへ持っていく'],'ただし loại DVD ra khỏi hộp trả sách; quầy mở lại từ 5/1.'],
+   ['12月30日に本を返したい。どうすればいいか。',['正面入口の返却ポストに入れる','1月5日まで待つ','カウンターへ持っていく','返すことはできない'],'Thời gian nghỉ thì trả sách qua 返却ポスト ở cửa chính.']]}];
+$('#psg').innerHTML=PS.map((ps,i)=>`<h3>${esc(ps.t)}</h3><div class="passage jp">${jp(ps.p)}</div>${ps.q.map((q,j)=>`<div class="game" data-ps="${i}-${j}"><b class="jp">${esc(q[0])}</b><div class="opts">${shuf(q[1]).map(o=>`<button class="btn" data-o="${esc(o)}" style="text-align:left">${esc(o)}</button>`).join('')}</div><div class="fb"></div></div>`).join('')}`).join('');
+$('#psg').addEventListener('click',e=>{const b=e.target.closest('.opts button'),g=b&&b.closest('[data-ps]');if(!g||g.dataset.done)return;g.dataset.done=1;const[i,j]=g.dataset.ps.split('-').map(Number),q=PS[i].q[j],ok=b.dataset.o===q[1][0];rec('dh',ok);
+  [...g.querySelectorAll('.opts button')].forEach(c=>{if(c.dataset.o===q[1][0])c.classList.add('good');else if(c===b)c.classList.add('bad')});g.querySelector('.fb').textContent=(ok?'Đúng. ':'Chưa đúng. ')+q[2]});
+
+/* ===== PRO: kính ngữ tình huống ===== */
+const KD=[['Nói với khách về cửa hàng trưởng của mình','店長は|ただいま|（　）。',['外出しております','外出していらっしゃいます','外出されております','ご外出になっています'],'Nói với người ngoài về người phía mình → khiêm nhường, dù đó là cấp trên.'],['Hỏi khách đã xem tài liệu chưa','この資料、|もう|（　）か。',['ご覧になりました','拝見しました','ご覧になられました','見させていただきました'],'Khách xem → 尊敬語 ご覧になる. ご覧になられる là kính ngữ kép.'],['Mình sẽ đến công ty đối tác','明日、|御社に|（　）。',['伺います','いらっしゃいます','参られます','お越しになります'],'Hành động của mình → 謙譲語 伺う.'],['Nói về lời giám đốc','社長が|（　）|とおり、|売上が|増えました。',['おっしゃった','おっしゃられた','申した','申し上げた'],'Giám đốc nói → おっしゃる. おっしゃられる là kính ngữ kép.'],['Mời khách ngồi','お客様、|こちらに|（　）ください。',['おかけ','おかけになられて','お座りして','かけて差し上げて'],'お＋Vます＋ください: おかけください.'],['Gọi điện hỏi ông Tanaka có ở đó không','田中様は|（　）でしょうか。',['いらっしゃいます','おります','参ります','ございます'],'Người phía đối phương → いらっしゃる.'],['Tặng quà cho thầy giáo','先生に|お土産を|（　）。',['差し上げました','くださいました','いただかれました','あげられました'],'Mình cho người trên → 差し上げる.'],['Nhận chỉ thị của khách','はい、|（　）。|すぐに|お持ちします。',['かしこまりました','わかりました','了解です','承知になりました'],'Với khách dùng かしこまりました hoặc 承知しました. 了解です không đủ lịch sự.']];
+const gKD=()=>{const x=pick(KD);return{t:x[0],s:x[1],o:x[2],a:x[2][0],e:x[3]}};
+
+const PROQ=[['ba',gBA],['jt',gJT],['hm',gHM],['cn',gCN],['kg',gKD]];
+mkQuiz($('#qBa'),'ba',gBA);mkQuiz($('#qJt'),'jt',gJT);mkQuiz($('#qHm'),'hm',gHM);mkQuiz($('#qCn'),'cn',gCN);mkQuiz($('#qKd'),'kg',gKD);
+document.querySelectorAll('.jpc').forEach(e=>{e.classList.add('jp');e.innerHTML=jp(e.textContent)});
+
+/* ===== Câu chuyện nhớ chữ (mẹo ghi nhớ theo bộ phận, không phải nguồn gốc chữ chính xác) ===== */
+const STORY={信:'亻 người + 言 lời nói: người giữ đúng lời nói thì đáng TIN.',認:'言 lời + 忍 nhẫn: nhẫn nại nghe hết lời người ta rồi mới công NHẬN.',議:'言 lời + 義 nghĩa: dùng lời bàn chuyện cho có lý lẽ, tức là NGHỊ luận.',証:'言 lời + 正 đúng: lời nói đúng sự thật là bằng CHỨNG.',訪:'言 lời + 方 phương hướng: hỏi đường tìm tới nhà ai đó để THĂM.',忘:'亡 mất + 心 tim: mất khỏi trái tim là QUÊN.',悲:'非 không + 心 tim: trái tim cứ nói “không” là đang BUỒN.',想:'相 nhìn nhau + 心 tim: nhìn ai mà trong lòng nghĩ tới, tức là TƯỞNG nhớ.',怒:'奴 nô lệ + 心 tim: trái tim kẻ bị bắt làm nô lệ đầy GIẬN dữ.',感:'咸 tất cả + 心 tim: mọi thứ chạm tới trái tim là CẢM.',泣:'氵 nước + 立 đứng: đứng đó mà nước mắt rơi là KHÓC.',笑:'竹 tre trên đầu: lá tre rung rinh như người đang CƯỜI.',疲:'疒 giường bệnh + 皮 da: da dẻ rã rời nằm bẹp là MỆT.',痛:'疒 giường bệnh: nằm bẹp vì ĐAU.',病:'疒 giường bệnh: người nằm trên giường là BỆNH.',婚:'女 cô gái + 昏 hoàng hôn: ngày xưa đón dâu lúc chiều tối, tức là KẾT HÔN.',娘:'女 cô gái + 良 tốt: cô gái ngoan trong nhà là CON GÁI.',孫:'子 con + 系 sợi nối: đứa trẻ nối tiếp dòng họ là CHÁU.',連:'辶 đi + 車 xe: các xe nối đuôi nhau đi là LIÊN tiếp.',返:'辶 đi + 反 ngược: đi ngược về là TRẢ LẠI.',送:'辶 đi: tiễn ai lên đường, GỬI đi.',過:'辶 đi: đi quá đà là QUÁ.',退:'辶 đi: bước lùi lại là RÚT LUI.',達:'辶 đi: đi tới được đích là ĐẠT.',違:'辶 đi + 韋 hai bàn chân ngược chiều: đi khác hướng là KHÁC, SAI.',港:'氵 nước + 巷 ngõ: con ngõ dẫn ra mặt nước, nơi tàu ghé là CẢNG.',油:'氵 chất lỏng + 由: chất lỏng béo ngậy là DẦU.',減:'氵 nước: nước vơi dần là GIẢM.',温:'氵 nước: nước ẤM.',菜:'艹 cỏ + 采 bàn tay hái: hái cỏ ăn được là RAU.',荷:'艹 cỏ + 何 người vác: người vác bó cỏ trên vai, tức là HÀNH LÝ.',落:'艹 lá + 氵 nước: lá RƠI xuống nước.',貯:'貝 vỏ sò (tiền thời xưa) + 宁 cất giữ: cất tiền đi là TIẾT KIỆM.',費:'貝 tiền: tiền bay đi là CHI PHÍ.',資:'次 kế tiếp + 貝 tiền: tiền để dành cho việc sau là VỐN.',税:'禾 lúa + 兑 đổi: ngày xưa nộp lúa cho triều đình, tức là THUẾ.',種:'禾 lúa + 重 nặng: hạt lúa nặng chắc giữ lại làm GIỐNG.',功:'工 việc + 力 sức: dốc sức làm việc thì có CÔNG.',加:'力 sức + 口 miệng: vừa làm vừa hô hào, sức mạnh được THÊM vào.',勝:'力 sức ở dưới cùng: dùng sức để THẮNG.',側:'亻 người + 則 quy tắc: người đứng đúng chỗ của mình ở một BÊN.',例:'亻 người + 列 hàng: người đứng đầu hàng làm VÍ DỤ.',保:'亻 người + 呆 em bé quấn tã: người ôm con để BẢO vệ.',健:'亻 người + 建 dựng: người đứng thẳng vững chãi là KHỎE.',便:'亻 người + 更 thay đổi: người biết xoay xở thì mọi việc TIỆN.',係:'亻 người + 系 sợi nối: người nối với người là quan HỆ.',焼:'火 lửa: NƯỚNG trên lửa.',煙:'火 lửa: lửa bốc lên KHÓI.',卵:'Trông như hai quả TRỨNG nằm trong tổ.',皿:'Trông như cái ĐĨA có chân nhìn ngang.',払:'扌 tay: đưa tay ra TRẢ tiền.',届:'尸 mái nhà: món hàng đã GỬI TỚI dưới mái nhà.',危:'Người co ro trên vách đá: NGUY hiểm.',込:'辶 đi + 入 vào: chen vào chỗ ĐÔNG người (chữ do người Nhật tự tạo).',覚:'Mắt 見 mở to dưới mái: tỉnh dậy, NHỚ ra.',喜:'Trống 壴 + 口 miệng: gõ trống ca hát vì VUI.',暖:'日 mặt trời: nắng làm ẤM.',冷:'冫 băng: LẠNH như băng.',熱:'灬 lửa ở dưới: NÓNG, SỐT.'};
+
+/* ===== XP, cấp độ, chuỗi ngày, âm thanh ===== */
+const LV=[[0,'初心者','người mới'],[100,'見習い','học việc'],[300,'一人前','vững tay'],[700,'達人','cao thủ'],[1300,'師匠','bậc thầy'],[2200,'N3合格者','sẵn sàng đỗ N3']];
+let XP=store.get('n3xp',{xp:0,d:0,dx:0,st:0}),combo=0,snd=store.get('n3snd',true),actx=null;
+const lvOf=x=>{let i=0;LV.forEach((l,j)=>{if(x>=l[0])i=j});return i};
+const tone=(seq)=>{if(!snd)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();let t=actx.currentTime;seq.forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+d);t+=d*.8})}catch(e){}};
+let tt=null;const toast=(m,bad,quiet,lv)=>{const el=$('#toast');el.textContent=m;el.className='on'+(bad?' bad':'')+(lv?' lv':'');clearTimeout(tt);tt=setTimeout(()=>el.className='',quiet?900:1600)};
+const drawXP=()=>{const i=lvOf(XP.xp),cur=LV[i],nx=LV[i+1];$('#lvN').textContent='Lv '+(i+1);$('#lvT').textContent=cur[1]+' · '+cur[2];
+  $('#stk').textContent=XP.st?`Chuỗi ${XP.st} ngày`:'';$('#xpBar').style.width=(nx?Math.round((XP.xp-cur[0])/(nx[0]-cur[0])*100):100)+'%';
+  const dx=XP.d===today()?XP.dx:0;$('#xpTxt').textContent=`Hôm nay ${dx}/100 XP${dx>=100?' (đạt mục tiêu)':''} · Tổng ${XP.xp} XP${nx?` · còn ${nx[0]-XP.xp} XP lên cấp`:''}`;$('#snd').textContent='Âm thanh: '+(snd?'bật':'tắt')};
+const addXP=n=>{const t=today(),before=lvOf(XP.xp);if(XP.d!==t){XP.st=XP.d===addDays(-1)?XP.st+1:1;XP.d=t;XP.dx=0}const hit=XP.dx<100&&XP.dx+n>=100;XP.xp+=n;XP.dx+=n;store.set('n3xp',XP);drawXP();
+  const after=lvOf(XP.xp);if(after>before){setTimeout(()=>{toast(`Lên cấp ${after+1}: ${LV[after][1]} (${LV[after][2]})`,0,0,1);tone([[523,.15],[659,.15],[784,.15],[1047,.35]])},700)}
+  else if(hit)setTimeout(()=>{toast('Đạt mục tiêu 100 XP hôm nay!',0,0,1);tone([[784,.15],[1047,.3]])},700)};
+const award=ok=>{if(ok){combo++;const g=10+Math.min(combo-1,5)*2;addXP(g);toast(`+${g} XP`+(combo>1?` · combo x${combo}`:''),0,1);tone(combo>2?[[880,.08],[1175,.08],[1568,.14]]:[[880,.08],[1319,.14]])}else{if(combo>1)toast(`Mất combo x${combo}`,1,1);combo=0;tone([[196,.18]])}};
+$('#snd').addEventListener('click',()=>{snd=!snd;store.set('n3snd',snd);drawXP();if(snd)tone([[880,.1]])});
+drawXP();
+
+/* ===== Trò chơi: Mưa chữ ===== */
+const RK=K.filter(x=>!x.hv.startsWith('('));
+let R={on:false};
+const rInfo=()=>$('#rInfo').textContent=`Mạng: ${'●'.repeat(Math.max(0,R.hearts||0))}${'○'.repeat(3-Math.max(0,R.hearts||0))} · Điểm: ${R.score||0} · Kỷ lục: ${store.get('n3rain',0)}`;
+const rOpts=()=>{const t=R.items[0];document.querySelectorAll('#rain .rk').forEach(e=>e.classList.remove('tg'));if(!t){$('#rO').innerHTML='';return}t.el.classList.add('tg');
+  if(R.tk===t)return;R.tk=t;$('#rO').innerHTML=shuf([t.x.hv,...shuf(RK.filter(y=>y.hv!==t.x.hv)).slice(0,3).map(y=>y.hv)]).map(o=>`<button class="btn" data-o="${esc(o)}">${esc(o)}</button>`).join('')};
+const rSpawn=()=>{const x=pick(RK),el=document.createElement('div');el.className='rk';el.textContent=x.k;el.style.left=(12+Math.random()*76)+'%';$('#rain').appendChild(el);R.items.push({x,el,y:-70})};
+const rStop=(over)=>{if(!R.on)return;R.on=false;cancelAnimationFrame(R.raf);R.items.forEach(i=>i.el.remove());R.items=[];$('#rO').innerHTML='';
+  if(over){const best=store.get('n3rain',0);if(R.score>best)store.set('n3rain',R.score);$('#rOv').innerHTML=`<b>Hết lượt!</b><span>Điểm: ${R.score}${R.score>best?' (kỷ lục mới!)':` · Kỷ lục: ${best}`}</span><button class="btn pri" id="rGo" style="justify-self:center">Chơi lại</button>`}$('#rOv').style.display='grid';rInfo()};
+const rStart=()=>{R={on:true,items:[],score:0,hearts:3,sp:38,gap:2600,acc:2000,last:performance.now(),tk:null};$('#rOv').style.display='none';$('#rF').textContent='';rInfo();
+  const H=$('#rain').clientHeight;const loop=t=>{if(!R.on)return;const dt=Math.min(.05,(t-R.last)/1000);R.last=t;R.acc+=dt*1000;if(R.acc>=R.gap){R.acc=0;rSpawn()}
+    for(const it of [...R.items]){it.y+=R.sp*dt;it.el.style.transform=`translateY(${it.y}px)`;if(it.y>H-70){R.items.splice(R.items.indexOf(it),1);it.el.remove();R.hearts--;combo=0;tone([[150,.25]]);
+      $('#rF').textContent=`Lỡ mất: ${it.x.k} = ${it.x.hv} (${it.x.m})${STORY[it.x.k]?'. '+STORY[it.x.k]:''}`;rInfo();if(R.hearts<=0){rStop(true);return}}}
+    rOpts();R.raf=requestAnimationFrame(loop)};R.raf=requestAnimationFrame(loop)};
+$('#rain').addEventListener('click',e=>{if(e.target.id==='rGo')rStart()});
+$('#rO').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!R.on||!R.items[0])return;const t=R.items[0];
+  if(b.dataset.o===t.x.hv){R.items.shift();t.el.classList.add('pop');setTimeout(()=>t.el.remove(),220);R.score++;R.sp=Math.min(140,R.sp+3);R.gap=Math.max(1100,R.gap-60);rec('hv',true);$('#rF').textContent=`${t.x.k} ${t.x.hv}: ${t.x.m}`;rInfo()}
+  else{rec('hv',false);b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),300)}});
+rInfo();
+
+/* ===== Trò chơi: Lật thẻ ===== */
+let M={};
+const mNew=()=>{clearInterval(M.t);const ks=shuf(RK).slice(0,8);M={open:[],done:0,s:0,start:0,lock:false};
+  $('#mm').innerHTML=shuf(ks.flatMap((x,i)=>[{v:x.k,id:i,hv:0},{v:x.hv,id:i,hv:1}])).map(c=>`<button class="mc${c.hv?' hv':''}" data-id="${c.id}" aria-label="Thẻ úp">${esc(c.v)}</button>`).join('');
+  M.ks=ks;$('#mInfo').textContent='0 giây · Kỷ lục: '+(store.get('n3mm',0)?store.get('n3mm',0)+' giây':'chưa có');$('#mF').textContent=''};
+$('#mm').addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b||M.lock||b.classList.contains('up')||b.classList.contains('ok'))return;
+  if(!M.start){M.start=Date.now();M.t=setInterval(()=>$('#mInfo').textContent=Math.round((Date.now()-M.start)/1000)+' giây',500)}
+  b.classList.add('up');b.setAttribute('aria-label',b.textContent);M.open.push(b);tone([[660,.05]]);
+  if(M.open.length===2){const[a,c]=M.open;M.open=[];
+    if(a.dataset.id===c.dataset.id&&a!==c){a.classList.add('ok');c.classList.add('ok');M.done++;const x=M.ks[+a.dataset.id];$('#mF').textContent=`${x.k} ${x.hv}: ${x.m}`;addXP(4);tone([[880,.08],[1319,.12]]);
+      if(M.done===8){clearInterval(M.t);const s=Math.round((Date.now()-M.start)/1000),best=store.get('n3mm',0);if(!best||s<best)store.set('n3mm',s);addXP(30);toast(`Xong trong ${s} giây! +30 XP`+(!best||s<best?' · kỷ lục mới':''),0,0,1);$('#mInfo').textContent=s+' giây'}}
+    else{M.lock=true;setTimeout(()=>{a.classList.remove('up');c.classList.remove('up');a.setAttribute('aria-label','Thẻ úp');c.setAttribute('aria-label','Thẻ úp');M.lock=false},800)}}});
+$('#mmNew').addEventListener('click',mNew);mNew();
+
+/* ===== Sơ đồ chữ ===== */
+const KM=Object.fromEntries(K.map(x=>[x.k,x]));
+const WX=`決定:けってい:quyết định;保存:ほぞん:lưu trữ;連続:れんぞく:liên tục;配送:はいそう:giao hàng;返送:へんそう:gửi trả lại;輸送:ゆそう:vận tải;航空便:こうくうびん:gửi đường hàng không;病状:びょうじょう:bệnh tình;必勝:ひっしょう:tất thắng;勝敗:しょうはい:thắng bại;勝負:しょうぶ:thắng thua, trận đấu;育成:いくせい:đào tạo;温暖:おんだん:ấm áp (khí hậu);加熱:かねつ:đun nóng;熱心:ねっしん:nhiệt tình, chăm chỉ;増減:ぞうげん:tăng giảm;加減:かげん:mức độ, điều chỉnh;減税:げんぜい:giảm thuế;増税:ぞうぜい:tăng thuế;職員:しょくいん:nhân viên;欠点:けってん:khuyết điểm;客席:きゃくせき:ghế khách;数量:すうりょう:số lượng;個数:こすう:số cái;決心:けっしん:quyết tâm;信用:しんよう:tín nhiệm;確信:かくしん:tin chắc;願望:がんぼう:nguyện vọng;失望:しつぼう:thất vọng;夫妻:ふさい:vợ chồng;党員:とういん:đảng viên;議員:ぎいん:nghị sĩ;経営:けいえい:kinh doanh, quản lý;経費:けいひ:kinh phí;決済:けっさい:thanh toán;勝利:しょうり:thắng lợi;敗戦:はいせん:bại trận;違反:いはん:vi phạm;相違:そうい:khác biệt;情熱:じょうねつ:nhiệt huyết;焼肉:やきにく:thịt nướng;菜食:さいしょく:ăn chay;塩分:えんぶん:lượng muối;油断:ゆだん:lơ là, chủ quan;卵焼き:たまごやき:trứng cuộn;港町:みなとまち:thành phố cảng;達成:たっせい:đạt được;受験:じゅけん:dự thi;付近:ふきん:vùng lân cận;認定:にんてい:chứng nhận;確定:かくてい:xác định;半信半疑:はんしんはんぎ:bán tín bán nghi;喜怒哀楽:きどあいらく:hỷ nộ ái lạc;悲劇:ひげき:bi kịch;疲労:ひろう:mệt mỏi;健全:けんぜん:lành mạnh;保健:ほけん:y tế (khác 保険 bảo hiểm);結束:けっそく:đoàn kết;連結:れんけつ:nối kết;退院:たいいん:xuất viện;入院:にゅういん:nhập viện;差別:さべつ:phân biệt đối xử;時差:じさ:lệch múi giờ;決勝:けっしょう:chung kết;必死:ひっし:hết sức, liều mạng;側面:そくめん:khía cạnh;危機:きき:khủng hoảng;税関:ぜいかん:hải quan;関税:かんぜい:thuế quan;不要:ふよう:không cần;安全:あんぜん:an toàn;生産者:せいさんしゃ:người sản xuất;配信:はいしん:phát sóng trực tuyến;返信:へんしん:trả lời tin nhắn;送信:そうしん:gửi tin;受信:じゅしん:nhận tin;通信:つうしん:thông tin liên lạc;冷静:れいせい:bình tĩnh;冷凍:れいとう:đông lạnh;温泉:おんせん:suối nước nóng;予算:よさん:ngân sách;求職:きゅうしょく:tìm việc;営業中:えいぎょうちゅう:đang mở cửa;品質:ひんしつ:chất lượng;認識:にんしき:nhận thức;痛感:つうかん:thấm thía`.split(';').map(s=>{const[w,r,m]=s.split(':');return{w,r,m}});
+const WORDS=[...new Map([...ALLW,...WX].map(w=>[w.w,w])).values()];
+const pairMap=a=>{const m={};a.forEach(([x,y])=>{(m[x]=m[x]||[]).push(y);(m[y]=m[y]||[]).push(x)});return m};
+const ANTK=pairMap([['増','減'],['勝','負'],['喜','悲'],['笑','泣'],['暖','冷'],['温','冷'],['夫','妻'],['加','減'],['送','受'],['覚','忘'],['信','疑'],['成','失'],['勝','敗'],['入','退']]);
+const ANTW=pairMap([['増加','減少'],['成功','失敗'],['輸出','輸入'],['出席','欠席'],['危険','安全'],['健康','病気'],['勝利','敗戦'],['暖房','冷房'],['必要','不要'],['増税','減税'],['希望','失望'],['入院','退院'],['送信','受信'],['税関','関税']]);
+const THEMES=[['Cảm xúc','喜悲怒笑泣感情想'],['Sức khỏe','病症状痛疲健康治命'],['Tiền bạc','費給払預貯資料税'],['Gia đình','婚妻夫娘孫育'],['Vận chuyển','輸港航便荷届配送受'],['Chính trị','政治議党選挙法律権'],['Ăn uống','焼皿卵菜塩油温冷熱'],['Thắng thua','勝負敗失成功戦争'],['Ý nghĩ','覚忘疑信想認確'],['Công việc','職員務営業給退客席']];
+const firstOn=x=>x&&x.on?x.on.split('・')[0]:'';
+let MC='経',mpTrail=['経'],mpSeen=new Set(store.get('n3seen',[]));
+const wordHV=w=>[...w].map(c=>KM[c]&&!KM[c].hv.startsWith('(')?KM[c].hv:null);
+const mpInfoK=()=>{const x=KM[MC];$('#mpInfo').innerHTML=`<div class="big">${esc(x.k)}</div><div class="hv">${esc(x.hv)}</div><div>${esc(x.m)}</div><div class="jp muted">${esc(x.on||'')} ／ ${esc(x.kun||'')}</div>${STORY[x.k]?`<div class="story">${esc(STORY[x.k])}</div>`:''}<p class="muted">Bấm vào một từ trên sơ đồ để xem cách ghép âm Hán Việt.</p><a class="btn" href="#han-tu" data-k="${esc(x.k)}" id="mpToK" style="display:inline-flex;align-items:center;text-decoration:none">Mở thẻ chữ và luyện viết</a>`};
+const mpInfoW=w=>{const hv=wordHV(w.w);const ant=ANTW[w.w];$('#mpInfo').innerHTML=`<div class="jp" style="font-size:40px;font-weight:700;color:var(--ai)">${esc(w.w)}</div><div class="jp muted">${esc(w.r)}</div><div><b>${esc(w.m)}</b></div>
+  <h3 style="margin-top:14px">Ghép âm Hán Việt</h3>${[...w.w].map((c,i)=>KM[c]?`<div><span class="jp" style="font-size:22px">${esc(c)}</span> <b style="color:var(--shu)">${esc(KM[c].hv)}</b> · ${esc(KM[c].m)}</div>`:/[一-龯]/.test(c)?`<div><span class="jp" style="font-size:22px">${esc(c)}</span> <span class="muted">(chưa có trong bộ 148 chữ)</span></div>`:'').join('')}
+  ${hv.every(Boolean)?`<p>→ <b>${esc(hv.join(' '))}</b></p>`:''}${ant?`<p><b style="color:var(--shu)">Trái nghĩa:</b> ${ant.map(a=>{const aw=WORDS.find(x=>x.w===a);return`<span class="jp">${esc(a)}</span>${aw?` (${esc(aw.m)})`:''}`}).join('、')}</p>`:''}`};
+const mpGo=k=>{if(!KM[k])return;MC=k;const i=mpTrail.indexOf(k);if(i>=0)mpTrail=mpTrail.slice(0,i+1);else mpTrail.push(k);if(mpTrail.length>10)mpTrail=mpTrail.slice(-10);
+  if(!mpSeen.has(k)){mpSeen.add(k);store.set('n3seen',[...mpSeen]);addXP(2);toast(`Khám phá ${k} ${KM[k].hv}: +2 XP · đã đi ${mpSeen.size}/${K.length} chữ`,0,1)}
+  drawMap();mpInfoK()};
+const drawMap=()=>{const s=$('#mmap'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const nar=W<560,c=KM[MC];
+  const ex=[],res=[];(ANTK[MC]||[]).filter(k=>KM[k]).forEach(k=>res.push({t:'a',k}));
+  const th=THEMES.find(t=>t[1].includes(MC));if(th)shuf([...th[1]].filter(k=>k!==MC&&KM[k]&&!(ANTK[MC]||[]).includes(k))).slice(0,nar?2:3).forEach(k=>res.push({t:'t',k,th:th[0]}));
+  K.filter(y=>y!==c&&firstOn(y)&&firstOn(y)===firstOn(c)).slice(0,nar?1:2).forEach(y=>res.push({t:'o',k:y.k}));
+  const ws=WORDS.filter(w=>w.w.includes(MC)).sort((a,b)=>a.w.length-b.w.length).slice(0,Math.max(3,(nar?9:12)-res.length));
+  ws.forEach(w=>ex.push({t:'w',w,ch:[...new Set([...w.w].filter(ch=>ch!==MC&&KM[ch]))].slice(0,2).map(k=>({t:'k',k})).concat((ANTW[w.w]||[]).slice(0,1).map(a=>({t:'aw',w:WORDS.find(x=>x.w===a)||{w:a,r:'',m:''}})))}));
+  const br=[...ex,...res],n=br.length,cx=W/2,cy=H/2,R=Math.min(W,H),r1=R*(nar?.27:.25),r2=Math.min(R*.47,r1+(nar?78:100));
+  const cl=(v,a,b)=>Math.max(a,Math.min(b,v));let E='',N='';
+  const kn=(x,y,k,cls,r)=>`<g class="nd ${cls}" data-k="${esc(k)}" tabindex="0" role="button" aria-label="${esc(k+' '+(KM[k]?.hv||''))}" transform="translate(${x},${y})"><circle r="${r}"/><text class="kt" style="font-size:${r*.95}px">${esc(k)}</text><text class="lb hv" y="${r+13}">${esc(KM[k]?.hv||'')}</text></g>`;
+  const wn=(x,y,w,cls)=>{const L=[...w.w].length,ww=L*16+22;return`<g class="nd ${cls}" data-w="${esc(w.w)}" tabindex="0" role="button" aria-label="${esc(w.w+' '+w.m)}" transform="translate(${x},${y})"><rect x="${-ww/2}" y="-16" width="${ww}" height="32" rx="16"/><text class="wt">${esc(w.w)}</text><text class="lb" y="29">${esc(w.r)}</text></g>`};
+  br.forEach((b,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,x=cl(cx+r1*Math.cos(a),50,W-50),y=cl(cy+r1*Math.sin(a),24,H-34);E+=`<line class="ed ${b.t}" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`;
+    if(b.t==='w'){N+=wn(x,y,b.w,'w');const m=b.ch.length;b.ch.forEach((ch,j)=>{const aa=a+(j-(m-1)/2)*(nar?.34:.24),X=cl(cx+r2*Math.cos(aa),30,W-30),Y=cl(cy+r2*Math.sin(aa),26,H-36);E+=`<line class="ed ${ch.t==='aw'?'aw':'k'}" x1="${x}" y1="${y}" x2="${X}" y2="${Y}"/>`;N+=ch.t==='aw'?wn(X,Y,ch.w,'aw'):kn(X,Y,ch.k,'k',nar?17:20)})}
+    else N+=kn(x,y,b.k,b.t,nar?20:24)});
+  N+=kn(cx,cy,MC,'c0',nar?34:42);s.innerHTML=E+N;
+  $('#mpTrail').innerHTML='<span class="muted">Đường đi:</span>'+mpTrail.map((k,i)=>`${i?'<span>→</span>':''}<button data-k="${esc(k)}" aria-label="Quay lại ${esc(k)}">${esc(k)}</button>`).join('')};
+const mapRO=new ResizeObserver(drawMap);mapRO.observe($('#mmap'));
+const mpAct=e=>{const g=e.target.closest('.nd');if(!g)return;if(g.dataset.k){if(g.dataset.k!==MC)mpGo(g.dataset.k)}else{const w=WORDS.find(x=>x.w===g.dataset.w);if(w)mpInfoW(w)}};
+$('#mmap').addEventListener('click',mpAct);$('#mmap').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();mpAct(e)}});
+$('#mpTrail').addEventListener('click',e=>{const b=e.target.closest('button');if(b)mpGo(b.dataset.k)});
+$('#mpRand').addEventListener('click',()=>mpGo(pick(K).k));
+$('#mpQ').addEventListener('change',e=>{const q=norm(e.target.value.trim());if(!q)return;const x=K.find(y=>y.k===e.target.value.trim())||K.find(y=>norm(y.hv)===q)||K.find(y=>norm(y.m).includes(q));if(x){mpGo(x.k);e.target.value=''}else toast('Không tìm thấy chữ này',1,1)});
+$('#mpInfo').addEventListener('click',e=>{const a=e.target.closest('#mpToK');if(a){selK=a.dataset.k;renderK()}});
+mpInfoK();
+
+/* ===== Phòng thí nghiệm ghép chữ ===== */
+const LABW=WORDS.filter(w=>{const a=[...w.w];return a.length>=2&&a.length<=4&&wordHV(w.w).every(Boolean)});
+let LB={},labS={n:0,ok:0};
+const labNew=()=>{const t=pick(LABW),cs=[...t.w];LB={t,cs,pos:0,miss:0};$('#labQ').innerHTML=`<small>Ghép thành từ có âm Hán Việt</small><b style="color:var(--shu)">${esc(wordHV(t.w).join(' '))}</b> <span class="muted">· ${esc(t.m)}</span>`;
+  $('#labS').innerHTML=cs.map(()=>'<span></span>').join('');$('#labF').textContent='';
+  $('#labP').innerHTML=shuf([...new Set([...cs,...shuf(K.filter(x=>!cs.includes(x.k))).slice(0,8-new Set(cs).size).map(x=>x.k)])]).map(k=>`<button class="btn" data-k="${esc(k)}">${esc(k)}</button>`).join('')};
+$('#labP').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||LB.pos>=LB.cs.length)return;const k=b.dataset.k;
+  if(k===LB.cs[LB.pos]){$('#labS').children[LB.pos].textContent=k;LB.pos++;tone([[700+LB.pos*120,.06]]);if(LB.pos===LB.cs.length){labS.n++;const ok=!LB.miss;if(ok)labS.ok++;rec('lab',ok);$('#labF').innerHTML=`<span class="jp" style="font-size:20px">${esc(LB.t.w)}（${esc(LB.t.r)}）</span> · ${esc(LB.t.m)}`;$('#labSc').textContent=`${labS.ok}/${labS.n} ghép đúng ngay lần đầu`}}
+  else{LB.miss++;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),300);$('#labF').textContent=`Chưa đúng. Chữ tiếp theo có âm Hán Việt ${KM[LB.cs[LB.pos]].hv}.`;if(LB.miss===1){combo=0;tone([[196,.18]])}}});
+$('#labN').addEventListener('click',labNew);labNew();
+
+/* ===== Đảo chữ ===== */
+const FL=[[['会社','かいしゃ','HỘI XÃ','công ty'],['社会','しゃかい','XÃ HỘI','xã hội']],[['日本','にほん','NHẬT BẢN','Nhật Bản'],['本日','ほんじつ','BẢN NHẬT','hôm nay (trang trọng)']],[['学科','がっか','HỌC KHOA','khoa, chuyên ngành'],['科学','かがく','KHOA HỌC','khoa học']],[['牛乳','ぎゅうにゅう','NGƯU NHŨ','sữa bò'],['乳牛','にゅうぎゅう','NHŨ NGƯU','bò sữa']],[['学力','がくりょく','HỌC LỰC','học lực'],['力学','りきがく','LỰC HỌC','cơ học']],[['現実','げんじつ','HIỆN THỰC','hiện thực'],['実現','じつげん','THỰC HIỆN','thực hiện']],[['階段','かいだん','GIAI ĐOẠN','cầu thang (bẫy!)'],['段階','だんかい','ĐOẠN GIAI','giai đoạn']],[['税関','ぜいかん','THUẾ QUAN','hải quan'],['関税','かんぜい','QUAN THUẾ','thuế quan']]];
+$('#flipL').innerHTML=FL.map(p=>`<div class="box">${p.map(w=>`<div><span><span class="jp">${esc(w[0])}</span> <span class="jp muted">${esc(w[1])}</span></span><span><b style="color:var(--shu)">${esc(w[2])}</b> · ${esc(w[3])}</span></div>`).join('')}</div>`).join('');
+const RV=[['紹介','しょうかい','THIỆU GIỚI','giới thiệu'],['平和','へいわ','BÌNH HÒA','hòa bình'],['制限','せいげん','CHẾ HẠN','hạn chế'],['長所','ちょうしょ','TRƯỜNG SỞ','sở trường, điểm mạnh'],['関税','かんぜい','QUAN THUẾ','thuế quan'],['苦痛','くつう','KHỔ THỐNG','đau khổ']];
+$('#revL').innerHTML=RV.map(w=>`<div class="box"><div><span class="jp">${esc(w[0])}</span><span class="jp muted">${esc(w[1])}</span></div><div><span>Nhật: <b style="color:var(--shu)">${esc(w[2])}</b></span><span>Việt: <b>${esc(w[3])}</b></span></div></div>`).join('');
+
+/* ===== Luyện viết ===== */
+const padRO=new ResizeObserver(en=>{for(const x of en)if(x.contentRect.width&&x.target.width!==Math.round(x.contentRect.width*(devicePixelRatio||1)))initPad()});
+const initPad=()=>{const cv=$('#wpC');if(!cv)return;padRO.disconnect();padRO.observe(cv);const dpr=devicePixelRatio||1,S=cv.clientWidth;if(!S)return;cv.width=Math.round(S*dpr);cv.height=Math.round(S*dpr);const g=cv.getContext('2d');g.scale(dpr,dpr);g.lineCap='round';g.lineJoin='round';g.lineWidth=Math.max(6,S/26);g.strokeStyle=getComputedStyle(document.body).color;
+  let dn=false,n=0;const P=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  cv.onpointerdown=e=>{dn=true;cv.setPointerCapture(e.pointerId);const[x,y]=P(e);g.beginPath();g.moveTo(x,y);n++;$('#wpN').textContent=`Đã viết ${n} nét`};
+  cv.onpointermove=e=>{if(!dn)return;const[x,y]=P(e);g.lineTo(x,y);g.stroke()};cv.onpointerup=cv.onpointercancel=()=>dn=false;
+  $('#wpClr').onclick=()=>{g.clearRect(0,0,S,S);n=0;$('#wpN').textContent='Đã viết 0 nét'};
+  $('#wpT').onclick=()=>{const t=$('#wpG');t.hidden=!t.hidden;$('#wpT').textContent=t.hidden?'Hiện chữ mẫu':'Ẩn chữ mẫu (tự viết)'}};
+
+$('#kd').addEventListener('click',e=>{const s=e.target.closest('.say');if(s){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s.dataset.say);u.lang='ja-JP';u.rate=.9;speechSynthesis.speak(u)}catch(err){toast('Trình duyệt này không đọc được tiếng Nhật',1,1)}return}
+  const m=e.target.closest('#kToMap');if(m){mpGo(m.dataset.k);location.hash='so-do'}});
+/* ===== Tabs ===== */
+const TABS=[['lo-trinh','Lộ trình'],['tro-choi','Trò chơi'],['so-do','Sơ đồ chữ'],['han-tu','Hán tự'],['han-viet','Mẹo Hán Việt'],['ngu-phap','Ngữ pháp'],['kinh-ngu','Kính ngữ'],['ngu-canh','Học như LLM'],['thi-thu','Thi thử'],['bien-am','Biến âm',1],['tu-tha','Tự/Tha',1],['phan-biet','Phân biệt',1],['doc-hieu','Đọc hiểu',1],['diem-yeu','Điểm yếu',1]];
+$('#nav').innerHTML=TABS.map(t=>`<a href="#${t[0]}" data-t="${t[0]}" class="${t[2]?'p pro-only':''}">${t[1]}</a>`).join('')+`<button class="probtn" id="proBtn" aria-pressed="false">Chế độ Pro</button>`;
+const setPro=on=>{document.body.classList.toggle('pro',on);$('#proBtn').setAttribute('aria-pressed',on);$('#proBtn').textContent=on?'Pro: đang bật':'Chế độ Pro';store.set('n3pro',on)};
+$('#proBtn').addEventListener('click',()=>{const on=!document.body.classList.contains('pro');setPro(on);if(!on&&TABS.find(t=>t[0]===location.hash.slice(1))?.[2])location.hash='lo-trinh'});
+setPro(!!store.get('n3pro',false));
+const route=()=>{let h=location.hash.slice(1);const tb=TABS.find(t=>t[0]===h);if(tb&&tb[2]&&!document.body.classList.contains('pro'))setPro(true);const id=tb?h:'lo-trinh';if(id!=='tro-choi')rStop(false);if(id==='diem-yeu')renderStats();
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));
+  document.querySelectorAll('#nav a').forEach(a=>{a.classList.toggle('on',a.dataset.t===id);if(a.dataset.t===id)a.scrollIntoView({block:'nearest',inline:'nearest'})})};
+addEventListener('hashchange',route);
+renderK();renderG();gNext();cNext();route();
+}
+</script>
+</body>
+</html>
