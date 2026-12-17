@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>N3 cấp tốc</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif+JP:wght@500;700&family=Noto+Sans+JP:wght@400;700&family=Klee+One:wght@600&display=swap" rel="stylesheet">
@@ -12,14 +12,14 @@
    PICTURE: bảng đếm ngược ngày thi với 3 phần thi như các ô tô màu
    COLOUR and TYPE: giấy trắng, mực chàm 藍, dấu son 朱; Be Vietnam Pro + Noto Serif JP
    LAYOUT: thanh tab ngang, mỗi tab một công cụ dùng được ngay */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--card:light-dark(#f3f5fa,#182033);--line:light-dark(#d9deea,#2a3550);--ink:light-dark(#1b2540,#e8ecf5);--mute:light-dark(#5b6684,#9aa6c2);--ai:light-dark(#22346e,#8fa8f0);--shu:light-dark(#c8352a,#ff7a6b);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#0f1420);--card:light-dark(#f1ece2,#182033);--line:light-dark(#e2dccf,#2a3550);--ink:light-dark(#1b2540,#e8ecf5);--mute:light-dark(#5b6684,#9aa6c2);--ai:light-dark(#22346e,#8fa8f0);--shu:light-dark(#c8352a,#ff7a6b);--ok:light-dark(#1f7a4d,#5fd39a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 .jp,.c{font-family:"Noto Sans JP",sans-serif;word-break:keep-all;line-break:strict}
 .c{display:inline-block}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:auto}
-h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
 h3{font-size:18px;margin:22px 0 8px}
 button,input,select{font:inherit;color:inherit}
 .btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer}
@@ -33,53 +33,92 @@ pre,.scroll{overflow-x:auto}
 <body>
 
 <style>
-.top{background:var(--ai);color:#fff}
-.top .band{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
-.top h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 10px}
-.top p{margin:0;opacity:.9;max-width:56ch}
-.sheet{background:#fff;color:#1b2540;border-radius:14px;padding:20px;box-shadow:0 12px 0 rgba(0,0,0,.18)}
-.cd{display:flex;align-items:baseline;gap:10px}
-.cd b{font-size:clamp(56px,9vw,84px);line-height:1;color:#c8352a;font-family:"Noto Serif JP",serif}
-.cd input{border:1px solid #d9deea;border-radius:8px;padding:6px 8px;font-size:16px;min-height:44px}
-.parts{display:grid;gap:8px;margin-top:14px}
-.part{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;font-size:14px}
-.bub{display:flex;gap:5px;grid-column:1/-1}
-.bub i{flex:1;height:12px;border-radius:6px;border:1.5px solid #22346e}
-.bub i.f{background:#22346e}
-@media(max-width:760px){.top .band{grid-template-columns:1fr}}
-nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav.tabs .scroll{display:flex;gap:4px;padding:6px max(4vw,12px);max-width:1240px;margin:auto}
-nav.tabs a{flex:none;padding:10px 14px;border-radius:10px;text-decoration:none;color:var(--mute);font-weight:600;white-space:nowrap}
-nav.tabs a.on{background:var(--card);color:var(--ai)}
-nav.tabs a.p{color:var(--shu)}
 .probtn{flex:none;margin-left:auto;min-height:40px;padding:6px 14px;border-radius:20px;border:1.5px solid var(--shu);background:var(--bg);color:var(--shu);font-weight:800;cursor:pointer;white-space:nowrap}
 body.pro .probtn{background:var(--shu);color:#fff}
 body:not(.pro) .pro-only{display:none!important}
-.xp{margin:4px 0 14px;padding:12px;border-radius:12px;background:#eef1f8}
-.xpt{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
 .xpt b{color:#22346e;font-size:20px}.xpt .jp{font-weight:700}
-.xpt .stk{margin-left:auto;color:#c8352a;font-weight:800;white-space:nowrap}
-.xpb{height:10px;border-radius:5px;background:#d9deea;overflow:hidden;margin:6px 0}.xpb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22346e,#c8352a);transition:width .5s}
-.snd{border:0;background:none;color:#22346e;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;min-height:32px;padding:0}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,40px);opacity:0;z-index:30;background:var(--ai);color:var(--bg);padding:10px 18px;border-radius:24px;font-weight:700;transition:.25s;pointer-events:none;white-space:nowrap;max-width:92vw}
 #toast.on{opacity:1;transform:translate(-50%,0)}#toast.bad{background:var(--shu);color:#fff}#toast.lv{background:#e9b949;color:#1b2540}
 .story{border-left:4px solid #e9b949;background:color-mix(in srgb,#e9b949 14%,transparent);padding:8px 12px;border-radius:0 10px 10px 0;margin:10px 0}
 </style>
-<header class="top"><div class="band">
-  <div>
-    <h1 data-i="ttl">Tiếng Nhật</h1>
-    <p data-i="sub"></p>
-    <div class="lvs" id="lvs" role="group" aria-label="Chọn cấp đang học"></div>
-    <div class="sets"><label><span data-i="ul">Giao diện</span> <select id="ulSel" class="btn"><option value="vi">Tiếng Việt</option><option value="ja">日本語</option><option value="en">English</option></select></label><label><span data-i="ml">Nghĩa</span> <select id="mlSel" class="btn"><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="both">Việt + Anh</option></select></label><label class="btn"><input type="checkbox" id="kjSel"> <span data-i="kjc">Tô màu kanji</span></label></div>
-  </div>
-  <div class="sheet">
-    <div class="cd"><b id="days">–</b><span data-i="days">ngày đến kỳ thi</span></div>
-    <label class="muted" for="exd" data-i="exd">Ngày thi của bạn (xem lịch trên jlpt.jp):</label>
-    <input type="date" id="exd" value="">
-    <div class="xp"><div class="xpt"><b id="lvN">Lv 1</b><span class="jp" id="lvT"></span><span class="stk" id="stk"></span></div><div class="xpb"><i id="xpBar"></i></div><div class="muted" id="xpTxt" style="color:#5b6684"></div><button class="snd" id="snd">Âm thanh: bật</button></div>
+<style>
+/* Thanh trên gọn: cấp, ngày thi, ngôn ngữ, cài đặt. Phần giới thiệu và số liệu nằm trong bảng kéo lên. */
+.appbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:8px max(4vw,12px);padding-top:max(8px,env(safe-area-inset-top));background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px)}
+.appbar .sp{flex:1}
+.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:0;background:var(--card);color:var(--ink);font-weight:800;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;transition:transform .14s cubic-bezier(.2,.8,.2,1),background .2s}
+.chip:active,.btn:active,.gab:active,.seg button:active{transform:scale(.95)}
+.chip.lvc{background:var(--shu);color:#fff;font-size:15px}
+.chip.lvc svg{opacity:.8}
+.chip.dp b{font-variant-numeric:tabular-nums;color:var(--shu);font-size:17px}.chip.dp span{font-weight:600;font-size:13px;color:var(--mute)}
+.chip.lg{min-width:48px;justify-content:center;font-size:14px;letter-spacing:.02em}
+.chip.ic{width:40px;padding:0;justify-content:center}
+.xpline{position:absolute;left:0;right:0;bottom:0;height:3px;background:color-mix(in srgb,var(--line) 60%,transparent)}
+.xpline i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ai),var(--shu));border-radius:0 3px 3px 0;transition:width .6s}
+nav.tabs{display:none}
+/* Bảng kéo lên */
+.bd{position:fixed;inset:0;z-index:40;background:rgba(10,14,24,.38);opacity:0;transition:opacity .25s;pointer-events:none}
+.bd.on{opacity:1;pointer-events:auto}
+.sh{position:fixed;left:50%;bottom:0;z-index:41;width:min(560px,100%);max-height:88vh;overflow:auto;transform:translate(-50%,105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);background:var(--bg);border-radius:24px 24px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.18)}
+.sh.on{transform:translate(-50%,0)}
+.sh .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+.sh h1{font-size:22px;line-height:1.2;margin:4px 0 2px;text-wrap:balance}
+.sh h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:20px 0 8px}
+.sh .sub{font-size:14px;color:var(--mute);margin:0}
+.tile{background:var(--card);border-radius:18px;padding:14px 16px}
+.tile+.tile{margin-top:10px}
+.cd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cd b{font-size:48px;line-height:1;color:var(--shu);font-family:"Noto Serif JP",serif;font-variant-numeric:tabular-nums}
+.cd input{margin-left:auto;border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;font-size:16px;min-height:44px;background:var(--bg)}
+.parts{display:grid;gap:8px;margin-top:12px}
+.part{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;font-size:14px}
+.bub{display:flex;gap:5px;grid-column:1/-1}
+.bub i{flex:1;height:10px;border-radius:5px;border:1.5px solid var(--ai)}
+.bub i.f{background:var(--ai)}
+.xpt{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.xpt b{color:var(--ai);font-size:20px}.xpt .jp{font-weight:700}
+.xpt .stk{margin-left:auto;color:var(--shu);font-weight:800;white-space:nowrap}
+.snd{border:0;background:none;color:var(--ai);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;min-height:32px;padding:0}
+.row{display:flex;align-items:center;gap:10px;justify-content:space-between;min-height:48px}
+.row+.row{border-top:1px solid var(--line)}
+.seg{display:inline-flex;background:var(--bg);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:none;border-radius:999px;min-height:36px;padding:4px 12px;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,transform .14s}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sw{appearance:none;-webkit-appearance:none;width:50px;height:30px;border-radius:15px;background:var(--line);position:relative;cursor:pointer;transition:background .2s;flex:none;margin:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.sw:checked{background:var(--ok)}.sw:checked::after{transform:translateX(20px)}
+.hid{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<header class="appbar" id="appbar">
+  <button class="chip lvc" id="lvChip" aria-label="Chọn cấp"><span id="lvCur">N3</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button class="chip dp" id="dChip" aria-label="Ngày đến kỳ thi"><b id="daysP">–</b><span data-i="dshort">ngày</span></button>
+  <span class="sp"></span>
+  <button class="chip lg" id="lgChip" aria-label="Đổi ngôn ngữ giao diện">VI</button>
+  <button class="chip ic" id="setChip" aria-label="Cài đặt"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  <div class="xpline"><i id="xpBar"></i></div>
+</header>
+<div class="bd" id="shBd"></div>
+<section class="sh" id="sh" role="dialog" aria-label="Cấp, ngày thi và cài đặt" aria-hidden="true">
+  <div class="grab"></div>
+  <h1 data-i="ttl">Tiếng Nhật</h1>
+  <p class="sub" data-i="sub"></p>
+  <h3 data-i="lvl">Cấp đang học</h3>
+  <div class="lvs" id="lvs" role="group" aria-label="Chọn cấp đang học"></div>
+  <h3 data-i="exh">Kỳ thi</h3>
+  <div class="tile">
+    <div class="cd"><b id="days">–</b><span data-i="days">ngày đến kỳ thi</span><input type="date" id="exd" value="" aria-label="Ngày thi"></div>
+    <div class="muted" data-i="exd">Ngày thi của bạn (xem lịch trên jlpt.jp):</div>
     <div class="parts" id="parts"></div>
   </div>
-</div></header>
+  <div class="tile xp"><div class="xpt"><b id="lvN">Lv 1</b><span class="jp" id="lvT"></span><span class="stk" id="stk"></span></div><div class="muted" id="xpTxt"></div></div>
+  <h3 data-i="disp">Hiển thị</h3>
+  <div class="tile">
+    <div class="row"><span data-i="ml">Nghĩa</span><div class="seg" id="mlSeg"><button data-v="vi">Việt</button><button data-v="en">Anh</button><button data-v="both">Việt + Anh</button></div></div>
+    <div class="row"><label for="kjSel" data-i="kjc">Tô màu kanji</label><input type="checkbox" class="sw" id="kjSel"></div>
+    <div class="row"><span>Pro</span><input type="checkbox" class="sw" id="proSw" aria-label="Chế độ Pro"></div>
+    <div class="row"><button class="snd" id="snd">Âm thanh: bật</button></div>
+  </div>
+  <div class="hid"><select id="ulSel"><option value="vi">Tiếng Việt</option><option value="ja">日本語</option><option value="en">English</option></select><select id="mlSel"><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="both">Việt + Anh</option></select></div>
+</section>
 <nav class="tabs"><div class="scroll" id="nav"></div></nav>
 
 <style>
@@ -510,6 +549,37 @@ body:not(.pro) .pro-only{display:none!important}
   <iframe id="tkF" data-src="tiep-khach/index.html?nhung=1" title="Tiếp khách vui nhộn"></iframe>
 </section>
 </main>
+<style>
+/* Nửa mặt trăng chọn chế độ: vuốt trái phải để đổi nhanh, chạm để mở vòng xoay */
+main{padding-bottom:120px}
+.moon{position:fixed;left:50%;bottom:0;z-index:25;transform:translateX(-50%);width:min(420px,100vw);height:0;pointer-events:none}
+.moon-cap{pointer-events:auto;position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:200px;height:84px;padding:14px 0 calc(6px + env(safe-area-inset-bottom));border:0;border-radius:100px 100px 0 0;background:var(--ink);color:var(--bg);display:grid;justify-items:center;align-content:start;gap:0;cursor:pointer;box-shadow:0 -6px 24px rgba(0,0,0,.18);touch-action:none;user-select:none;-webkit-user-select:none;transition:height .3s cubic-bezier(.2,.8,.2,1),width .3s cubic-bezier(.2,.8,.2,1)}
+.moon-cap b{font:700 26px/1 "Noto Serif JP",serif;transition:transform .25s}
+.moon-cap span{font-size:13px;font-weight:700;margin-top:4px;white-space:nowrap}
+.moon-cap i{position:absolute;top:30px;font-style:normal;opacity:.45;font-size:18px}.moon-cap i.l{left:26px}.moon-cap i.r{right:26px}
+.moon-cap.bump b{transform:scale(1.18)}
+.moon-dial{position:absolute;left:50%;bottom:0;width:min(400px,96vw);aspect-ratio:2/1;transform:translateX(-50%) scale(.6);transform-origin:50% 100%;opacity:0;pointer-events:none;border-radius:999px 999px 0 0;background:radial-gradient(circle at 50% 100%,var(--card) 0 58%,color-mix(in srgb,var(--card) 70%,var(--bg)) 58% 100%);box-shadow:0 -10px 40px rgba(0,0,0,.2);transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .22s;touch-action:none;overflow:hidden}
+.moon.open .moon-dial{transform:translateX(-50%) scale(1);opacity:1;pointer-events:auto}
+.moon.open .moon-cap{width:150px;height:74px}
+.moon.open .moon-cap i{display:none}
+.md-i{position:absolute;left:50%;bottom:0;width:62px;height:62px;margin:0 0 -31px -31px;border:0;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-content:center;justify-items:center;gap:1px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.1);transition:opacity .2s,background .2s;will-change:transform}
+.md-i b{font:700 22px/1 "Noto Serif JP",serif}
+.md-i small{font-size:10px;font-weight:700;color:var(--mute);white-space:nowrap;max-width:76px;overflow:hidden;text-overflow:ellipsis}
+.md-i.on{background:var(--shu);color:#fff}.md-i.on small{color:#fff}
+.md-i.p b{color:var(--shu)}.md-i.p.on b{color:#fff}
+.moon.drag .md-i{transition:none}
+.moon-bd{position:fixed;inset:0;z-index:24;background:rgba(10,14,24,.25);opacity:0;pointer-events:none;transition:opacity .2s}
+.moon-bd.on{opacity:1;pointer-events:auto}
+#toast{bottom:auto;top:calc(60px + env(safe-area-inset-top));transform:translate(-50%,-20px)}
+#toast.on{transform:translate(-50%,0)}
+.kp{z-index:45}
+@media (min-width:900px){.moon-cap{width:220px}}
+</style>
+<div class="moon-bd" id="moonBd"></div>
+<div class="moon" id="moon">
+  <div class="moon-dial" id="dial" role="listbox" aria-label="Chọn chế độ học"></div>
+  <button class="moon-cap" id="moonCap" aria-label="Chế độ đang học. Vuốt trái phải để đổi, chạm để mở vòng chọn" aria-expanded="false"><i class="l">‹</i><b id="moonK">漢</b><span id="moonL">Hán tự</span><i class="r">›</i></button>
+</div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="kp" class="kp" role="dialog" aria-label="Chữ Hán" hidden></div>
 <style>
@@ -559,9 +629,6 @@ body.nokjc .kj{color:inherit;cursor:auto;background:none}
 .lvs button{min-height:44px;min-width:58px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:800 16px "Be Vietnam Pro",sans-serif;cursor:pointer;display:grid;line-height:1.15;padding:4px 10px}
 .lvs button small{font-weight:400;font-size:11px;color:var(--mute)}
 .lvs button.on{background:var(--shu);border-color:var(--shu);color:#fff}.lvs button.on small{color:#fff}
-.sets{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px}
-.sets label{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
-.sets select{min-height:40px;padding:4px 8px;color:var(--ink)}
 .lvpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}
 .lvc{display:grid;gap:4px;text-align:left;background:var(--card);border:2px solid transparent;border-radius:14px;padding:14px;cursor:pointer;color:var(--ink);font:inherit}
 .lvc b{font-size:26px;color:var(--ai)}.lvc.on{border-color:var(--shu)}.lvc.on b{color:var(--shu)}.lvc span{font-size:14px}
@@ -768,7 +835,7 @@ const startM=pro=>{qs=mk(pro);clearInterval(tmr);const mn=MT[CUR]+(pro?10:0);let
 $('#mStart').addEventListener('click',()=>startM(false));$('#mPro').addEventListener('click',()=>startM(true));
 
 /* ===== Đếm ngược + phần thi ===== */
-const cd=()=>{store.set('n3date',$('#exd').value);const d=daysLeft();$('#days').textContent=d==null?'–':Math.max(0,d)};
+const cd=()=>{store.set('n3date',$('#exd').value);const d=daysLeft();$('#days').textContent=$('#daysP').textContent=d==null?'–':Math.max(0,d)};
 $('#exd').value=store.get('n3date','');$('#exd').addEventListener('change',()=>{cd();renderPlan()});cd();
 const learned=K.filter(x=>S[x.k]&&S[x.k].b>=3).length;
 $('#parts').innerHTML=EXAM[CUR].parts.map((p,i)=>`<div class="part"><span class="jp">${p[0]}</span><span class="muted">0–${p[1]} · liệt &lt;${p[2]}</span><div class="bub">${Array.from({length:10},(_,j)=>`<i class="${i===0&&j<Math.round(learned/K.length*10)?'f':''}"></i>`).join('')}</div></div>`).join('')+`<div class="muted">${CUR} · ô tô đậm = tỷ lệ Hán tự đã thuộc (${learned}/${K.length})</div>`;
@@ -1112,6 +1179,7 @@ const tkLoad=()=>{const f=$('#tkF');if(f.src)return;f.src=f.dataset.src;f.addEve
 const I18={ttl:[`Tiếng Nhật ${CUR}: Hán tự, ngữ pháp, nghe, đọc`,`Japanese ${CUR}: kanji, grammar, listening, reading`,`日本語 ${CUR}：漢字・文法・聴解・読解`],
  sub:['Học Hán tự qua âm Hán Việt, ngữ pháp qua câu điền chỗ trống, nghe bằng giọng đọc của máy, và kính ngữ dùng được ở quán. Bấm vào chữ Hán màu để xem cách đọc và nghĩa. Tiến độ lưu trên trình duyệt này.','Learn kanji through Sino-Vietnamese readings, grammar through fill-in sentences, listening with the device voice, and shop keigo. Tap a coloured kanji to see its reading and meaning. Progress is saved in this browser.','漢越音で漢字を、穴うめで文法を学び、音声で聴解、お店で使える敬語も練習。色のついた漢字をタップすると読み方と意味が出ます。進み具合はこのブラウザに保存されます。'],
  days:['ngày đến kỳ thi','days to the exam','試験まで（日）'],exd:['Ngày thi của bạn (xem lịch trên jlpt.jp):','Your exam date (see jlpt.jp):','試験日（jlpt.jpで確認）：'],
+ dshort:['ngày','days','日'],exh:['Kỳ thi','Exam','試験'],disp:['Hiển thị','Display','表示設定'],
  ul:['Giao diện','Interface','表示'],ml:['Nghĩa','Meaning','意味'],kjc:['Tô màu kanji','Colour kanji','漢字に色'],lvl:['Cấp đang học','Level','レベル']};
 const tr=k=>I18[k][['vi','en','ja'].indexOf(UL)]||I18[k][0];
 const applyUL=()=>{document.documentElement.lang=UL;document.querySelectorAll('[data-i]').forEach(el=>el.textContent=tr(el.dataset.i));document.title=`${UL==='ja'?'日本語':UL==='en'?'Japanese':'Tiếng Nhật'} ${CUR}`;
@@ -1143,14 +1211,64 @@ $('#mStart').textContent=`Bắt đầu đề mới (${MT[CUR]} phút)`;
 /* ===== Tabs ===== */
 const TABS=[['lo-trinh','Lộ trình',0,['Lộ trình','Plan','プラン']],['han-tu','Hán tự',0,['Hán tự','Kanji','漢字']],['ngu-phap','Ngữ pháp',0,['Ngữ pháp','Grammar','文法']],['nghe','Nghe',0,['Nghe','Listening','聴解']],['doc-hieu','Đọc hiểu',0,['Đọc hiểu','Reading','読解']],['thi-thu','Thi thử',0,['Thi thử','Mock test','模試']],['tiep-khach','Tiếp khách',0,['Tiếp khách','Service','接客']],['tra-tu','Tra từ',0,['Tra từ','Dictionary','辞書']],['tro-choi','Trò chơi',0,['Trò chơi','Games','ゲーム']],['so-do','Sơ đồ chữ',0,['Sơ đồ chữ','Kanji map','漢字マップ']],['kinh-ngu','Kính ngữ',0,['Kính ngữ','Keigo','敬語']],['han-viet','Mẹo Hán Việt',0,['Mẹo Hán Việt','Sino-Viet tips','漢越音']],['ngu-canh','Học như LLM',0,['Học như LLM','Context','文脈']],['xep-cap','Xếp cấp',0,['Xếp cấp','Placement','レベル判定']],['bien-am','Biến âm',1,['Biến âm','Sound change','音便']],['tu-tha','Tự/Tha',1,['Tự/Tha','Transitivity','自他']],['phan-biet','Phân biệt',1,['Phân biệt','Confusables','使い分け']],['diem-yeu','Điểm yếu',1,['Điểm yếu','Weak points','苦手']]];
 $('#nav').innerHTML=TABS.map(t=>`<a href="#${t[0]}" data-t="${t[0]}" class="${t[2]?'p pro-only':''}">${t[1]}</a>`).join('')+`<button class="probtn" id="proBtn" aria-pressed="false">Chế độ Pro</button>`;
-const setPro=on=>{document.body.classList.toggle('pro',on);$('#proBtn').setAttribute('aria-pressed',on);$('#proBtn').textContent=on?'Pro: đang bật':'Chế độ Pro';store.set('n3pro',on)};
+const setPro=on=>{document.body.classList.toggle('pro',on);$('#proBtn').setAttribute('aria-pressed',on);$('#proBtn').textContent=on?'Pro: đang bật':'Chế độ Pro';store.set('n3pro',on);$('#proSw').checked=on};
 $('#proBtn').addEventListener('click',()=>{const on=!document.body.classList.contains('pro');setPro(on);if(!on&&TABS.find(t=>t[0]===location.hash.slice(1))?.[2])location.hash='lo-trinh'});
 setPro(!!store.get('n3pro',false));
 const route=()=>{let h=location.hash.slice(1);const tb=TABS.find(t=>t[0]===h);if(tb&&tb[2]&&!document.body.classList.contains('pro'))setPro(true);const id=tb?h:'lo-trinh';if(id!=='tro-choi')rStop(false);if(id==='diem-yeu')renderStats();if(id==='tiep-khach')tkLoad();if(id==='lo-trinh')renderPlan();if(id!=='nghe')speechSynthesis.cancel();
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));
-  document.querySelectorAll('#nav a').forEach(a=>{a.classList.toggle('on',a.dataset.t===id);if(a.dataset.t===id)a.scrollIntoView({block:'nearest',inline:'nearest'})})};
-addEventListener('hashchange',route);
-renderK();renderG();gNext();cNext();renderPlan();renderTD();applyUL();route();document.querySelectorAll('.kjx').forEach(kjWrap);
+  document.querySelectorAll('#nav a').forEach(a=>{a.classList.toggle('on',a.dataset.t===id)});if(window.__moon)moonDraw()};
+addEventListener('hashchange',route);window.__moon=1;
+/* ===== Thanh trên, bảng kéo lên, nửa mặt trăng ===== */
+const hap=(n=8)=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+const shOpen=(on,focus)=>{$('#sh').classList.toggle('on',on);$('#shBd').classList.toggle('on',on);$('#sh').setAttribute('aria-hidden',!on);if(on){hap();$('#sh').scrollTop=0;if(focus){const el=$(focus);if(el)setTimeout(()=>el.scrollIntoView({block:'center',behavior:'smooth'}),220)}}};
+$('#lvChip').addEventListener('click',()=>shOpen(true,'#lvs'));
+$('#dChip').addEventListener('click',()=>shOpen(true,'#exd'));
+$('#setChip').addEventListener('click',()=>shOpen(true,'#mlSeg'));
+$('#shBd').addEventListener('click',()=>shOpen(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'){shOpen(false);moonOpen(false)}});
+{let y0=null;$('#sh').addEventListener('touchstart',e=>{y0=$('#sh').scrollTop<=0?e.touches[0].clientY:null},{passive:true});$('#sh').addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>80)shOpen(false);y0=null})}
+$('#lvCur').textContent=CUR;
+/* đổi ngôn ngữ một chạm: VI → 日 → EN */
+const LGS=['vi','ja','en'],LGL={vi:'VI',ja:'日本',en:'EN'};
+const lgDraw=()=>{$('#lgChip').textContent=LGL[UL];$('#lgChip').setAttribute('aria-label','Ngôn ngữ giao diện: '+$('#ulSel').selectedOptions[0].text)};
+$('#lgChip').addEventListener('click',()=>{const v=LGS[(LGS.indexOf(UL)+1)%3];$('#ulSel').value=v;$('#ulSel').dispatchEvent(new Event('change'));lgDraw();moonDraw();hap();toast($('#ulSel').selectedOptions[0].text,0,1)});
+const mlDraw=()=>$('#mlSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ML));
+$('#mlSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#mlSel').value=b.dataset.v;$('#mlSel').dispatchEvent(new Event('change'));mlDraw();hap()});
+$('#proSw').addEventListener('change',()=>{if(document.body.classList.contains('pro')!==$('#proSw').checked)$('#proBtn').click();moonDraw()});
+/* nửa mặt trăng */
+const MK={'lo-trinh':'道','han-tu':'漢','ngu-phap':'文','nghe':'聴','doc-hieu':'読','thi-thu':'試','tiep-khach':'客','tra-tu':'辞','tro-choi':'遊','so-do':'図','kinh-ngu':'敬','han-viet':'越','ngu-canh':'脈','xep-cap':'級','bien-am':'音','tu-tha':'他','phan-biet':'別','diem-yeu':'弱'};
+const mTabs=()=>TABS.filter(t=>!t[2]||document.body.classList.contains('pro'));
+const mName=t=>(t[3]&&t[3][['vi','en','ja'].indexOf(UL)])||t[1];
+const MSTEP=24;let mRot=0,mCur=0;
+const mPlace=()=>{const d=$('#dial'),R=d.clientWidth/2-40||160;d.querySelectorAll('.md-i').forEach((el,i)=>{const a=(i-mRot)*MSTEP;el.style.transform=`rotate(${a}deg) translateY(${-R}px) rotate(${-a}deg)`;el.style.opacity=Math.abs(a)>100?0:Math.abs(a)>76?.35:1;el.style.pointerEvents=Math.abs(a)>84?'none':'';el.classList.toggle('on',i===Math.round(mRot))})};
+const moonDraw=()=>{const ts=mTabs(),id=location.hash.slice(1);mCur=Math.max(0,ts.findIndex(t=>t[0]===id));mRot=mCur;
+  $('#dial').innerHTML=ts.map((t,i)=>`<button class="md-i${t[2]?' p':''}" role="option" data-mi="${i}" aria-label="${esc(mName(t))}"><b>${MK[t[0]]||'・'}</b><small>${esc(mName(t))}</small></button>`).join('');
+  const t=ts[mCur]||ts[0];$('#moonK').textContent=MK[t[0]]||'・';$('#moonL').textContent=mName(t);mPlace()};
+const moonOpen=on=>{$('#moon').classList.toggle('open',on);$('#moonBd').classList.toggle('on',on);$('#moonCap').setAttribute('aria-expanded',on);if(on){mRot=mCur;mPlace();hap()}};
+const moonGo=i=>{const ts=mTabs();i=Math.max(0,Math.min(ts.length-1,i));if(location.hash.slice(1)!==ts[i][0])location.hash=ts[i][0];else moonDraw();hap(12);$('#moonCap').classList.add('bump');setTimeout(()=>$('#moonCap').classList.remove('bump'),220)};
+$('#moonBd').addEventListener('click',()=>moonOpen(false));
+{/* vuốt trên nửa mặt trăng: trái phải đổi chế độ, chạm mở vòng */
+ let x0=null,y0=0,moved=false;const cap=$('#moonCap');
+ cap.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;moved=false;cap.setPointerCapture&&cap.setPointerCapture(e.pointerId)});
+ cap.addEventListener('pointermove',e=>{if(x0!=null&&Math.abs(e.clientX-x0)>10)moved=true});
+ cap.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;const open=$('#moon').classList.contains('open');
+   if(!open&&Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)){moonGo(mCur+(dx<0?1:-1));return}
+   if(!open&&dy<-30){moonOpen(true);return}
+   if(!moved)moonOpen(!open)});
+ cap.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){moonGo(mCur+1);e.preventDefault()}if(e.key==='ArrowLeft'){moonGo(mCur-1);e.preventDefault()}});
+ cap.addEventListener('click',e=>{if(e.detail===0)moonOpen(!$('#moon').classList.contains('open'))});
+}
+{/* xoay vòng: kéo ngang để xoay, thả ra là dừng ở chế độ gần nhất */
+ const d=$('#dial');let x0=null,r0=0,mv=false,last=0;
+ d.addEventListener('pointerdown',e=>{x0=e.clientX;r0=mRot;mv=false;last=Math.round(mRot);$('#moon').classList.add('drag')});
+ d.addEventListener('pointermove',e=>{if(x0==null)return;const dx=e.clientX-x0;if(Math.abs(dx)>6){mv=true;d.setPointerCapture&&d.setPointerCapture(e.pointerId)}if(!mv)return;const R=d.clientWidth/2-40||160,per=R*MSTEP*Math.PI/180,n=mTabs().length-1;
+   let r=r0-dx/per;if(r<0)r=r*.3;if(r>n)r=n+(r-n)*.3;mRot=r;mPlace();const k=Math.round(r);if(k!==last&&k>=0&&k<=n){last=k;hap(5)}});
+ const end=e=>{if(x0==null)return;x0=null;$('#moon').classList.remove('drag');if(mv){const k=Math.max(0,Math.min(mTabs().length-1,Math.round(mRot)));mRot=k;mPlace();setTimeout(()=>{moonGo(k);moonOpen(false)},180)}else{const b=e.target.closest('.md-i');if(b){mRot=+b.dataset.mi;mPlace();setTimeout(()=>{moonGo(+b.dataset.mi);moonOpen(false)},160)}}};
+ d.addEventListener('pointerup',end);d.addEventListener('pointercancel',end);
+ d.addEventListener('click',e=>{if(e.detail===0){const b=e.target.closest('.md-i');if(b){moonGo(+b.dataset.mi);moonOpen(false)}}});
+}
+addEventListener('resize',()=>mPlace());
+renderK();renderG();gNext();cNext();renderPlan();renderTD();applyUL();lgDraw();mlDraw();$('#proSw').checked=document.body.classList.contains('pro');route();document.querySelectorAll('.kjx').forEach(kjWrap);
 }
 </script>
 </body>
