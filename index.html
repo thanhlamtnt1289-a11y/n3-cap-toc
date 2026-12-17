@@ -12,7 +12,7 @@
    PICTURE: bảng đếm ngược ngày thi với 3 phần thi như các ô tô màu
    COLOUR and TYPE: giấy trắng, mực chàm 藍, dấu son 朱; Be Vietnam Pro + Noto Serif JP
    LAYOUT: thanh tab ngang, mỗi tab một công cụ dùng được ngay */
-:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#0f1420);--card:light-dark(#f1ece2,#182033);--line:light-dark(#e2dccf,#2a3550);--ink:light-dark(#1b2540,#e8ecf5);--mute:light-dark(#5b6684,#9aa6c2);--ai:light-dark(#22346e,#8fa8f0);--shu:light-dark(#c8352a,#ff7a6b);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--card:light-dark(#f3f5fa,#182033);--line:light-dark(#d9deea,#2a3550);--ink:light-dark(#1b2540,#e8ecf5);--mute:light-dark(#5b6684,#9aa6c2);--ai:light-dark(#22346e,#8fa8f0);--shu:light-dark(#c8352a,#ff7a6b);--ok:light-dark(#1f7a4d,#5fd39a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
@@ -43,15 +43,15 @@ body:not(.pro) .pro-only{display:none!important}
 </style>
 <style>
 /* Thanh trên gọn: cấp, ngày thi, ngôn ngữ, cài đặt. Phần giới thiệu và số liệu nằm trong bảng kéo lên. */
-.appbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:8px max(4vw,12px);padding-top:max(8px,env(safe-area-inset-top));background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px)}
+.appbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;padding:6px max(4vw,12px);padding-top:max(6px,env(safe-area-inset-top));transition:transform .28s cubic-bezier(.2,.8,.2,1);background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px)}
 .appbar .sp{flex:1}
-.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:0;background:var(--card);color:var(--ink);font-weight:800;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;transition:transform .14s cubic-bezier(.2,.8,.2,1),background .2s}
+.chip{height:32px;min-height:32px;padding:0 12px;font-size:14px;line-height:1;border-radius:999px;border:0;background:var(--card);color:var(--ink);font-weight:800;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;transition:transform .14s cubic-bezier(.2,.8,.2,1),background .2s}
 .chip:active,.btn:active,.gab:active,.seg button:active{transform:scale(.95)}
-.chip.lvc{background:var(--shu);color:#fff;font-size:15px}
-.chip.lvc svg{opacity:.8}
-.chip.dp b{font-variant-numeric:tabular-nums;color:var(--shu);font-size:17px}.chip.dp span{font-weight:600;font-size:13px;color:var(--mute)}
-.chip.lg{min-width:48px;justify-content:center;font-size:14px;letter-spacing:.02em}
-.chip.ic{width:40px;padding:0;justify-content:center}
+.chip.lvk{background:var(--shu);color:#fff;font-size:14px;padding:0 10px 0 12px}
+.chip.lvk svg{opacity:.85}
+.chip.dp b{font-variant-numeric:tabular-nums;color:var(--shu);font-size:15px}.chip.dp span{font-weight:600;font-size:13px;color:var(--mute)}
+.chip.lg{min-width:40px;padding:0 10px;font-size:13px;justify-content:center;font-size:14px;letter-spacing:.02em}
+.chip.ic{width:32px;padding:0;justify-content:center}
 .xpline{position:absolute;left:0;right:0;bottom:0;height:3px;background:color-mix(in srgb,var(--line) 60%,transparent)}
 .xpline i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ai),var(--shu));border-radius:0 3px 3px 0;transition:width .6s}
 nav.tabs{display:none}
@@ -89,11 +89,11 @@ nav.tabs{display:none}
 .hid{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 <header class="appbar" id="appbar">
-  <button class="chip lvc" id="lvChip" aria-label="Chọn cấp"><span id="lvCur">N3</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-  <button class="chip dp" id="dChip" aria-label="Ngày đến kỳ thi"><b id="daysP">–</b><span data-i="dshort">ngày</span></button>
+  <button class="chip lvk" id="lvChip" aria-label="Chọn cấp"><span id="lvCur">N3</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button class="chip dp" id="dChip" aria-label="Ngày đến kỳ thi"><svg class="cal" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b id="daysP">–</b><span data-i="dshort">ngày</span><span class="set" data-i="dset">Ngày thi</span></button>
   <span class="sp"></span>
   <button class="chip lg" id="lgChip" aria-label="Đổi ngôn ngữ giao diện">VI</button>
-  <button class="chip ic" id="setChip" aria-label="Cài đặt"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  <button class="chip ic" id="setChip" aria-label="Cài đặt"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
   <div class="xpline"><i id="xpBar"></i></div>
 </header>
 <div class="bd" id="shBd"></div>
@@ -232,9 +232,7 @@ nav.tabs{display:none}
 <section class="view band" id="v-ngu-phap">
   <h2>41 mẫu ngữ pháp N3 hay ra đề</h2>
   <div class="tools"><input type="search" id="gq" placeholder="Tìm mẫu hoặc nghĩa…" aria-label="Tìm ngữ pháp">
-    <label class="btn"><input type="checkbox" id="gHide"> Che đáp án (bấm vào chỗ trống để xem)</label>
-    <label class="btn"><input type="checkbox" id="gVi"> Hiện bản dịch câu</label>
-    <label class="btn"><input type="checkbox" id="gCf"> ⚠ Chỉ mẫu dễ nhầm</label></div>
+    <div class="tgr"><label class="tg" title="Che đáp án, bấm vào chỗ trống để xem"><input type="checkbox" id="gHide">Che đáp án</label><label class="tg" title="Hiện bản dịch câu"><input type="checkbox" id="gVi">Bản dịch</label><label class="tg" title="Chỉ mẫu dễ nhầm"><input type="checkbox" id="gCf">⚠ Dễ nhầm</label></div></div>
   <div class="gl kjx" id="gl"></div>
 </section>
 
@@ -551,16 +549,16 @@ nav.tabs{display:none}
 </main>
 <style>
 /* Nửa mặt trăng chọn chế độ: vuốt trái phải để đổi nhanh, chạm để mở vòng xoay */
-main{padding-bottom:120px}
+main{padding-bottom:96px}
 .moon{position:fixed;left:50%;bottom:0;z-index:25;transform:translateX(-50%);width:min(420px,100vw);height:0;pointer-events:none}
-.moon-cap{pointer-events:auto;position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:200px;height:84px;padding:14px 0 calc(6px + env(safe-area-inset-bottom));border:0;border-radius:100px 100px 0 0;background:var(--ink);color:var(--bg);display:grid;justify-items:center;align-content:start;gap:0;cursor:pointer;box-shadow:0 -6px 24px rgba(0,0,0,.18);touch-action:none;user-select:none;-webkit-user-select:none;transition:height .3s cubic-bezier(.2,.8,.2,1),width .3s cubic-bezier(.2,.8,.2,1)}
-.moon-cap b{font:700 26px/1 "Noto Serif JP",serif;transition:transform .25s}
-.moon-cap span{font-size:13px;font-weight:700;margin-top:4px;white-space:nowrap}
-.moon-cap i{position:absolute;top:30px;font-style:normal;opacity:.45;font-size:18px}.moon-cap i.l{left:26px}.moon-cap i.r{right:26px}
+.moon-cap{pointer-events:auto;position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:150px;height:calc(58px + env(safe-area-inset-bottom));padding:10px 0 env(safe-area-inset-bottom);border:0;border-radius:100px 100px 0 0;background:var(--ink);color:var(--bg);display:grid;justify-items:center;align-content:start;gap:0;cursor:pointer;box-shadow:0 -6px 24px rgba(0,0,0,.18);touch-action:none;user-select:none;-webkit-user-select:none;transition:height .3s cubic-bezier(.2,.8,.2,1),width .3s cubic-bezier(.2,.8,.2,1)}
+.moon-cap b{font:700 20px/1 "Noto Serif JP",serif;transition:transform .25s}
+.moon-cap span{font-size:11px;font-weight:700;margin-top:3px;white-space:nowrap;transition:opacity .2s}
+.moon-cap i{position:absolute;top:16px;font-style:normal;opacity:.45;font-size:16px;transition:opacity .2s}.moon-cap i.l{left:20px}.moon-cap i.r{right:20px}
 .moon-cap.bump b{transform:scale(1.18)}
 .moon-dial{position:absolute;left:50%;bottom:0;width:min(400px,96vw);aspect-ratio:2/1;transform:translateX(-50%) scale(.6);transform-origin:50% 100%;opacity:0;pointer-events:none;border-radius:999px 999px 0 0;background:radial-gradient(circle at 50% 100%,var(--card) 0 58%,color-mix(in srgb,var(--card) 70%,var(--bg)) 58% 100%);box-shadow:0 -10px 40px rgba(0,0,0,.2);transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .22s;touch-action:none;overflow:hidden}
 .moon.open .moon-dial{transform:translateX(-50%) scale(1);opacity:1;pointer-events:auto}
-.moon.open .moon-cap{width:150px;height:74px}
+.moon.open .moon-cap{width:130px;height:calc(54px + env(safe-area-inset-bottom))}
 .moon.open .moon-cap i{display:none}
 .md-i{position:absolute;left:50%;bottom:0;width:62px;height:62px;margin:0 0 -31px -31px;border:0;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-content:center;justify-items:center;gap:1px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.1);transition:opacity .2s,background .2s;will-change:transform}
 .md-i b{font:700 22px/1 "Noto Serif JP",serif}
@@ -573,7 +571,23 @@ main{padding-bottom:120px}
 #toast{bottom:auto;top:calc(60px + env(safe-area-inset-top));transform:translate(-50%,-20px)}
 #toast.on{transform:translate(-50%,0)}
 .kp{z-index:45}
-@media (min-width:900px){.moon-cap{width:220px}}
+@media (min-width:900px){.moon-cap{width:180px}}
+.moon.mini:not(.open) .moon-cap{width:96px;height:calc(36px + env(safe-area-inset-bottom));padding-top:8px}
+.moon.mini:not(.open) .moon-cap span,.moon.mini:not(.open) .moon-cap i{opacity:0}
+.appbar.hid{transform:translateY(-110%)}
+.chip.dp .cal{color:var(--mute);display:none}
+.chip.dp.none .cal{display:block}
+.chip.dp .set{display:none}
+.chip.dp.none .set{display:inline;color:var(--mute)}
+.chip.dp.none b,.chip.dp.none span[data-i="dshort"]{display:none}
+.tools input[type=search]{min-height:40px;padding:8px 12px}
+.tgr{display:flex;gap:6px;width:100%;overflow-x:auto;scrollbar-width:none}
+.tgr::-webkit-scrollbar{display:none}
+.tg{flex:none;height:32px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;background:var(--card);color:var(--mute);font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s,transform .14s}
+.tg:active{transform:scale(.95)}
+.tg input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.tg:has(input:checked){background:var(--ai);color:#fff}
+.tg:has(input:focus-visible){outline:2px solid var(--ai);outline-offset:2px}
 </style>
 <div class="moon-bd" id="moonBd"></div>
 <div class="moon" id="moon">
@@ -590,7 +604,7 @@ body.nokjc .kj{color:inherit;cursor:auto;background:none}
 .gi .s b .kj{color:var(--shu);text-decoration:underline dotted var(--kj);text-underline-offset:3px}
 .kp{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(520px,calc(100% - 24px));max-height:72vh;overflow:auto;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.28);padding:16px 18px;z-index:30}
 .kp[hidden]{display:none}
-.gab{margin-top:8px;font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.gab{display:flex;width:fit-content;margin-top:8px;font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .gab[aria-expanded=true]{background:var(--ink);color:var(--card)}
 .gwb{color:#c2410c;font-weight:700}
 .ga{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--bg);display:grid;gap:6px;font-size:14px;line-height:1.6}
@@ -835,7 +849,7 @@ const startM=pro=>{qs=mk(pro);clearInterval(tmr);const mn=MT[CUR]+(pro?10:0);let
 $('#mStart').addEventListener('click',()=>startM(false));$('#mPro').addEventListener('click',()=>startM(true));
 
 /* ===== Đếm ngược + phần thi ===== */
-const cd=()=>{store.set('n3date',$('#exd').value);const d=daysLeft();$('#days').textContent=$('#daysP').textContent=d==null?'–':Math.max(0,d)};
+const cd=()=>{store.set('n3date',$('#exd').value);const d=daysLeft();$('#days').textContent=$('#daysP').textContent=d==null?'–':Math.max(0,d);$('#dChip').classList.toggle('none',d==null)};
 $('#exd').value=store.get('n3date','');$('#exd').addEventListener('change',()=>{cd();renderPlan()});cd();
 const learned=K.filter(x=>S[x.k]&&S[x.k].b>=3).length;
 $('#parts').innerHTML=EXAM[CUR].parts.map((p,i)=>`<div class="part"><span class="jp">${p[0]}</span><span class="muted">0–${p[1]} · liệt &lt;${p[2]}</span><div class="bub">${Array.from({length:10},(_,j)=>`<i class="${i===0&&j<Math.round(learned/K.length*10)?'f':''}"></i>`).join('')}</div></div>`).join('')+`<div class="muted">${CUR} · ô tô đậm = tỷ lệ Hán tự đã thuộc (${learned}/${K.length})</div>`;
@@ -1179,7 +1193,7 @@ const tkLoad=()=>{const f=$('#tkF');if(f.src)return;f.src=f.dataset.src;f.addEve
 const I18={ttl:[`Tiếng Nhật ${CUR}: Hán tự, ngữ pháp, nghe, đọc`,`Japanese ${CUR}: kanji, grammar, listening, reading`,`日本語 ${CUR}：漢字・文法・聴解・読解`],
  sub:['Học Hán tự qua âm Hán Việt, ngữ pháp qua câu điền chỗ trống, nghe bằng giọng đọc của máy, và kính ngữ dùng được ở quán. Bấm vào chữ Hán màu để xem cách đọc và nghĩa. Tiến độ lưu trên trình duyệt này.','Learn kanji through Sino-Vietnamese readings, grammar through fill-in sentences, listening with the device voice, and shop keigo. Tap a coloured kanji to see its reading and meaning. Progress is saved in this browser.','漢越音で漢字を、穴うめで文法を学び、音声で聴解、お店で使える敬語も練習。色のついた漢字をタップすると読み方と意味が出ます。進み具合はこのブラウザに保存されます。'],
  days:['ngày đến kỳ thi','days to the exam','試験まで（日）'],exd:['Ngày thi của bạn (xem lịch trên jlpt.jp):','Your exam date (see jlpt.jp):','試験日（jlpt.jpで確認）：'],
- dshort:['ngày','days','日'],exh:['Kỳ thi','Exam','試験'],disp:['Hiển thị','Display','表示設定'],
+ dshort:['ngày','days','日'],dset:['Ngày thi','Exam date','試験日'],exh:['Kỳ thi','Exam','試験'],disp:['Hiển thị','Display','表示設定'],
  ul:['Giao diện','Interface','表示'],ml:['Nghĩa','Meaning','意味'],kjc:['Tô màu kanji','Colour kanji','漢字に色'],lvl:['Cấp đang học','Level','レベル']};
 const tr=k=>I18[k][['vi','en','ja'].indexOf(UL)]||I18[k][0];
 const applyUL=()=>{document.documentElement.lang=UL;document.querySelectorAll('[data-i]').forEach(el=>el.textContent=tr(el.dataset.i));document.title=`${UL==='ja'?'日本語':UL==='en'?'Japanese':'Tiếng Nhật'} ${CUR}`;
@@ -1218,6 +1232,7 @@ const route=()=>{let h=location.hash.slice(1);const tb=TABS.find(t=>t[0]===h);if
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));
   document.querySelectorAll('#nav a').forEach(a=>{a.classList.toggle('on',a.dataset.t===id)});if(window.__moon)moonDraw()};
 addEventListener('hashchange',route);window.__moon=1;
+(()=>{let y0=scrollY,t=0;addEventListener('scroll',()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;const y=scrollY,dy=y-y0;if(Math.abs(dy)<6)return;const dn=dy>0&&y>80;document.querySelector('.appbar').classList.toggle('hid',dn&&!$('#sh').classList.contains('on'));$('#moon').classList.toggle('mini',dn);y0=y})},{passive:true})})();
 /* ===== Thanh trên, bảng kéo lên, nửa mặt trăng ===== */
 const hap=(n=8)=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
 const shOpen=(on,focus)=>{$('#sh').classList.toggle('on',on);$('#shBd').classList.toggle('on',on);$('#sh').setAttribute('aria-hidden',!on);if(on){hap();$('#sh').scrollTop=0;if(focus){const el=$(focus);if(el)setTimeout(()=>el.scrollIntoView({block:'center',behavior:'smooth'}),220)}}};
