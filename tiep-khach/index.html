@@ -246,7 +246,7 @@ $('#stage').addEventListener('click',e=>{
   if(e.target.closest('#again')){startShift(C.sw);return}
   const sy=e.target.closest('.say');if(sy){say(sy.dataset.say);return}
   const b=e.target.closest('.choice button');if(!b||C.done)return;C.done=true;const s=C.q[C.k],ok=C.opts[+b.dataset.j].ok;
-  const miss=new Set(store.get('qMiss',[]));if(ok){C.stars++;miss.delete(s.i)}else miss.add(s.i);store.set('qMiss',[...miss]);
+  const miss=new Set(store.get('qMiss',[]));if(ok){C.stars++;miss.delete(s.i)}else miss.add(s.i);store.set('qMiss',[...miss]);if(window.parent!==window&&window.parent.N3hook)try{window.parent.N3hook(ok)}catch(e){}
   [...document.querySelectorAll('#stage .choice button')].forEach((x,j)=>{if(C.opts[j].ok)x.classList.add('good');else if(x===b)x.classList.add('bad')});
   $('#cu').firstElementChild.outerHTML=face(ok?1:-1);
   $('#re').innerHTML=`<b>${esc((ok?GOOD:BAD)[Math.random()*5|0])}</b><p style="margin:6px 0">${ok?'':`Câu đúng: <span class="jp">${jp(s.g)}</span><br>`}${esc(s.gv)}</p><p class="muted" style="margin:0">Mẹo: ${esc(s.n)}</p><p style="margin:8px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="say" data-say="${esc(plain(s.g))}">▶ Nghe câu đúng</button><button class="btn pri" id="nx">${C.k<9?'Khách tiếp theo →':'Kết thúc ca'}</button></p>`;
