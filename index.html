@@ -204,6 +204,78 @@ nav.tabs{display:none}
 .fb{margin-top:12px;min-height:24px}
 </style>
 <style>
+/* ===== Nói theo (shadowing) ===== */
+.ntTop{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 12px}
+.ntCal{display:grid;grid-template-columns:repeat(7,22px);gap:5px}
+.ntCal i{width:22px;height:22px;border-radius:7px;background:var(--card);border:1px solid var(--line);display:block}
+.ntCal i.on{background:var(--ok);border-color:var(--ok)}
+.ntCal i.td{outline:2px solid var(--shu);outline-offset:1px}
+.ntCal i.fu{opacity:.45}
+.ntStat{display:flex;flex-direction:column;gap:2px;font-size:14px}
+.ntStat b{font-size:20px;color:var(--ai)}
+.ntGo{width:100%;max-width:480px;margin:0 0 14px;min-height:48px;font-size:16px}
+.ntHow{margin:10px 0 0;padding-left:0;list-style:none;display:grid;gap:6px}
+.ntHow li{display:flex;gap:10px;align-items:baseline}
+.ntHow li span{flex:none;width:26px;text-align:center}
+.ntList{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ntCard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent;transition:transform .14s}
+.ntCard:active{transform:scale(.97)}
+.ntCard .ic{font-size:26px;line-height:1}
+.ntCard b{font-size:15px;line-height:1.35}
+.ntCard small{color:var(--mute);font-size:12px}
+.ntDots{display:flex;gap:4px;margin-top:2px}
+.ntDots i{width:14px;height:5px;border-radius:3px;background:var(--line)}
+.ntDots i.on{background:var(--ok)}
+.ntCard.done{border-color:var(--ok)}
+/* màn hình luyện */
+.ntp{position:fixed;inset:0;z-index:46;background:var(--bg);display:flex;flex-direction:column;transform:translateY(104%);transition:transform .3s cubic-bezier(.2,.8,.2,1);visibility:hidden;padding:calc(8px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
+.ntp.on{transform:none;visibility:visible}
+.ntpH{display:flex;align-items:center;gap:8px;min-height:44px}
+.ntpH b{flex:1;font-size:16px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ntX{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer;flex:none}
+.ntSt{display:flex;gap:6px;margin:6px 0 4px}
+.ntSt button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--mute);font:inherit;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.ntSt button span{font-size:18px;line-height:1.1}
+.ntSt button.on{background:var(--ai);border-color:var(--ai);color:var(--bg)}
+.ntSt button.ok:not(.on){border-color:var(--ok);color:var(--ok)}
+.ntHint{font-size:14px;color:var(--mute);margin:4px 2px 8px;min-height:22px}
+.ntBox{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;border-radius:20px;background:var(--card);padding:18px 14px;overflow:auto;touch-action:pan-y;position:relative}
+.ntN{position:absolute;top:10px;left:14px;font-size:12px;font-weight:700;color:var(--mute)}
+.ntWho{font-size:13px;font-weight:700;color:var(--ai)}
+.ntS{font-family:"Noto Sans JP",sans-serif;font-size:clamp(22px,6.4vw,30px);line-height:1.45;text-align:center;word-break:keep-all;line-break:strict}
+.ntS .q{display:inline-flex;flex-direction:column;align-items:center;vertical-align:bottom;margin:0 1px}
+.ntS .q i{font-style:normal;font-size:.46em;line-height:1.3;color:var(--mute);min-height:1.3em;white-space:nowrap}
+.ntS.nofu .q i{visibility:hidden}
+.ntV{font-size:15px;text-align:center;color:var(--ink);opacity:.85;max-width:520px}
+.ntHid{display:flex;align-items:flex-end;gap:5px;height:54px}
+.ntHid i{width:7px;height:14px;border-radius:4px;background:var(--ai);opacity:.5}
+.ntBox.play .ntHid i{animation:ntw .9s ease-in-out infinite;opacity:.9}
+.ntHid i:nth-child(2){animation-delay:.12s!important}.ntHid i:nth-child(3){animation-delay:.24s!important}.ntHid i:nth-child(4){animation-delay:.36s!important}.ntHid i:nth-child(5){animation-delay:.48s!important}.ntHid i:nth-child(6){animation-delay:.6s!important}.ntHid i:nth-child(7){animation-delay:.72s!important}
+@keyframes ntw{0%,100%{height:12px}50%{height:50px}}
+.ntBox.play .ntS{color:var(--ai)}
+.ntPeek{border:1px dashed var(--line);background:transparent;color:var(--mute);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.ntPg{display:flex;justify-content:center;gap:5px;margin:8px 0}
+.ntPg i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.ntPg i.on{background:var(--ai);width:18px;border-radius:4px}
+.ntC{display:flex;align-items:center;justify-content:center;gap:12px}
+.ntC button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer;flex:none;font-weight:800}
+.ntC .big{width:66px;height:66px;font-size:24px;background:var(--ai);color:var(--bg);border-color:var(--ai)}
+.ntC .rp{font-size:13px}
+.ntC .rp.on{border-color:var(--ai);color:var(--ai)}
+.ntO{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 0;flex-wrap:wrap}
+.ntSeg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.ntSeg button{border:0;background:transparent;color:var(--mute);font:inherit;font-size:13px;font-weight:700;padding:7px 11px;cursor:pointer;white-space:nowrap}
+.ntSeg button.on{background:var(--ai);color:var(--bg)}
+.ntO .btn{min-height:34px;font-size:13px;padding:5px 12px}
+.ntR{display:none;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.ntp.s5 .ntR{display:flex}
+.ntR .btn{min-height:40px}
+.ntRec.on{background:var(--shu);border-color:var(--shu);color:#fff;animation:ntpu 1s infinite}
+@keyframes ntpu{50%{opacity:.6}}
+.ntSc{width:100%;text-align:center;font-size:14px;min-height:20px}
+.ntSc b{font-size:18px}
+.ntF{display:flex;gap:8px;margin-top:10px}
+.ntF .btn{flex:1;min-height:46px}
 details.xpl{margin:0 0 14px}
 details.xpl>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;background:var(--card);border-radius:12px;padding:10px 14px;-webkit-tap-highlight-color:transparent}
 details.xpl>summary::-webkit-details-marker{display:none}
@@ -558,6 +630,25 @@ details.xpl[open]>summary{margin-bottom:12px}
   <div id="lsL"></div>
 </section>
 
+<section class="view band" id="v-noi-theo">
+  <h2>Nói theo (シャドーイング)</h2>
+  <div class="ntTop"><div class="ntCal" id="ntCal" aria-label="Lịch 21 ngày"></div><div class="ntStat" id="ntStat"></div></div>
+  <button class="btn pri ntGo" id="ntGo"></button>
+  <details class="xpl" data-x="noi-theo"><summary><span class="xs">Mỗi bài 5 bước: <b>nghe, nhẩm, đọc theo, nói theo, thu âm</b>. 10 phút mỗi ngày.</span><span class="xm"><span data-i="xplMore">Xem giải thích</span><span data-i="xplLess">Thu gọn</span></span></summary>
+  <ol class="ntHow">
+   <li><span>👂</span><div><b>Nghe:</b> chưa nhìn chữ, chỉ nghe và đoán ý.</div></li>
+   <li><span>🤫</span><div><b>Nhẩm:</b> lẩm nhẩm nhỏ theo giai điệu, chưa cần rõ chữ.</div></li>
+   <li><span>📖</span><div><b>Đọc theo:</b> nhìn chữ, đọc to cùng lúc với giọng mẫu.</div></li>
+   <li><span>🗣️</span><div><b>Nói theo:</b> không nhìn chữ, nói đuổi sau giọng mẫu nửa nhịp.</div></li>
+   <li><span>🎙️</span><div><b>Thu âm:</b> thu giọng mình, nghe lại và so với giọng mẫu.</div></li>
+  </ol>
+  <p class="muted">Đủ 21 ngày liền, tai và miệng sẽ quen nhịp tiếng Nhật. Vuốt trái phải trên thẻ câu để đổi câu.</p>
+  </details>
+  <div class="ntList" id="ntList"></div>
+  <h3>Hội thoại từ phần Nghe</h3>
+  <div class="ntList" id="ntLs"></div>
+</section>
+
 <section class="view band" id="v-tra-tu">
   <h2>Tra từ Việt ⇄ Nhật ⇄ Anh</h2>
   <div class="tools"><input type="search" id="tdQ" placeholder="Gõ: cuộc họp, かいぎ, 会議, meeting…" aria-label="Tra từ">
@@ -810,6 +901,17 @@ body.one.exp main>.view.on{padding-top:46px}
 <aside class="pn l" id="pnL" aria-hidden="true"></aside>
 <aside class="pn r" id="pnR" aria-hidden="true"></aside>
 <aside class="pn t" id="pnT" aria-hidden="true"><button class="pnx" data-x aria-label="Đóng">✕</button><h2 data-i="o_find2">Tìm nhanh</h2><input type="search" id="pnQ" placeholder="Gõ: 会議, かいぎ, hội nghị…" aria-label="Tìm nhanh"><div id="pnTR"></div></aside>
+<div class="ntp" id="ntp" role="dialog" aria-modal="true" aria-label="Luyện nói theo">
+  <div class="ntpH"><button class="ntX" id="ntX" aria-label="Đóng">✕</button><b id="ntT"></b><button class="ntX" id="ntFu" aria-label="Hiện hoặc ẩn cách đọc">あ</button></div>
+  <div class="ntSt" id="ntSt"></div>
+  <div class="ntHint" id="ntHint"></div>
+  <div class="ntBox" id="ntBox"></div>
+  <div class="ntPg" id="ntPg"></div>
+  <div class="ntC"><button id="ntPrev" aria-label="Câu trước">⏮</button><button class="big" id="ntPlay" aria-label="Nghe câu này">▶</button><button id="ntNext" aria-label="Câu sau">⏭</button><button class="rp" id="ntRp" aria-label="Số lần lặp">🔁1</button></div>
+  <div class="ntO"><div class="ntSeg" id="ntSp"><button data-r="0.7">🐢</button><button data-r="0.85">Vừa</button><button data-r="1">🐇</button></div><button class="btn" id="ntAll">▶ Cả bài</button></div>
+  <div class="ntR"><button class="btn ntRec" id="ntRec">🎙️ Thu</button><button class="btn" id="ntMe" disabled>▶ Giọng tôi</button><button class="btn" id="ntCmp" disabled>⇄ So sánh</button><button class="btn" id="ntAsr" hidden>🎯 Chấm</button><div class="ntSc" id="ntSc"></div></div>
+  <div class="ntF"><button class="btn pri" id="ntDone">✓ Xong bước này</button></div>
+</div>
 <section class="spg" id="setPg" role="dialog" aria-label="Cài đặt" aria-hidden="true">
  <div class="spg-h"><button id="spgX" aria-label="Quay lại">‹</button><h2 data-i="s_ttl">Cài đặt</h2></div>
  <div class="spg-b">
@@ -860,6 +962,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 <script src="data/n3.js"></script>
 <script src="data/n2.js"></script>
 <script src="data/n1.js"></script>
+<script src="data/shadow.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1050,7 +1153,7 @@ const learned=K.filter(x=>S[x.k]&&S[x.k].b>=3).length;
 $('#parts').innerHTML=EXAM[CUR].parts.map((p,i)=>`<div class="part"><span class="jp">${p[0]}</span><span class="muted">0–${p[1]} · liệt &lt;${p[2]}</span><div class="bub">${Array.from({length:10},(_,j)=>`<i class="${i===0&&j<Math.round(learned/K.length*10)?'f':''}"></i>`).join('')}</div></div>`).join('')+`<div class="muted">${CUR} · ô tô đậm = tỷ lệ Hán tự đã thuộc (${learned}/${K.length})</div>`;
 
 /* ===== PRO: thống kê ===== */
-const CAT={on:['Đoán âm On','han-viet'],cx:['Ngữ cảnh (LLM)','ngu-canh'],rd:['Cách đọc từ','han-tu'],hv:['Âm Hán Việt','han-tu'],gr:['Ngữ pháp','ngu-phap'],kg:['Kính ngữ','kinh-ngu'],ba:['Biến âm từ ghép','bien-am'],jt:['Tự / tha động từ','tu-tha'],hm:['Từ đồng âm','phan-biet'],cn:['Từ nối','doc-hieu'],dh:['Đọc hiểu','doc-hieu'],lab:['Ghép chữ Hán Việt','so-do'],hy:['Viết bằng chữ Hán','han-tu'],vm:['Nghĩa của từ','han-tu'],ls:['Nghe hội thoại','nghe'],lw:['Nghe từ','nghe'],tk:['Tiếp khách','tiep-khach']};
+const CAT={on:['Đoán âm On','han-viet'],cx:['Ngữ cảnh (LLM)','ngu-canh'],rd:['Cách đọc từ','han-tu'],hv:['Âm Hán Việt','han-tu'],gr:['Ngữ pháp','ngu-phap'],kg:['Kính ngữ','kinh-ngu'],ba:['Biến âm từ ghép','bien-am'],jt:['Tự / tha động từ','tu-tha'],hm:['Từ đồng âm','phan-biet'],cn:['Từ nối','doc-hieu'],dh:['Đọc hiểu','doc-hieu'],lab:['Ghép chữ Hán Việt','so-do'],hy:['Viết bằng chữ Hán','han-tu'],vm:['Nghĩa của từ','han-tu'],ls:['Nghe hội thoại','nghe'],sh:['Nói theo','noi-theo'],lw:['Nghe từ','nghe'],tk:['Tiếp khách','tiep-khach']};
 let ST=store.get('n3stat',{});
 const rec=(c,ok,quiet)=>{const s=ST[c]||{n:0,ok:0};s.n++;if(ok)s.ok++;ST[c]=s;store.set('n3stat',ST);if(!quiet)award(ok)};
 const ALLW=uniqW;
@@ -1328,7 +1431,7 @@ const setLevel=L=>{store.set('jlv',L);if(!location.hash||location.hash==='#xep-c
 const renderPlan=()=>{const E=EXAM[CUR],d=daysLeft(),nw=K.filter(x=>!S[x.k]).length,due=KA.filter(x=>isDue(x.k)).length,work=d==null?null:Math.max(1,d-7);
   $('#ltT').innerHTML=E.r.map(r=>`<tr><td class="jp">${r[0]}</td><td>${r[1]}</td><td class="jp">${r[2]}</td><td>${r[3]}</td></tr>`).join('')+`<tr><td><b>Tổng</b></td><td>${E.t} phút</td><td>180</td><td><b>Đỗ: ≥ ${E.p}</b></td></tr>`;
   const perK=work?Math.ceil(nw/work):10,perG=work?Math.ceil(G.length/work):3;
-  $('#ltPlan').innerHTML=`<div class="box day"><b>Mỗi ngày (${CUR})</b><ul><li>${perK} chữ Hán mới (còn ${nw}/${K.length} chữ chưa học)</li><li>${perG} mẫu ngữ pháp: đọc câu, che đáp án, tự đoán</li><li>Ôn thẻ đến hạn: <b>${due}</b> thẻ</li><li>Nghe 10 phút ở tab “Nghe”</li></ul><p class="muted">${d==null?'Chưa chọn ngày thi nên app tính theo nhịp 10 chữ và 3 mẫu mỗi ngày.':d<0?'Ngày thi đã qua. Hãy chọn ngày thi mới ở ô phía trên.':`Còn ${d} ngày. Học chữ mới đến ${Math.max(0,d-7)} ngày nữa, 7 ngày cuối chỉ ôn và thi thử.`}</p><button class="btn pri" id="ltFc">Ôn ${due?due+' thẻ đến hạn':'thẻ nhớ'}</button></div>
+  $('#ltPlan').innerHTML=`<div class="box day"><b>Mỗi ngày (${CUR})</b><ul><li>${perK} chữ Hán mới (còn ${nw}/${K.length} chữ chưa học)</li><li>${perG} mẫu ngữ pháp: đọc câu, che đáp án, tự đoán</li><li>Ôn thẻ đến hạn: <b>${due}</b> thẻ</li><li>Nghe 10 phút ở tab “Nghe”</li><li>Nói theo 1 bài (10 phút) ở tab “Nói theo”</li></ul><p class="muted">${d==null?'Chưa chọn ngày thi nên app tính theo nhịp 10 chữ và 3 mẫu mỗi ngày.':d<0?'Ngày thi đã qua. Hãy chọn ngày thi mới ở ô phía trên.':`Còn ${d} ngày. Học chữ mới đến ${Math.max(0,d-7)} ngày nữa, 7 ngày cuối chỉ ôn và thi thử.`}</p><button class="btn pri" id="ltFc">Ôn ${due?due+' thẻ đến hạn':'thẻ nhớ'}</button></div>
   <div class="box day"><b>${d!=null&&d>=0&&d<=14?'Chế độ nước rút (còn '+d+' ngày)':'Mỗi tuần'}</b><ul>${d!=null&&d>=0&&d<=14?'<li>Mỗi ngày 1 đề “Thi thử” có bấm giờ, chỉ ôn lại câu sai</li><li>Thẻ nhớ: chỉ ôn thẻ đến hạn, không học chữ mới trong 3 ngày cuối</li><li>Đọc lại bảng “Điểm yếu” (bật Pro) và làm lại phần dưới 70%</li><li>Ngủ đủ đêm trước ngày thi</li>':'<li>1 đề “Thi thử” vào cuối tuần</li><li>Đọc 2 bài ở tab “Đọc hiểu”, luôn đọc câu hỏi trước</li><li>Làm 4 bài ở tab “Nghe”, nghe lại bài sai ở tốc độ chậm</li><li>Dùng “Tra từ” cho mọi từ lạ gặp ở chỗ làm</li>'}</ul></div>
   <div class="box"><b>Ngày thi</b><ul><li>Mang 受験票, ảnh dán sẵn, bút chì HB, tẩy, đồng hồ thường</li><li>Tắt nguồn điện thoại hẳn</li><li>Không để trống câu nào vì sai không bị trừ điểm</li><li>Đạt điểm liệt ở mọi phần, không chỉ tổng điểm</li></ul></div>`;
   $('#ltFc').addEventListener('click',()=>$('#fcStart').click());
@@ -1415,8 +1518,8 @@ const tr=k=>I18[k]?(I18[k][['vi','en','ja'].indexOf(UL)]||I18[k][0]):null;
 
 const applyUL=()=>{document.documentElement.lang=UL;applyTX();document.querySelectorAll('[data-i]').forEach(el=>{const v=tr(el.dataset.i);if(v!=null)el.textContent=v});document.title=`${UL==='ja'?'日本語':UL==='en'?'Japanese':'Tiếng Nhật'} ${CUR}`;
   document.querySelectorAll('#nav a').forEach(a=>{const t=TABS.find(x=>x[0]===a.dataset.t);a.textContent=(t[3]&&t[3][['vi','en','ja'].indexOf(UL)])||t[1]});
-  document.querySelectorAll('.view').forEach(v=>{const h=v.querySelector('h2');const t=H2[v.id.slice(2)];if(h&&t){if(!h.dataset.vi)h.dataset.vi=h.textContent;h.textContent=UL==='vi'?h.dataset.vi:(UL==='en'?t[0]:t[1])}})};
-const H2={'lo-trinh':[`Study plan ${CUR}`,`${CUR}の学習プラン`],'xep-cap':['Placement test','レベル判定テスト'],'tro-choi':['Games','ゲーム'],'so-do':['Kanji map','漢字マップ'],'han-tu':[`${CUR} kanji with Sino‑Vietnamese readings`,`${CUR}の漢字と漢越音`],'han-viet':['Sino‑Vietnamese tricks for On readings','漢越音から音読みを推測'],'ngu-phap':[`${CUR} grammar`,`${CUR}の文法`],'kinh-ngu':['Keigo','敬語'],'ngu-canh':['Learn like a language model','言語モデルのように学ぶ'],'thi-thu':[`${CUR} mock test`,`${CUR}模擬テスト`],'doc-hieu':[`${CUR} reading`,`${CUR}読解`],'nghe':[`${CUR} listening`,`${CUR}聴解`],'tra-tu':['Dictionary Vietnamese ⇄ Japanese ⇄ English','ベトナム語・日本語・英語辞書'],'tiep-khach':['Fun customer service phrases','楽しい接客フレーズ'],'bien-am':['Sound changes in compounds','音の変化'],'tu-tha':['Transitive and intransitive verbs','自動詞・他動詞'],'phan-biet':['Easily confused items','まぎらわしい言葉'],'diem-yeu':['Your weak points','苦手分析']};
+  document.querySelectorAll('.view').forEach(v=>{const h=v.querySelector('h2');const t=H2[v.id.slice(2)];if(h&&t){if(!h.dataset.vi)h.dataset.vi=h.textContent;h.textContent=UL==='vi'?h.dataset.vi:(UL==='en'?t[0]:t[1])}});if(window.__ntR)window.__ntR()};
+const H2={'lo-trinh':[`Study plan ${CUR}`,`${CUR}の学習プラン`],'xep-cap':['Placement test','レベル判定テスト'],'tro-choi':['Games','ゲーム'],'so-do':['Kanji map','漢字マップ'],'han-tu':[`${CUR} kanji with Sino‑Vietnamese readings`,`${CUR}の漢字と漢越音`],'han-viet':['Sino‑Vietnamese tricks for On readings','漢越音から音読みを推測'],'ngu-phap':[`${CUR} grammar`,`${CUR}の文法`],'kinh-ngu':['Keigo','敬語'],'ngu-canh':['Learn like a language model','言語モデルのように学ぶ'],'thi-thu':[`${CUR} mock test`,`${CUR}模擬テスト`],'doc-hieu':[`${CUR} reading`,`${CUR}読解`],'nghe':[`${CUR} listening`,`${CUR}聴解`],'noi-theo':['Shadowing','シャドーイング'],'tra-tu':['Dictionary Vietnamese ⇄ Japanese ⇄ English','ベトナム語・日本語・英語辞書'],'tiep-khach':['Fun customer service phrases','楽しい接客フレーズ'],'bien-am':['Sound changes in compounds','音の変化'],'tu-tha':['Transitive and intransitive verbs','自動詞・他動詞'],'phan-biet':['Easily confused items','まぎらわしい言葉'],'diem-yeu':['Your weak points','苦手分析']};
 $('#ulSel').value=UL;$('#mlSel').value=ML;
 $('#ulSel').addEventListener('change',e=>{UL=e.target.value;store.set('jul',UL);applyUL()});
 $('#mlSel').addEventListener('change',e=>{ML=e.target.value;store.set('jml',ML);renderK();renderG();renderTD();lw=null;toast(ML==='en'?'Meanings in English':ML==='both'?'Nghĩa Việt + Anh':'Nghĩa tiếng Việt',0,1)});
@@ -1440,12 +1543,12 @@ $('#mInfo').textContent=`Đề ${CUR} gồm đủ 4 phần như đề thật: ch
 $('#mStart').textContent=`Bắt đầu đề mới (${MT[CUR]} phút)`;
 
 /* ===== Tabs ===== */
-const TABS=[['lo-trinh','Lộ trình',0,['Lộ trình','Plan','プラン']],['han-tu','Hán tự',0,['Hán tự','Kanji','漢字']],['ngu-phap','Ngữ pháp',0,['Ngữ pháp','Grammar','文法']],['nghe','Nghe',0,['Nghe','Listening','聴解']],['doc-hieu','Đọc hiểu',0,['Đọc hiểu','Reading','読解']],['thi-thu','Thi thử',0,['Thi thử','Mock test','模試']],['tiep-khach','Tiếp khách',0,['Tiếp khách','Service','接客']],['tra-tu','Tra từ',0,['Tra từ','Dictionary','辞書']],['tro-choi','Trò chơi',0,['Trò chơi','Games','ゲーム']],['so-do','Sơ đồ chữ',0,['Sơ đồ chữ','Kanji map','漢字マップ']],['kinh-ngu','Kính ngữ',0,['Kính ngữ','Keigo','敬語']],['han-viet','Mẹo Hán Việt',0,['Mẹo Hán Việt','Sino-Viet tips','漢越音']],['ngu-canh','Học như LLM',0,['Học như LLM','Context','文脈']],['xep-cap','Xếp cấp',0,['Xếp cấp','Placement','レベル判定']],['bien-am','Biến âm',1,['Biến âm','Sound change','音便']],['tu-tha','Tự/Tha',1,['Tự/Tha','Transitivity','自他']],['phan-biet','Phân biệt',1,['Phân biệt','Confusables','使い分け']],['diem-yeu','Điểm yếu',1,['Điểm yếu','Weak points','苦手']]];
+const TABS=[['lo-trinh','Lộ trình',0,['Lộ trình','Plan','プラン']],['han-tu','Hán tự',0,['Hán tự','Kanji','漢字']],['ngu-phap','Ngữ pháp',0,['Ngữ pháp','Grammar','文法']],['nghe','Nghe',0,['Nghe','Listening','聴解']],['noi-theo','Nói theo',0,['Nói theo','Shadowing','シャドー']],['doc-hieu','Đọc hiểu',0,['Đọc hiểu','Reading','読解']],['thi-thu','Thi thử',0,['Thi thử','Mock test','模試']],['tiep-khach','Tiếp khách',0,['Tiếp khách','Service','接客']],['tra-tu','Tra từ',0,['Tra từ','Dictionary','辞書']],['tro-choi','Trò chơi',0,['Trò chơi','Games','ゲーム']],['so-do','Sơ đồ chữ',0,['Sơ đồ chữ','Kanji map','漢字マップ']],['kinh-ngu','Kính ngữ',0,['Kính ngữ','Keigo','敬語']],['han-viet','Mẹo Hán Việt',0,['Mẹo Hán Việt','Sino-Viet tips','漢越音']],['ngu-canh','Học như LLM',0,['Học như LLM','Context','文脈']],['xep-cap','Xếp cấp',0,['Xếp cấp','Placement','レベル判定']],['bien-am','Biến âm',1,['Biến âm','Sound change','音便']],['tu-tha','Tự/Tha',1,['Tự/Tha','Transitivity','自他']],['phan-biet','Phân biệt',1,['Phân biệt','Confusables','使い分け']],['diem-yeu','Điểm yếu',1,['Điểm yếu','Weak points','苦手']]];
 $('#nav').innerHTML=TABS.map(t=>`<a href="#${t[0]}" data-t="${t[0]}" class="${t[2]?'p pro-only':''}">${t[1]}</a>`).join('')+`<button class="probtn" id="proBtn" aria-pressed="false">Chế độ Pro</button>`;
 const setPro=on=>{document.body.classList.toggle('pro',on);$('#proBtn').setAttribute('aria-pressed',on);$('#proBtn').textContent=on?'Pro: đang bật':'Chế độ Pro';store.set('n3pro',on);$('#proSw').checked=on};
 $('#proBtn').addEventListener('click',()=>{const on=!document.body.classList.contains('pro');setPro(on);if(!on&&TABS.find(t=>t[0]===location.hash.slice(1))?.[2])location.hash='lo-trinh'});
 setPro(!!store.get('n3pro',false));
-const route=()=>{let h=location.hash.slice(1);const tb=TABS.find(t=>t[0]===h);if(tb&&tb[2]&&!document.body.classList.contains('pro'))setPro(true);const id=tb?h:'lo-trinh';if(id!=='tro-choi')rStop(false);if(id==='diem-yeu')renderStats();if(id==='tiep-khach')tkLoad();if(id==='lo-trinh')renderPlan();if(id!=='nghe')speechSynthesis.cancel();
+const route=()=>{let h=location.hash.slice(1);const tb=TABS.find(t=>t[0]===h);if(tb&&tb[2]&&!document.body.classList.contains('pro'))setPro(true);const id=tb?h:'lo-trinh';if(id!=='tro-choi')rStop(false);if(id==='diem-yeu')renderStats();if(id==='tiep-khach')tkLoad();if(id==='lo-trinh')renderPlan();if(id!=='nghe'&&id!=='noi-theo')speechSynthesis.cancel();if(id==='noi-theo'&&window.__ntR)window.__ntR();
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));
   document.querySelectorAll('#nav a').forEach(a=>{a.classList.toggle('on',a.dataset.t===id)});if(window.__moon)moonDraw()};
 addEventListener('hashchange',route);window.__moon=1;
@@ -1468,7 +1571,7 @@ const mlDraw=()=>$('#mlSeg').querySelectorAll('button').forEach(b=>b.setAttribut
 $('#mlSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#mlSel').value=b.dataset.v;$('#mlSel').dispatchEvent(new Event('change'));mlDraw();hap()});
 $('#proSw').addEventListener('change',()=>{if(document.body.classList.contains('pro')!==$('#proSw').checked)$('#proBtn').click();moonDraw()});
 /* nửa mặt trăng */
-const MK={'lo-trinh':'道','han-tu':'漢','ngu-phap':'文','nghe':'聴','doc-hieu':'読','thi-thu':'試','tiep-khach':'客','tra-tu':'辞','tro-choi':'遊','so-do':'図','kinh-ngu':'敬','han-viet':'越','ngu-canh':'脈','xep-cap':'級','bien-am':'音','tu-tha':'他','phan-biet':'別','diem-yeu':'弱'};
+const MK={'lo-trinh':'道','han-tu':'漢','ngu-phap':'文','nghe':'聴','noi-theo':'影','doc-hieu':'読','thi-thu':'試','tiep-khach':'客','tra-tu':'辞','tro-choi':'遊','so-do':'図','kinh-ngu':'敬','han-viet':'越','ngu-canh':'脈','xep-cap':'級','bien-am':'音','tu-tha':'他','phan-biet':'別','diem-yeu':'弱'};
 const mTabs=()=>TABS.filter(t=>!t[2]||document.body.classList.contains('pro'));
 const mName=t=>(t[3]&&t[3][['vi','en','ja'].indexOf(UL)])||t[1];
 const MSTEP=24;let mRot=0,mCur=0;
@@ -1613,6 +1716,103 @@ applySkin();applyGear();applyFs();applyNav();applyUL();
 /* phần giải thích gập lại: nhớ trạng thái mở theo từng mục */
 const XPO=store.get('jxpl',{});
 document.querySelectorAll('details.xpl').forEach(d=>{if(XPO[d.dataset.x])d.open=true;d.addEventListener('toggle',()=>{XPO[d.dataset.x]=d.open;store.set('jxpl',XPO);hap();relayout()})});
+/* ===== NÓI THEO (shadowing): bài trong data/shadow.js + hội thoại phần Nghe ===== */
+const NTS=[['👂','Nghe','Listen','聞く',['Chưa nhìn chữ. Nghe và đoán ý.','Don\u2019t read yet. Just listen.','文字を見ずに聞く'],0],
+ ['🤫','Nhẩm','Mumble','つぶやく',['Lẩm nhẩm nhỏ theo giai điệu.','Mumble along softly.','小声でつぶやく'],0],
+ ['📖','Đọc theo','Read','音読',['Nhìn chữ, đọc to cùng giọng mẫu.','Read aloud with the voice.','文字を見て一緒に読む'],1],
+ ['🗣️','Nói theo','Shadow','シャドー',['Không nhìn chữ, nói đuổi sau nửa nhịp.','No text. Speak just behind the voice.','文字なしで少し遅れて話す'],0],
+ ['🎙️','Thu âm','Record','録音',['Thu giọng mình rồi so với giọng mẫu.','Record yourself and compare.','録音して比べる'],1]];
+const ntD=n=>{const s=String(n);return new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8))};
+const ntN=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+const ntDiff=(a,b)=>Math.round((ntD(b)-ntD(a))/864e5);
+const NT=store.get('jnt',{});NT.d=NT.d||{};NT.done=NT.done||{};
+const ntSave=()=>store.set('jnt',NT);
+const ntLes=[...((window.SHD||{})[CUR]||[]).map((l,i)=>({k:CUR+'-'+i,ic:l[0],t:l[1],s:l[2].map(x=>({jp:x[0],rd:x[1],vi:x[2],p:''}))})),
+ ...LS.map((l,i)=>({k:CUR+'-L'+i,ic:'🎧',n:i+1,ls:1,vi:l.vi,s:l.d.map(t=>{const m=t.match(/^(男|女|説明|店員|客)([^：:]*)[：:](.*)$/);return {who:m?m[1]+m[2]:'',p:m?m[1]:'',jp:(m?m[3]:t).trim(),rd:'',vi:''}})}))];
+const ntTitle=l=>l.ls?T3('Hội thoại ','Dialogue ','会話 ')+l.n:l.t;
+const ntDone=k=>NT.done[k]||0;
+const ntCard=l=>{const n=ntDone(l.k);return `<button class="ntCard${n>=5?' done':''}" data-nk="${l.k}"><span class="ic">${l.ic}</span><b>${esc(ntTitle(l))}</b><small>${l.s.length} ${T3('câu','lines','文')}${n>=5?' · ✓':''}</small><span class="ntDots">${NTS.map((_,j)=>`<i class="${j<n?'on':''}"></i>`).join('')}</span></button>`};
+const ntStreak=()=>{let s=0;const d=new Date();if(!NT.d[ntN(d)])d.setDate(d.getDate()-1);while(NT.d[ntN(d)]){s++;d.setDate(d.getDate()-1)}return s};
+const ntRender=()=>{const t=today(),st=NT.st||t,df=Math.max(0,ntDiff(st,t)),rs=ntD(st);rs.setDate(rs.getDate()+Math.floor(df/21)*21);
+ let h='';for(let k=0;k<21;k++){const d=new Date(rs);d.setDate(d.getDate()+k);const n=ntN(d);h+=`<i class="${NT.d[n]?'on':''}${n===t?' td':''}${n>t?' fu':''}" title="${d.getDate()}/${d.getMonth()+1}"></i>`}
+ $('#ntCal').innerHTML=h;
+ const own=ntLes.filter(l=>!l.ls),dn=own.filter(l=>ntDone(l.k)>=5).length,nx=own.find(l=>ntDone(l.k)<5)||own[df%Math.max(1,own.length)];
+ $('#ntStat').innerHTML=`<span><b>${df%21+1}/21</b> ${T3('ngày','days','日')}</span><span>🔥 ${ntStreak()} ${T3('ngày liền','day streak','日連続')}</span><span>✓ ${dn}/${own.length} ${T3('bài','lessons','課')}</span>`;
+ const g=$('#ntGo');if(nx){g.hidden=false;g.dataset.nk=nx.k;g.textContent=`▶ ${T3('Hôm nay','Today','今日')}: ${nx.ic} ${ntTitle(nx)}`}else g.hidden=true;
+ $('#ntList').innerHTML=own.map(ntCard).join('');$('#ntLs').innerHTML=ntLes.filter(l=>l.ls).map(ntCard).join('')};
+window.__ntR=ntRender;
+/* màn hình luyện */
+const P={l:null,i:0,st:0,peek:0,play:0,tok:0,all:0,tm:null,rep:store.get('jntrp',1),rate:store.get('jntr',0.85),fu:store.get('jntfu',1)};
+const ntTxt=s=>s.jp.replace(/[|\[\]]/g,'');
+const ntKana=s=>{const a=s.jp.split('|'),r=(s.rd||'').split('|');return a.map((c,j)=>r[j]||c).join('').replace(/[\[\]]/g,'')};
+const ntBoxCls=()=>{$('#ntBox').classList.toggle('play',!!P.play);$('#ntPlay').textContent=P.play?'⏸':'▶';$('#ntAll').textContent=(P.all?'⏸ ':'▶ ')+T3('Cả bài','Whole lesson','全文')};
+const ntStop=()=>{P.tok++;clearTimeout(P.tm);try{speechSynthesis.cancel()}catch(e){}P.play=0;P.all=0;if(REC.au){REC.au.pause();REC.au=null}ntBoxCls()};
+const ntSpeak=(s,cb)=>{const tk=++P.tok;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(ntTxt(s));u.lang='ja-JP';u.rate=P.rate;u.pitch=s.p==='男'?.75:s.p==='女'?1.3:1;u.onend=()=>{if(tk===P.tok&&cb)cb()};u.onerror=()=>{if(tk===P.tok){P.play=0;P.all=0;ntBoxCls()}};speechSynthesis.speak(u)}catch(e){toast(T3('Trình duyệt này không đọc được tiếng Nhật','No Japanese voice here','日本語音声が使えません'),1,1);P.play=0;ntBoxCls()}};
+const ntPlayOne=left=>{P.play=1;ntBoxCls();ntSpeak(P.l.s[P.i],()=>{left--;if(left>0||P.rep===0){P.tm=setTimeout(()=>ntPlayOne(left),700);return}
+ if(P.all&&P.i<P.l.s.length-1){P.tm=setTimeout(()=>{P.i++;P.peek=0;ntDraw();ntPlayOne(P.rep||1)},900);return}P.play=0;P.all=0;ntBoxCls()})};
+const ntChunks=s=>s.jp.includes('|')||s.rd?(()=>{const a=s.jp.split('|'),r=(s.rd||'').split('|');return a.map((c,j)=>`<span class="q"><i>${esc(r[j]||'')}</i><span>${esc(c).replace(/\[(.+?)\]/,'<b>$1</b>')}</span></span>`).join('')})():`<span class="jp">${esc(s.jp)}</span>`;
+const ntDraw=()=>{const l=P.l,s=l.s[P.i],S5=NTS[P.st],show=S5[5]||P.peek,last=P.i===l.s.length-1,box=$('#ntBox');
+ $('#ntSt').innerHTML=NTS.map((x,j)=>`<button data-st="${j}" class="${j===P.st?'on':''}${j<ntDone(l.k)?' ok':''}"><span>${x[0]}</span>${T3(x[1],x[2],x[3])}</button>`).join('');
+ $('#ntHint').textContent=T3(...S5[4]);
+ box.innerHTML=`<span class="ntN">${P.i+1}/${l.s.length}</span>${s.who?`<div class="ntWho">${esc(s.who)}</div>`:''}${show?`<div class="ntS${P.fu?'':' nofu'}">${ntChunks(s)}</div>${s.vi?`<div class="ntV">${esc(s.vi)}</div>`:l.ls&&last&&l.vi?`<div class="ntV">${esc(l.vi)}</div>`:''}`:`<div class="ntHid">${'<i></i>'.repeat(7)}</div>`}${S5[5]?'':`<button class="ntPeek" data-pk>${P.peek?'🙈 '+T3('Ẩn chữ','Hide text','隠す'):'👁 '+T3('Xem chữ','Show text','文字を見る')}</button>`}`;
+ if(!l.s[P.i].rd&&!l.s[P.i].jp.includes('|')&&show){const j=box.querySelector('.ntS .jp');if(j)jpWrap(j)}
+ $('#ntPg').innerHTML=l.s.map((_,j)=>`<i class="${j===P.i?'on':''}"></i>`).join('');
+ $('#ntPrev').disabled=P.i===0;$('#ntNext').disabled=last;
+ $('#ntRp').textContent='🔁'+(P.rep||'∞');$('#ntRp').classList.toggle('on',P.rep!==1);
+ $('#ntSp').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.r===P.rate));
+ $('#ntSp').querySelector('[data-r="0.85"]').textContent=T3('Vừa','Normal','普通');
+ $('#ntFu').style.opacity=P.fu?1:.45;
+ $('#ntp').classList.toggle('s5',P.st===4);
+ $('#ntDone').textContent=P.st<4?'✓ '+T3('Xong bước này','Step done','このステップ完了'):'✓ '+T3('Xong bài','Lesson done','この課を完了');ntBoxCls()};
+const ntGoS=i=>{if(!P.l)return;i=Math.max(0,Math.min(P.l.s.length-1,i));if(i===P.i)return;ntStop();P.i=i;P.peek=0;$('#ntSc').textContent='';ntDraw();hap();ntPlayOne(P.rep||1)};
+const ntOpen=k=>{const l=ntLes.find(x=>x.k===k);if(!l)return;P.l=l;P.i=0;P.peek=0;const n=ntDone(k);P.st=n>=5?0:n;$('#ntT').textContent=l.ic+' '+ntTitle(l);
+ ntRecReset();$('#ntRec').textContent='🎙️ '+T3('Thu','Record','録音');$('#ntMe').textContent='▶ '+T3('Giọng tôi','My voice','自分の声');$('#ntCmp').textContent='⇄ '+T3('So sánh','Compare','比べる');$('#ntAsr').textContent='🎯 '+T3('Chấm','Score','採点');
+ const o=$('#ntp');o.classList.add('on');o.setAttribute('aria-hidden','false');ntDraw();hap();setTimeout(()=>$('#ntPlay').focus(),320)};
+const ntClose=()=>{ntStop();ntRecStop(1);const o=$('#ntp');o.classList.remove('on');o.setAttribute('aria-hidden','true');P.l=null;ntRender()};
+/* thu âm và chấm */
+const REC={mr:null,url:null,on:0,to:null,au:null,drop:0};
+const ntRecReset=()=>{if(REC.url)try{URL.revokeObjectURL(REC.url)}catch(e){}REC.url=null;$('#ntMe').disabled=true;$('#ntCmp').disabled=true;$('#ntSc').textContent=''};
+const ntRecStop=drop=>{clearTimeout(REC.to);if(REC.mr&&REC.mr.state!=='inactive'){REC.drop=!!drop;REC.mr.stop()}};
+const ntPlayMe=cb=>{if(!REC.url)return;ntStop();const a=new Audio(REC.url);REC.au=a;P.play=1;ntBoxCls();a.onended=()=>{REC.au=null;P.play=0;ntBoxCls();cb&&cb()};const p=a.play();if(p&&p.catch)p.catch(()=>{REC.au=null;P.play=0;ntBoxCls()})};
+$('#ntRec').addEventListener('click',()=>{hap(15);if(REC.on){ntRecStop();return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){toast(T3('Trình duyệt này chưa thu âm được','Recording not supported here','録音できません'),1);return}
+ ntStop();navigator.mediaDevices.getUserMedia({audio:true}).then(stm=>{const ch=[];let mr;try{mr=new MediaRecorder(stm)}catch(e){stm.getTracks().forEach(t=>t.stop());toast(T3('Trình duyệt này chưa thu âm được','Recording not supported here','録音できません'),1);return}
+  REC.mr=mr;REC.drop=0;mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+  mr.onstop=()=>{stm.getTracks().forEach(t=>t.stop());REC.on=0;const b=$('#ntRec');b.classList.remove('on');b.textContent='🎙️ '+T3('Thu lại','Re-record','再録音');if(REC.drop||!ch.length)return;ntRecReset();REC.url=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||'audio/mp4'}));$('#ntMe').disabled=false;$('#ntCmp').disabled=false;ntPlayMe()};
+  mr.start();REC.on=1;const b=$('#ntRec');b.classList.add('on');b.textContent='⏹ '+T3('Dừng','Stop','停止');REC.to=setTimeout(()=>ntRecStop(),20000)})
+ .catch(()=>toast(T3('Bạn chưa cho phép dùng micro','Microphone not allowed','マイクが許可されていません'),1))});
+$('#ntMe').addEventListener('click',()=>{hap();ntPlayMe()});
+$('#ntCmp').addEventListener('click',()=>{hap();const s=P.l.s[P.i];ntPlayMe(()=>{P.tm=setTimeout(()=>{P.play=1;ntBoxCls();ntSpeak(s,()=>{P.play=0;ntBoxCls()})},400)})});
+const ntNorm=t=>t.replace(/[\s、。，．,.!！?？「」『』（）()・…ー〜~]/g,'').replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const ntSim=(a,b)=>{if(!a||!b)return 0;const m=a.length,n=b.length;let pr=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const cu=[i];for(let j=1;j<=n;j++)cu[j]=Math.min(pr[j]+1,cu[j-1]+1,pr[j-1]+(a[i-1]===b[j-1]?0:1));pr=cu}return Math.max(0,1-pr[n]/Math.max(m,n))};
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SRC)$('#ntAsr').hidden=false;
+$('#ntAsr').addEventListener('click',()=>{if(!SRC||!P.l)return;ntStop();hap(15);const s=P.l.s[P.i],tg=[ntTxt(s),ntKana(s)].map(ntNorm);let r;try{r=new SRC()}catch(e){return}
+ r.lang='ja-JP';r.interimResults=false;r.maxAlternatives=3;$('#ntSc').textContent='🎧 '+T3('Bạn nói câu này đi…','Say the sentence…','どうぞ話してください…');
+ r.onresult=e=>{const alts=[...e.results[0]].map(a=>a.transcript);let best=0,heard=alts[0]||'';alts.forEach(a=>{const na=ntNorm(a);tg.forEach(t=>{const v=ntSim(na,t);if(v>best){best=v;heard=a}})});const pc=Math.round(best*100);
+  $('#ntSc').innerHTML=`🎯 <b>${pc}%</b> · <span class="jp">${esc(heard)}</span>`;rec('sh',pc>=70,true);if(pc>=70){addXP(3);tone([[880,.08],[1319,.14]])}else tone([[330,.12]])};
+ r.onerror=()=>{$('#ntSc').textContent=T3('Chưa nghe rõ, bấm Chấm để thử lại','Couldn\u2019t hear you, try again','聞き取れませんでした')};
+ try{r.start()}catch(e){}});
+/* nút điều khiển */
+$('#v-noi-theo').addEventListener('click',e=>{const c=e.target.closest('[data-nk]');if(c)ntOpen(c.dataset.nk)});
+$('#ntX').addEventListener('click',ntClose);
+$('#ntFu').addEventListener('click',()=>{P.fu=P.fu?0:1;store.set('jntfu',P.fu);hap();ntDraw()});
+$('#ntSt').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;ntStop();P.st=+b.dataset.st;P.i=0;P.peek=0;$('#ntSc').textContent='';hap();ntDraw()});
+$('#ntBox').addEventListener('click',e=>{if(e.target.closest('[data-pk]')){P.peek=P.peek?0:1;hap();const pl=P.play;const keep=P.tok;ntDraw();if(pl&&keep===P.tok)ntBoxCls()}});
+$('#ntPlay').addEventListener('click',()=>{hap();if(P.play){ntStop();return}P.all=0;ntPlayOne(P.rep||1)});
+$('#ntPrev').addEventListener('click',()=>ntGoS(P.i-1));$('#ntNext').addEventListener('click',()=>ntGoS(P.i+1));
+$('#ntRp').addEventListener('click',()=>{P.rep=P.rep===1?3:P.rep===3?0:1;store.set('jntrp',P.rep);hap();ntDraw()});
+$('#ntSp').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;P.rate=+b.dataset.r;store.set('jntr',P.rate);hap();ntDraw()});
+$('#ntAll').addEventListener('click',()=>{hap();if(P.all){ntStop();return}ntStop();P.all=1;ntPlayOne(P.rep||1)});
+$('#ntDone').addEventListener('click',()=>{if(!P.l)return;const k=P.l.k,n=ntDone(k),nw=P.st+1>n,t=today();if(nw)NT.done[k]=P.st+1;if(!NT.st)NT.st=t;NT.d[t]=(NT.d[t]||0)+1;ntSave();hap(20);
+ if(P.st<4){const g=nw?5:2;addXP(g);toast(`+${g} XP`,0,1);ntStop();P.st++;P.i=0;P.peek=0;$('#ntSc').textContent='';ntDraw()}
+ else{const g=nw?20:5;addXP(g);toast(T3(`Xong bài! +${g} XP`,`Lesson done! +${g} XP`,`完了！ +${g} XP`),0,0,1);tone([[880,.08],[1175,.08],[1568,.14]]);ntClose()}});
+let ntx=null;const nbx=$('#ntBox');
+nbx.addEventListener('touchstart',e=>{ntx=e.touches[0].clientX},{passive:true});
+nbx.addEventListener('touchend',e=>{if(ntx==null)return;const dx=e.changedTouches[0].clientX-ntx;ntx=null;if(Math.abs(dx)>50)ntGoS(P.i+(dx<0?1:-1))},{passive:true});
+document.addEventListener('keydown',e=>{if(!P.l)return;if(e.key==='Escape')ntClose();else if(e.key==='ArrowRight')ntGoS(P.i+1);else if(e.key==='ArrowLeft')ntGoS(P.i-1)});
+addEventListener('hashchange',()=>{if(P.l)ntClose()});
+ntRender();
 window.__one={layout,applyNav,swipe,expSet,pnOpen,pnClose,spgOpen,get offs(){return offs},get pg(){return pg},paginate,hiddenCount};
 }
 }
