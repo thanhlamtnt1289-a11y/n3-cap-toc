@@ -22,8 +22,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pr
 h2{font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
 h3{font-size:18px;margin:22px 0 8px}
 button,input,select{font:inherit;color:inherit}
-.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer}
-.btn:hover{border-color:var(--ai)}.btn.pri{background:var(--ai);color:var(--bg);border-color:var(--ai)}
+.btn{min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;font-weight:600;line-height:1.2;cursor:pointer;transition:transform .14s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s,box-shadow .2s}
+.btn:hover{border-color:var(--ai)}.btn.pri{background:linear-gradient(180deg,color-mix(in srgb,var(--ai) 86%,#fff),var(--ai));color:var(--bg);border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 14px color-mix(in srgb,var(--ai) 30%,transparent)}
 :focus-visible{outline:3px solid var(--shu);outline-offset:2px}
 .muted{color:var(--mute);font-size:14px}
 pre,.scroll{overflow-x:auto}
@@ -146,7 +146,7 @@ nav.tabs{display:none}
 .tbl th,.tbl td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .tbl th{font-size:13px;color:var(--mute);font-weight:600}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 16px}
-.tools input[type=search]{flex:1 1 220px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);font-size:16px}
+.tools input[type=search]{flex:1 1 100%;min-width:0;min-height:38px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--card);font-size:16px}
 .kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
 .kc{background:var(--card);border:1.5px solid transparent;border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;min-height:44px}
 .kc:hover,.kc.sel{border-color:var(--ai)}
@@ -175,8 +175,8 @@ nav.tabs{display:none}
   <div class="tools">
     <input type="search" id="kq" placeholder="Tìm: 経, kinh, kinh tế, けい…" aria-label="Tìm Hán tự">
     <select id="kf" class="btn" aria-label="Lọc"><option value="all">Tất cả</option><option value="due">Cần ôn</option><option value="new">Chưa học</option><option value="ok">Đã thuộc</option></select>
-    <select id="fcDir" class="btn" aria-label="Chiều thẻ nhớ"><option value="jv">Thẻ: Nhật → Việt</option><option value="vj">Thẻ: Việt → Nhật</option></select>
-    <button class="btn pri" id="fcStart">Ôn thẻ nhớ (20 thẻ)</button>
+    <select id="fcDir" class="btn" aria-label="Chiều thẻ nhớ"><option value="jv">Nhật → Việt</option><option value="vj">Việt → Nhật</option></select>
+    <button class="btn pri" id="fcStart">Ôn 20 thẻ</button>
   </div>
   <div class="kwrap"><div class="kg" id="kg"></div><aside class="kd" id="kd"></aside></div>
 </section>
@@ -198,7 +198,7 @@ nav.tabs{display:none}
 .game{background:var(--card);border-radius:14px;padding:20px;margin-top:20px}
 .q{font:700 64px/1.1 "Noto Serif JP",serif;color:var(--ai)}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:12px}
-.opts .btn{font-family:"Noto Sans JP","Be Vietnam Pro";font-size:17px}
+.opts .btn{font-family:"Noto Sans JP","Be Vietnam Pro";font-size:17px;min-height:46px;border-radius:14px;font-weight:500}
 .opts .btn.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}
 .opts .btn.bad{border-color:var(--shu);background:color-mix(in srgb,var(--shu) 12%,var(--bg))}
 .fb{margin-top:12px;min-height:24px}
@@ -575,12 +575,26 @@ main{padding-bottom:96px}
 .moon.mini:not(.open) .moon-cap{width:96px;height:calc(36px + env(safe-area-inset-bottom));padding-top:8px}
 .moon.mini:not(.open) .moon-cap span,.moon.mini:not(.open) .moon-cap i{opacity:0}
 .appbar.hid{transform:translateY(-110%)}
+:root{--navy:light-dark(rgba(34,52,110,.84),rgba(20,28,48,.8));--navyS:light-dark(#22346e,#141c30)}
+.appbar{background:var(--navy);color:#fff;-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 6px 20px rgba(20,30,70,.18)}
+.appbar .chip{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.appbar .chip.lvk{background:rgba(255,255,255,.94);color:#22346e;border-color:transparent;font-weight:800}
+.appbar .chip.dp b{color:#ffb3a6}
+.appbar .chip.dp span,.appbar .chip.dp .cal,.appbar .chip.dp.none .set{color:rgba(255,255,255,.82)}
+.xpline{background:rgba(255,255,255,.14)}
+.xpline i{background:linear-gradient(90deg,#8fa8f0,#ff7a6b)}
+.moon-cap{background:var(--navy);color:#fff;-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);border:1px solid rgba(255,255,255,.18);border-bottom:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 -6px 24px rgba(20,30,70,.2)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.appbar,.moon-cap{background:var(--navyS)}}
+.tg:has(input:checked){background:var(--navyS)}
+.md-i.on{background:var(--navyS)}
+
 .chip.dp .cal{color:var(--mute);display:none}
 .chip.dp.none .cal{display:block}
 .chip.dp .set{display:none}
 .chip.dp.none .set{display:inline;color:var(--mute)}
 .chip.dp.none b,.chip.dp.none span[data-i="dshort"]{display:none}
-.tools input[type=search]{min-height:40px;padding:8px 12px}
+select.btn{appearance:none;-webkit-appearance:none;padding-right:30px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M1 3l4 4 4-4' fill='none' stroke='%235b6684' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center}
+.tools{gap:6px}
 .tgr{display:flex;gap:6px;width:100%;overflow-x:auto;scrollbar-width:none}
 .tgr::-webkit-scrollbar{display:none}
 .tg{flex:none;height:32px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;background:var(--card);color:var(--mute);font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s,transform .14s}
@@ -686,6 +700,10 @@ const K=AK[CUR],KA=LVS.flatMap(L=>AK[L]);
 const KALL=Object.fromEntries(KA.map(x=>[x.k,x]));
 /* Ngôn ngữ: UL = giao diện, ML = nghĩa hiển thị */
 let UL=store.get('jul','vi'),ML=store.get('jml','vi');
+const TXT={'Anh':['English','英語'],'Việt':['Vietnamese','ベトナム語'],'Việt + Anh':['Viet + English','越＋英'],'Bắt đầu':['Start','スタート'],'Bắt đầu kiểm tra':['Start test','テスト開始'],'Bắt đầu đề mới':['New test','新しいテスト'],'Chữ ngẫu nhiên':['Random kanji','ランダム漢字'],'Câu tiếp':['Next','次へ'],'Từ khác':['Another word','別の単語'],'Ván mới':['New game','新しいゲーム'],'Xóa thống kê':['Clear stats','記録を消す'],'Âm thanh: bật':['Sound: on','音：オン'],'Âm thanh: tắt':['Sound: off','音：オフ'],'Ôn 20 thẻ':['Review 20','20枚復習'],'Đề Pro: thêm 10 câu, thêm 10 phút':['Pro: +10 questions, +10 min','プロ：10問・10分追加'],'▶ Nghe từ':['▶ Hear word','▶ 単語を聞く'],'Tốc độ':['Speed','速さ'],'Bình thường':['Normal','普通'],'Chậm':['Slow','ゆっくり'],'Nhanh':['Fast','速い'],'Tất cả':['All','すべて'],'Cần ôn':['To review','要復習'],'Chưa học':['New','未学習'],'Đã thuộc':['Learned','覚えた'],'Mọi cấp':['All levels','全レベル'],'Nhật → Việt':['JP → VI','日→越'],'Việt → Nhật':['VI → JP','越→日'],'Che đáp án':['Hide answers','答えを隠す'],'Bản dịch':['Translation','訳'],'⚠ Dễ nhầm':['⚠ Confusable','⚠ 紛らわしい'],'Gõ: cuộc họp, かいぎ, 会議, meeting…':['Type: meeting, かいぎ, 会議…','入力：会議、かいぎ、meeting…'],'Nhảy tới chữ: 経, kinh, tăng…':['Go to kanji: 経, kinh…','漢字へ：経、kinh…'],'Tìm mẫu hoặc nghĩa…':['Search pattern or meaning…','文型・意味で検索…'],'Tìm: 経, kinh, kinh tế, けい…':['Search: 経, kinh, けい…','検索：経、kinh、けい…']};
+const tx=v=>{const t=TXT[v];return t&&UL!=='vi'?t[UL==='en'?0:1]:v};
+const TX0=new WeakMap();
+const applyTX=()=>{document.querySelectorAll('button,option,label,.tg,input[placeholder]').forEach(el=>{if(el.closest('[data-i],#ulSel'))return;if(el.id==='snd'){try{el.textContent=tx('Âm thanh: '+(snd?'bật':'tắt'))}catch(e){}return}if(el.placeholder!==undefined&&el.hasAttribute&&el.hasAttribute('placeholder')){if(!el.dataset.ph0)el.dataset.ph0=el.placeholder;el.placeholder=tx(el.dataset.ph0);return}el.childNodes.forEach(n=>{if(n.nodeType!==3||!n.nodeValue.trim())return;let o=TX0.get(n);if(o===undefined){o=n.nodeValue;TX0.set(n,o)}const k=o.trim(),t=tx(k);if(t!==k||n.nodeValue!==o)n.nodeValue=o.replace(k,t)})})};
 const mean=(vi,en)=>ML==='en'?(en||vi):(ML==='both'&&en?`${vi} · ${en}`:vi);
 /* Từ điển chung của cả 5 cấp (dùng cho bấm chữ, tra từ, mở rộng vốn từ) */
 const DICT=new Map();KA.forEach(x=>x.ex.forEach(([w,r,m,en])=>{if(w&&!DICT.has(w))DICT.set(w,{w,r,m,en:en||'',L:x.L})}));
@@ -936,7 +954,7 @@ const tone=(seq)=>{if(!snd)return;try{actx=actx||new (window.AudioContext||windo
 let tt=null;const toast=(m,bad,quiet,lv)=>{const el=$('#toast');el.textContent=m;el.className='on'+(bad?' bad':'')+(lv?' lv':'');clearTimeout(tt);tt=setTimeout(()=>el.className='',quiet?900:1600)};
 const drawXP=()=>{const i=lvOf(XP.xp),cur=LV[i],nx=LV[i+1];$('#lvN').textContent='Lv '+(i+1);$('#lvT').textContent=cur[1]+' · '+cur[2];
   $('#stk').textContent=XP.st?`Chuỗi ${XP.st} ngày`:'';$('#xpBar').style.width=(nx?Math.round((XP.xp-cur[0])/(nx[0]-cur[0])*100):100)+'%';
-  const dx=XP.d===today()?XP.dx:0;$('#xpTxt').textContent=`Hôm nay ${dx}/100 XP${dx>=100?' (đạt mục tiêu)':''} · Tổng ${XP.xp} XP${nx?` · còn ${nx[0]-XP.xp} XP lên cấp`:''}`;$('#snd').textContent='Âm thanh: '+(snd?'bật':'tắt')};
+  const dx=XP.d===today()?XP.dx:0;$('#xpTxt').textContent=`Hôm nay ${dx}/100 XP${dx>=100?' (đạt mục tiêu)':''} · Tổng ${XP.xp} XP${nx?` · còn ${nx[0]-XP.xp} XP lên cấp`:''}`;$('#snd').textContent=tx('Âm thanh: '+(snd?'bật':'tắt'))};
 const addXP=n=>{const t=today(),before=lvOf(XP.xp);if(XP.d!==t){XP.st=XP.d===addDays(-1)?XP.st+1:1;XP.d=t;XP.dx=0}const hit=XP.dx<100&&XP.dx+n>=100;XP.xp+=n;XP.dx+=n;store.set('n3xp',XP);drawXP();
   const after=lvOf(XP.xp);if(after>before){setTimeout(()=>{toast(`Lên cấp ${after+1}: ${LV[after][1]} (${LV[after][2]})`,0,0,1);tone([[523,.15],[659,.15],[784,.15],[1047,.35]])},700)}
   else if(hit)setTimeout(()=>{toast('Đạt mục tiêu 100 XP hôm nay!',0,0,1);tone([[784,.15],[1047,.3]])},700)};
@@ -1191,15 +1209,16 @@ const tkLoad=()=>{const f=$('#tkF');if(f.src)return;f.src=f.dataset.src;f.addEve
 
 /* ===== Ngôn ngữ giao diện ===== */
 const I18={ttl:[`Tiếng Nhật ${CUR}: Hán tự, ngữ pháp, nghe, đọc`,`Japanese ${CUR}: kanji, grammar, listening, reading`,`日本語 ${CUR}：漢字・文法・聴解・読解`],
- sub:['Học Hán tự qua âm Hán Việt, ngữ pháp qua câu điền chỗ trống, nghe bằng giọng đọc của máy, và kính ngữ dùng được ở quán. Bấm vào chữ Hán màu để xem cách đọc và nghĩa. Tiến độ lưu trên trình duyệt này.','Learn kanji through Sino-Vietnamese readings, grammar through fill-in sentences, listening with the device voice, and shop keigo. Tap a coloured kanji to see its reading and meaning. Progress is saved in this browser.','漢越音で漢字を、穴うめで文法を学び、音声で聴解、お店で使える敬語も練習。色のついた漢字をタップすると読み方と意味が出ます。進み具合はこのブラウザに保存されます。'],
+ sub:['Học Hán tự qua âm Hán Việt, ngữ pháp qua câu điền chỗ trống, nghe bằng giọng đọc của máy, và kính ngữ dùng được ở quán. Bấm vào chữ Hán màu để xem cách đọc và nghĩa. Tiến độ lưu trên trình duyệt này.','Learn kanji through Sino‑Vietnamese readings, grammar through fill-in sentences, listening with the device voice, and shop keigo. Tap a coloured kanji to see its reading and meaning. Progress is saved in this browser.','漢越音で漢字を、穴うめで文法を学び、音声で聴解、お店で使える敬語も練習。色のついた漢字をタップすると読み方と意味が出ます。進み具合はこのブラウザに保存されます。'],
  days:['ngày đến kỳ thi','days to the exam','試験まで（日）'],exd:['Ngày thi của bạn (xem lịch trên jlpt.jp):','Your exam date (see jlpt.jp):','試験日（jlpt.jpで確認）：'],
  dshort:['ngày','days','日'],dset:['Ngày thi','Exam date','試験日'],exh:['Kỳ thi','Exam','試験'],disp:['Hiển thị','Display','表示設定'],
  ul:['Giao diện','Interface','表示'],ml:['Nghĩa','Meaning','意味'],kjc:['Tô màu kanji','Colour kanji','漢字に色'],lvl:['Cấp đang học','Level','レベル']};
 const tr=k=>I18[k][['vi','en','ja'].indexOf(UL)]||I18[k][0];
-const applyUL=()=>{document.documentElement.lang=UL;document.querySelectorAll('[data-i]').forEach(el=>el.textContent=tr(el.dataset.i));document.title=`${UL==='ja'?'日本語':UL==='en'?'Japanese':'Tiếng Nhật'} ${CUR}`;
+
+const applyUL=()=>{document.documentElement.lang=UL;applyTX();document.querySelectorAll('[data-i]').forEach(el=>el.textContent=tr(el.dataset.i));document.title=`${UL==='ja'?'日本語':UL==='en'?'Japanese':'Tiếng Nhật'} ${CUR}`;
   document.querySelectorAll('#nav a').forEach(a=>{const t=TABS.find(x=>x[0]===a.dataset.t);a.textContent=(t[3]&&t[3][['vi','en','ja'].indexOf(UL)])||t[1]});
   document.querySelectorAll('.view').forEach(v=>{const h=v.querySelector('h2');const t=H2[v.id.slice(2)];if(h&&t){if(!h.dataset.vi)h.dataset.vi=h.textContent;h.textContent=UL==='vi'?h.dataset.vi:(UL==='en'?t[0]:t[1])}})};
-const H2={'lo-trinh':[`Study plan ${CUR}`,`${CUR}の学習プラン`],'xep-cap':['Placement test','レベル判定テスト'],'tro-choi':['Games','ゲーム'],'so-do':['Kanji map','漢字マップ'],'han-tu':[`${CUR} kanji with Sino-Vietnamese readings`,`${CUR}の漢字と漢越音`],'han-viet':['Sino-Vietnamese tricks for On readings','漢越音から音読みを推測'],'ngu-phap':[`${CUR} grammar`,`${CUR}の文法`],'kinh-ngu':['Keigo','敬語'],'ngu-canh':['Learn like a language model','言語モデルのように学ぶ'],'thi-thu':[`${CUR} mock test`,`${CUR}模擬テスト`],'doc-hieu':[`${CUR} reading`,`${CUR}読解`],'nghe':[`${CUR} listening`,`${CUR}聴解`],'tra-tu':['Dictionary Vietnamese ⇄ Japanese ⇄ English','ベトナム語・日本語・英語辞書'],'tiep-khach':['Fun customer service phrases','楽しい接客フレーズ'],'bien-am':['Sound changes in compounds','音の変化'],'tu-tha':['Transitive and intransitive verbs','自動詞・他動詞'],'phan-biet':['Easily confused items','まぎらわしい言葉'],'diem-yeu':['Your weak points','苦手分析']};
+const H2={'lo-trinh':[`Study plan ${CUR}`,`${CUR}の学習プラン`],'xep-cap':['Placement test','レベル判定テスト'],'tro-choi':['Games','ゲーム'],'so-do':['Kanji map','漢字マップ'],'han-tu':[`${CUR} kanji with Sino‑Vietnamese readings`,`${CUR}の漢字と漢越音`],'han-viet':['Sino‑Vietnamese tricks for On readings','漢越音から音読みを推測'],'ngu-phap':[`${CUR} grammar`,`${CUR}の文法`],'kinh-ngu':['Keigo','敬語'],'ngu-canh':['Learn like a language model','言語モデルのように学ぶ'],'thi-thu':[`${CUR} mock test`,`${CUR}模擬テスト`],'doc-hieu':[`${CUR} reading`,`${CUR}読解`],'nghe':[`${CUR} listening`,`${CUR}聴解`],'tra-tu':['Dictionary Vietnamese ⇄ Japanese ⇄ English','ベトナム語・日本語・英語辞書'],'tiep-khach':['Fun customer service phrases','楽しい接客フレーズ'],'bien-am':['Sound changes in compounds','音の変化'],'tu-tha':['Transitive and intransitive verbs','自動詞・他動詞'],'phan-biet':['Easily confused items','まぎらわしい言葉'],'diem-yeu':['Your weak points','苦手分析']};
 $('#ulSel').value=UL;$('#mlSel').value=ML;
 $('#ulSel').addEventListener('change',e=>{UL=e.target.value;store.set('jul',UL);applyUL()});
 $('#mlSel').addEventListener('change',e=>{ML=e.target.value;store.set('jml',ML);renderK();renderG();renderTD();lw=null;toast(ML==='en'?'Meanings in English':ML==='both'?'Nghĩa Việt + Anh':'Nghĩa tiếng Việt',0,1)});
