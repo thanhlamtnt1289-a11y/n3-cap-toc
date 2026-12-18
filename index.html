@@ -203,9 +203,25 @@ nav.tabs{display:none}
 .opts .btn.bad{border-color:var(--shu);background:color-mix(in srgb,var(--shu) 12%,var(--bg))}
 .fb{margin-top:12px;min-height:24px}
 </style>
+<style>
+details.xpl{margin:0 0 14px}
+details.xpl>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;background:var(--card);border-radius:12px;padding:10px 14px;-webkit-tap-highlight-color:transparent}
+details.xpl>summary::-webkit-details-marker{display:none}
+details.xpl>summary:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
+.xpl .xs{flex:1 1 180px;font-size:15px;line-height:1.55}
+.xpl .xs b{color:var(--ai)}
+.xpl .xm{flex:none;margin-left:auto;font-size:13px;font-weight:700;color:var(--ai);white-space:nowrap}
+.xpl .xm::after{content:"▾";display:inline-block;margin-left:4px;transition:transform .2s}
+details.xpl[open] .xm::after{transform:rotate(180deg)}
+.xpl [data-i=xplLess],details.xpl[open] [data-i=xplMore]{display:none}
+details.xpl[open] [data-i=xplLess]{display:inline}
+details.xpl[open]>summary{margin-bottom:12px}
+</style>
 <section class="view band" id="v-han-viet">
   <h2>Mẹo Hán Việt: đoán âm On từ âm Hán Việt</h2>
+  <details class="xpl" data-x="han-viet"><summary><span class="xs">Biết âm Hán Việt là đoán đúng phần lớn âm On.</span><span class="xm"><span data-i="xplMore">Xem giải thích</span><span data-i="xplLess">Thu gọn</span></span></summary>
   <p>Âm On (音読み) và âm Hán Việt cùng bắt nguồn từ tiếng Hán trung cổ, nên giữa hai bên có quy luật khá đều. Biết âm Hán Việt là bạn đoán đúng phần lớn âm On. Thanh điệu (sắc, huyền…) không ảnh hưởng gì.</p>
+  </details>
   <h3>Quy luật phần vần (cuối âm)</h3><div class="rules" id="rEnd"></div>
   <h3>Quy luật phụ âm đầu</h3><div class="rules" id="rHead"></div>
   <h3>Mẹo bộ phận chỉ âm (形声文字)</h3>
@@ -280,6 +296,7 @@ nav.tabs{display:none}
 </style>
 <section class="view band" id="v-ngu-canh">
   <h2>Học như một mô hình ngôn ngữ lớn: đoán từ tiếp theo từ ngữ cảnh</h2>
+  <details class="xpl" data-x="ngu-canh"><summary><span class="xs">Che từ, đoán, sai thì sửa: học như AI học ngôn ngữ, 20 phút mỗi ngày.</span><span class="xm"><span data-i="xplMore">Xem giải thích</span><span data-i="xplLess">Thu gọn</span></span></summary>
   <p>Mô hình ngôn ngữ không học từ điển. Nó đọc hàng tỷ câu, che từ tiếp theo, đoán, rồi tự sửa khi đoán sai. Bạn có thể dùng đúng cơ chế đó cho tiếng Nhật:</p>
   <div class="llm">
     <div class="box"><b>Dự đoán từ tiếp theo → Cloze</b><br>Đừng học 「約束」 riêng lẻ. Hãy học 「約束を｜守る」, che 守る đi rồi tự đoán.</div>
@@ -297,6 +314,7 @@ nav.tabs{display:none}
     <li><b>Đối chiếu:</b> đúng thì giãn lịch ôn, sai thì ghi lại manh mối mình đã bỏ qua</li>
     <li><b>Tạo câu:</b> tự viết 1 câu mới với từ đó (tự sinh đầu ra như mô hình)</li>
   </ol>
+  </details>
   <div class="cx">
     <b>Luyện: chọn “token” tiếp theo</b> <span class="muted" id="cScore"></span>
     <p class="muted">Sau khi chọn, phần tô đỏ là các từ mà “attention” cần nhìn vào để chọn đúng.</p>
@@ -363,7 +381,9 @@ nav.tabs{display:none}
 </style>
 <section class="view band" id="v-tro-choi">
   <h2>Trò chơi: vừa chơi vừa thuộc chữ</h2>
+  <details class="xpl" data-x="tro-choi"><summary><span class="xs">Đúng ở phần nào cũng được XP. Mục tiêu 100 XP mỗi ngày.</span><span class="xm"><span data-i="xplMore">Xem giải thích</span><span data-i="xplLess">Thu gọn</span></span></summary>
   <p>Mỗi câu đúng ở bất kỳ phần nào trong app đều được cộng điểm kinh nghiệm (XP). Trả lời đúng liên tiếp sẽ có combo và được cộng thêm. Mục tiêu mỗi ngày là 100 XP để giữ chuỗi ngày học.</p>
+  </details>
   <div class="games">
     <div class="gbox">
       <div class="ghead"><b>Mưa chữ Hán</b><span id="rInfo">Mạng: 3 · Điểm: 0</span></div>
@@ -410,7 +430,9 @@ nav.tabs{display:none}
 </style>
 <section class="view band" id="v-so-do">
   <h2>Sơ đồ chữ: đi từ chữ này sang chữ khác</h2>
+  <details class="xpl" data-x="so-do"><summary><span class="xs">Bấm chữ Hán để đi tiếp, bấm từ để xem cách ghép âm.</span><span class="xm"><span data-i="xplMore">Xem giải thích</span><span data-i="xplLess">Thu gọn</span></span></summary>
   <p>Mỗi chữ Hán là một nút trong mạng lưới, giống như cách mô hình ngôn ngữ nối các token. Bấm vào <b>chữ Hán</b> để đi tiếp sang chữ đó, bấm vào <b>từ</b> để xem cách ghép âm Hán Việt. Mỗi chữ khám phá lần đầu được +2 XP.</p>
+  </details>
   <div class="tools">
     <input type="search" id="mpQ" placeholder="Nhảy tới chữ: 経, kinh, tăng…" aria-label="Chọn chữ trung tâm">
     <button class="btn" id="mpRand">Chữ ngẫu nhiên</button>
@@ -453,6 +475,7 @@ nav.tabs{display:none}
 
 <section class="view band" id="v-bien-am">
   <h2>Pro: biến âm khi ghép chữ (đọc đúng từ ghép)</h2>
+  <details class="xpl" data-x="bien-am"><summary><span class="xs">6 quy luật: っ, ハ→パ, âm đục, đổi nguyên âm, On hay Kun, đọc đặc biệt.</span><span class="xm"><span data-i="xplMore">Xem giải thích</span><span data-i="xplLess">Thu gọn</span></span></summary>
   <p>Đề 文字・語彙 hay gài bẫy ở chỗ này: biết âm On của từng chữ rồi mà ghép lại vẫn đọc sai. Chỉ cần nắm 5 quy luật dưới đây.</p>
   <div class="rules">
     <div class="rule"><span class="f">1. Âm ngắt (促音化)</span><div class="muted">Âm trước kết thúc bằng ク・キ・ツ・チ, âm sau bắt đầu bằng hàng カ・サ・タ・ハ → biến thành っ</div><div class="eg jp"><span>学＋校 → がっこう</span><span>結＋果 → けっか</span><span>出＋席 → しゅっせき</span></div></div>
@@ -462,11 +485,13 @@ nav.tabs{display:none}
     <div class="rule"><span class="f">5. Chọn On hay Kun</span><div class="muted">Chữ đứng một mình có okurigana → Kun. Ghép 2 chữ Hán → thường On. Ngoại lệ: 重箱読み (On+Kun) và 湯桶読み (Kun+On)</div><div class="eg jp"><span>番組 ばんぐみ</span><span>台所 だいどころ</span><span>手本 てほん</span><span>見本 みほん</span></div></div>
     <div class="rule"><span class="f">6. Đọc đặc biệt (熟字訓)</span><div class="muted">Đọc cả từ, không ghép theo từng chữ được, nên phải thuộc lòng</div><div class="eg jp"><span>今日 きょう</span><span>大人 おとな</span><span>果物 くだもの</span><span>上手 じょうず</span><span>下手 へた</span><span>土産 みやげ</span><span>眼鏡 めがね</span><span>景色 けしき</span></div></div>
   </div>
+  </details>
   <div class="game"><b>Luyện: ghép âm cho đúng</b><div id="qBa"></div></div>
 </section>
 
 <section class="view band" id="v-tu-tha">
   <h2>Pro: tự động từ và tha động từ (自動詞・他動詞)</h2>
+  <details class="xpl" data-x="tu-tha"><summary><span class="xs"><b>が</b> + tự động từ, <b>を</b> + tha động từ. Đuôi 〜す gần như luôn là tha động từ.</span><span class="xm"><span data-i="xplMore">Xem giải thích</span><span data-i="xplLess">Thu gọn</span></span></summary>
   <p>Năm nào đề N3 cũng có. Cách nhận ra nhanh: <b>が + tự động từ</b> (sự việc tự xảy ra), <b>を + tha động từ</b> (có người tác động).</p>
   <div class="rules">
     <div class="rule"><span class="f">〜aる ↔ 〜eる</span><div class="eg jp"><span>決まる／決める</span><span>始まる／始める</span><span>上がる／上げる</span></div></div>
@@ -476,6 +501,7 @@ nav.tabs{display:none}
     <div class="rule"><span class="f">〜iる ↔ 〜おす</span><div class="eg jp"><span>落ちる／落とす</span><span>起きる／起こす</span></div></div>
     <div class="rule"><span class="f">Mẹo vàng</span><div class="muted">Động từ kết thúc bằng 〜す gần như chắc chắn là tha động từ. Ghép thêm 〜ている/〜てある: <span class="jp">ドアが開いている</span> (trạng thái) ／ <span class="jp">ドアが開けてある</span> (có người đã mở sẵn).</div></div>
   </div>
+  </details>
   <h3>28 cặp hay ra đề</h3><div class="pair" id="jtList"></div>
   <div class="game"><b>Luyện: chọn đúng theo trợ từ が／を</b><div id="qJt"></div></div>
 </section>
@@ -1476,7 +1502,7 @@ $('#moonBd').addEventListener('click',()=>moonOpen(false));
 addEventListener('resize',()=>mPlace());
 renderK();renderG();gNext();cNext();renderPlan();renderTD();applyUL();lgDraw();mlDraw();$('#proSw').checked=document.body.classList.contains('pro');route();document.querySelectorAll('.kjx').forEach(kjWrap);
 {
-Object.assign(I18,{
+Object.assign(I18,{xplMore:['Xem giải thích','Show explanation','説明を見る'],xplLess:['Thu gọn','Hide','閉じる'],
  o_pull:['Kéo lên','Pull up','引き上げる'],o_miss:['Còn thiếu','To learn','未習'],o_done:['Đã thuộc','Learned','習得済み'],o_find:['Tìm','Search','検索'],o_find2:['Tìm nhanh','Quick search','クイック検索'],o_more:['Chi tiết','Details','詳細'],o_close:['Thu gọn','Collapse','閉じる'],
  s_ttl:['Cài đặt','Settings','設定'],s_skin:['Giao diện','Theme','テーマ'],sk_navy:['Xanh đậm cổ điển','Classic navy','クラシック紺'],sk_glass:['Kính mờ','Frosted glass','すりガラス'],sk_dem:['Xanh đêm','Night','夜'],
  s_nav:['Cách xem trên điện thoại','Phone layout','スマホの表示'],nv_c:['Ngăn kéo dưới','Bottom drawer','下の引き出し'],nv_cd:['Một màn hình, kéo ngăn dưới lên để xem hết','One screen; pull the drawer up for the rest','1画面表示、残りは下から引き上げる'],
@@ -1584,6 +1610,9 @@ new MutationObserver(()=>{if(ONE()&&!EXP())relayout()}).observe(main,{childList:
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(relayout);
 const ulO=$('#ulSel');ulO.addEventListener('change',()=>{relayout();if($('#pnL').classList.contains('on'))pnFill('l');if($('#pnR').classList.contains('on'))pnFill('r')});
 applySkin();applyGear();applyFs();applyNav();applyUL();
+/* phần giải thích gập lại: nhớ trạng thái mở theo từng mục */
+const XPO=store.get('jxpl',{});
+document.querySelectorAll('details.xpl').forEach(d=>{if(XPO[d.dataset.x])d.open=true;d.addEventListener('toggle',()=>{XPO[d.dataset.x]=d.open;store.set('jxpl',XPO);hap();relayout()})});
 window.__one={layout,applyNav,swipe,expSet,pnOpen,pnClose,spgOpen,get offs(){return offs},get pg(){return pg},paginate,hiddenCount};
 }
 }
