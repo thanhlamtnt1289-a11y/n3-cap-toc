@@ -182,7 +182,7 @@ nav.tabs{display:none}
 </section>
 
 <style>
-.fc{position:fixed;inset:0;background:rgba(10,15,30,.6);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.fc{position:fixed;inset:0;background:rgba(10,15,30,.6);display:none;align-items:center;justify-content:center;z-index:44;padding:16px}
 .fc.on{display:flex}
 .fcb{background:var(--bg);border-radius:18px;padding:24px;width:min(460px,100%);text-align:center}
 .fcb .big{font:700 110px/1.1 "Noto Serif JP",serif;color:var(--ai)}
@@ -701,6 +701,7 @@ body.gl .gfab{right:auto;left:14px}
 .spg input[type=date]{border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;font-size:16px;min-height:40px;background:var(--bg)}
 .rst{margin-top:14px;width:100%;color:var(--shu);border-color:var(--shu)}
 .rst.arm{background:var(--shu);color:#fff}
+.jw{display:inline-block;pointer-events:none;text-indent:0}.jw .kj{pointer-events:auto}
 body.nofuri rt{visibility:hidden}
 body.nohv .kc .h,body.nohv .vh,body.nohv .kd .hv,body.nohv .kp .hv,body.nohv #mpInfo .hv,body.nohv #mmap .lb.hv,body.nohv .kpks small{display:none}
 body[data-fs=s] .view{zoom:.9}body[data-fs=l] .view{zoom:1.12}
@@ -719,7 +720,6 @@ body[data-fs=s] .view{zoom:.9}body[data-fs=l] .view{zoom:1.12}
 /* ===== Một màn hình ===== */
 body.one{height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none}
 body.one main{position:relative;overflow:hidden;padding-bottom:0;height:calc(100vh - var(--abH,46px) - var(--rsv,110px) - env(safe-area-inset-bottom));height:calc(100dvh - var(--abH,46px) - var(--rsv,110px) - env(safe-area-inset-bottom))}
-body.one .view.on{will-change:transform}
 body.one main::after{content:"";position:absolute;left:0;right:0;top:var(--cut,100%);bottom:0;background:var(--bg);z-index:3;pointer-events:none}
 :root[data-skin=glass] body.one main::after{background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 body.one.nv-a{--rsv:96px}body.one.nv-b{--rsv:104px}body.one.nv-c{--rsv:116px}
@@ -1221,7 +1221,28 @@ $('#kd').addEventListener('click',e=>{const s=e.target.closest('.say');if(s){try
 const KJRE=/[\u4e00-\u9fff々]/;
 const kjWrap=root=>{if(!root.isConnected)return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;return!p||!KJRE.test(n.data)||p.closest('.kj,button,input,textarea,select,option,rt,script,style,.nokj,.blank,.mask,svg,label')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
   const ns=[];while(tw.nextNode())ns.push(tw.currentNode);
-  ns.forEach(n=>{const f=document.createDocumentFragment();n.data.split(/([\u4e00-\u9fff々])/).forEach(p=>{if(!p)return;if(p.length===1&&KJRE.test(p)){const s=document.createElement('span');s.className='kj';s.textContent=p;f.appendChild(s)}else f.appendChild(document.createTextNode(p))});n.replaceWith(f)})};
+  ns.forEach(n=>n.replaceWith(jwFrag(n.data,true)))};
+/* Ngắt dòng tiếng Nhật theo cụm từ, không cắt đôi một từ (レポート không thành レ／ポート) */
+const JPC=/[\u3040-\u30ff\u4e00-\u9fff々ー]/,JPRUN=/[\u3040-\u30ff\u4e00-\u9fff々ー]{2,}/;
+const JSEG=(()=>{try{return new Intl.Segmenter('ja',{granularity:'word'})}catch(e){return null}})();
+const PART=/^(は|が|を|に|で|と|も|へ|の|や|か|ね|よ|から|まで|より|って|けど|ので|のに|ても|では|には|とは|でも)$/;
+const jwPhrases=t=>{if(!JSEG)return null;const out=[];let cur='',prev=null;
+  for(const g of JSEG.segment(t)){const w=g.segment,c=w[0];const strong=/[\u4e00-\u9fff々\u30a0-\u30ffA-Za-z0-9０-９]/.test(c),hira=/[\u3040-\u309f]/.test(c),pun=/[、。，．・！？!?」』）)\s]/.test(c);
+   const cut=cur&&!pun&&(cur.length>=12||(strong&&/[\u3040-\u309f、。！？\s」』）)]$/.test(cur))||(hira&&prev&&PART.test(prev)&&w.length>=2&&!PART.test(w)));
+   if(cut){out.push(cur);cur=''}cur+=w;prev=w}if(cur)out.push(cur);return out};
+const JRUNS=/([\u3040-\u30ff\u4e00-\u9fff々ー〜～・／/「」『』（）()、。！？＋+A-Za-z0-9０-９]+)/;
+const jwFrag=(t,kj)=>{const f=document.createDocumentFragment();const ph=JPRUN.test(t)&&JSEG?t.split(JRUNS).flatMap(r=>!r?[]:JPRUN.test(r)?jwPhrases(r):[r]):null;
+  const put=(box,txt)=>{if(!kj){box.appendChild(document.createTextNode(txt));return}txt.split(/([\u4e00-\u9fff々])/).forEach(p=>{if(!p)return;if(p.length===1&&KJRE.test(p)){const s=document.createElement('span');s.className='kj';s.textContent=p;box.appendChild(s)}else box.appendChild(document.createTextNode(p))})};
+  if(!ph){put(f,t);return f}
+  ph.forEach(x=>{if(x.length>1&&JPC.test(x)&&!/^\s+$/.test(x)){const m=x.match(/^(\s*)([\s\S]*?)(\s*)$/);if(m[1])f.appendChild(document.createTextNode(m[1]));const sp=document.createElement('span');sp.className='jw';put(sp,m[2]);f.appendChild(sp);if(m[3])f.appendChild(document.createTextNode(m[3]))}else put(f,x)});return f};
+const JWNO='script,style,textarea,input,select,option,svg,rt,ruby,title,.jw,.kj,.nojw,[contenteditable]';
+const kjTakes=n=>{const p=n.parentElement;return KJRE.test(n.data)&&p.closest('.kjx')&&!p.closest('.kj,button,input,textarea,select,option,rt,script,style,.nokj,.blank,.mask,svg,label')};
+const jpWrap=root=>{if(!root||!root.isConnected)return;if(root.nodeType===3){const p=root.parentElement;if(p)jpWrap(p);return}
+  const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;return!p||!JPRUN.test(n.data)||p.closest(JWNO)||kjTakes(n)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
+  const ns=[];while(tw.nextNode())ns.push(tw.currentNode);ns.forEach(n=>n.replaceWith(jwFrag(n.data,false)))};
+if(JSEG){let q=new Set(),on=false;const run=()=>{on=false;const r=[...q];q=new Set();r.forEach(jpWrap)};
+  new MutationObserver(ms=>{ms.forEach(m=>{if(m.type==='characterData')q.add(m.target.parentElement);else m.addedNodes.forEach(a=>{if(a.nodeType===1&&!a.matches('.jw,.kj'))q.add(a);else if(a.nodeType===3)q.add(a.parentElement)})});if(q.size&&!on){on=true;queueMicrotask(run)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+  queueMicrotask(()=>jpWrap(document.body))}
 const kjObs=new MutationObserver(ms=>{const set=new Set();ms.forEach(m=>{const t=m.target.nodeType===1?m.target:m.target.parentElement;const r=t&&t.closest&&t.closest('.kjx');if(r)set.add(r);m.addedNodes.forEach(a=>{if(a.nodeType!==1)return;if(a.matches('.kjx'))set.add(a);a.querySelectorAll('.kjx').forEach(x=>set.add(x))})});set.forEach(kjWrap)});
 kjObs.observe(document.body,{childList:true,subtree:true,characterData:true});
 const sayJ=(t,rate,pitch)=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=rate||.9;if(pitch)u.pitch=pitch;speechSynthesis.speak(u);return u}catch(e){toast('Trình duyệt này không đọc được tiếng Nhật',1,1)}};
@@ -1553,6 +1574,7 @@ const te=e=>{if(!t0)return;const t=e.changedTouches?e.changedTouches[0]:e;const 
 /* trang các pane: vuốt để đóng */
 document.querySelectorAll('.pn').forEach(p=>{let a=null;p.addEventListener('touchstart',e=>{const t=e.touches[0];a={x:t.clientX,y:t.clientY}},{passive:true});p.addEventListener('touchend',e=>{if(!a)return;const t=e.changedTouches[0],dx=t.clientX-a.x,dy=t.clientY-a.y;a=null;if((p.id==='pnL'&&dx<-60)||(p.id==='pnR'&&dx>60)||(p.id==='pnT'&&dy<-60&&p.scrollTop<=0))pnClose()},{passive:true})});
 /* chữ bị cuộn tới (chọn thẻ kanji, ô nhập…): mở chi tiết hoặc lật tới trang có nó */
+document.body.appendChild($('#fc'));
 const SIV=Element.prototype.scrollIntoView;
 Element.prototype.scrollIntoView=function(o){if(ONE()&&!EXP()&&main.contains(this)){const s=curSec();if(s&&s.contains(this)){const y=relTop(this,s)+(nav==='a'?0:-12);if(nav==='a'){let i=0;offs.forEach((v,j)=>{if(v<=y+4)i=j});if(i!==pg)goPage(i,i>pg?1:-1);return}expSet(true,y);return}}return SIV.apply(this,arguments)};
 main.addEventListener('scroll',()=>{if(ONE()&&!EXP()&&main.scrollTop>0){const y=main.scrollTop;main.scrollTop=0;if(nav==='a'){let i=0;offs.forEach((v,j)=>{if(v<=y+(offs[pg]||0))i=j});if(i!==pg)goPage(i,1)}else expSet(true,y)}},{passive:true});
