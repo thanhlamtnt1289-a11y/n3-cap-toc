@@ -2113,28 +2113,41 @@ const gdNoTone=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f
 const hvTip=(hv,on)=>{const h=gdNoTone(hv),o=(on||'').split('・')[0],e=o.slice(-1);if(!o||!h)return '';
  for(const[re,ends,a,b]of[[/(ng|nh)$/,'ウイ','-ng, -nh','ウ hoặc イ'],[/[nm]$/,'ン','-n, -m','ン'],[/(c|ch)$/,'クキ','-c, -ch','ク hoặc キ'],[/t$/,'ツチ','-t','ツ hoặc チ'],[/p$/,'ウ','-p','ウ']])
   if(re.test(h)&&ends.includes(e))return `Thì ra là thế: ${hv.toLowerCase()} có đuôi ${a}, nên âm On kết thúc bằng ${b}.`;return ''};
-const gdK=()=>({id:'AK-'+CUR,ic:'漢',auto:1,t:T3(`Chữ Hán ${CUR}`,`${CUR} kanji`,`${CUR}の漢字`),tag:T3('Tự động','Auto','自動'),seg:K.map(x=>{const on=(x.on||'').split('・')[0],kun=(x.kun||'').replace(/[-.]/g,''),tip=hvTip(x.hv,x.on);
+const gdQz=()=>T3('Câu hỏi nhanh','Quick check','確認クイズ');
+const gdK=()=>({id:'AK-'+CUR,ic:'漢',auto:1,t:T3(`Chữ Hán ${CUR}`,`${CUR} kanji`,`${CUR}の漢字`),tag:T3('Tự động','Auto','自動'),seg:K.flatMap((x,j)=>{const on=(x.on||'').split('・')[0],kun=(x.kun||'').replace(/[-.]/g,''),tip=hvTip(x.hv,x.on);
  const L=[`Chữ {${x.k}|${on||kun.split('・')[0]||x.k}}, Hán Việt là ${(x.hv||'').toLowerCase()}, nghĩa là ${x.m}.`];
  if(x.on)L.push(`Âm On là {${x.on.replace(/・/g,'、')}}.`);if(kun)L.push(`Âm Kun là {${kun.replace(/・/g,'、')}}.`);
- (x.ex||[]).slice(0,2).forEach(e=>{if(e[0]&&e[1])L.push(`{${e[0]}|${e[1]}}: ${e[2]||''}.`)});if(tip)L.push(tip);
- return [x.k,`${x.hv} · ${x.m}`,tip?tip.replace(/^Thì ra là thế: /,''):`${x.hv} = ${x.m}`,L,0]})});
-const gdG=()=>({id:'AG-'+CUR,ic:'文',auto:1,t:T3(`Ngữ pháp ${CUR}`,`${CUR} grammar`,`${CUR}の文法`),tag:T3('Tự động','Auto','自動'),seg:G.map(x=>{const a=gaOf(CUR,x.i),p=x.g.replace(/〜/g,''),ex=x.s.replace(/[|\[\]]/g,'');
+ (x.ex||[]).slice(0,2).forEach(e=>{if(e[0]&&e[1])L.push(`{${e[0]}|${e[1]}}: ${e[2]||''}.`)});if(tip)L.push('H:Có mẹo nào để nhớ âm On không thầy?',tip);
+ const out=[[x.k,`${x.hv} · ${x.m}`,tip?tip.replace(/^Thì ra là thế: /,''):`${x.hv} = ${x.m}`,L,0]];
+ if((j+1)%5===0)out.push(['✋',gdQz(),'',['Ôn nhanh năm chữ vừa học. Mỗi câu thầy chờ bốn giây.',...[K[j-3],K[j-1]].map(y=>`Q:Chữ {${y.k}|${(y.on||'').split('・')[0]||(y.kun||'').replace(/[-.]/g,'').split('・')[0]||y.k}} Hán Việt là gì?||${(y.hv||'').toLowerCase()}, nghĩa là ${y.m}.`)],0]);
+ return out})});
+const gdG=()=>({id:'AG-'+CUR,ic:'文',auto:1,t:T3(`Ngữ pháp ${CUR}`,`${CUR} grammar`,`${CUR}の文法`),tag:T3('Tự động','Auto','自動'),seg:G.flatMap((x,j)=>{const a=gaOf(CUR,x.i),p=x.g.replace(/〜/g,''),ex=x.s.replace(/[|\[\]]/g,'');
  const L=[`Mẫu {${p}}: ${x.m}.`,`Ví dụ: {${ex}}.`];if(x.vi)L.push(x.vi);
- if(a&&a.why)L.push('Vì sao dùng mẫu này? '+a.why);if(a&&a.cf)L.push(`Dễ nhầm với {${a.cf.replace(/\s*\/\s*/g,'、')}}. `+(a.warn||''));
- return [x.g,x.f||'',`${x.g} = ${x.m}`,L,0]})});
-let gdAK=null,gdAG=null;
-const gdList=()=>[...GDH,gdAK||(gdAK=gdK()),gdAG||(gdAG=gdG())];
+ if(a&&a.why)L.push('H:Vì sao câu này lại dùng mẫu đó ạ?',a.why);if(a&&a.cf)L.push('H:Mẫu này dễ nhầm với mẫu nào ạ?',`Dễ nhầm với {${a.cf.replace(/\s*\/\s*/g,'、')}}. `+(a.warn||''));
+ const out=[[x.g,x.f||'',`${x.g} = ${x.m}`,L,0]];
+ if((j+1)%4===0)out.push(['✋',gdQz(),'',['Ôn nhanh bốn mẫu vừa học.',...[G[j-2],G[j]].map(y=>`Q:Mẫu {${y.g.replace(/〜/g,'')}} nghĩa là gì?||${y.m}.`)],0]);
+ return out})});
+let gdAK=null,gdAG=null,gdHX=null;
+const gdPick3=a=>[...new Set([0,Math.floor(a.length/2),a.length-1])].filter(i=>i>=0&&i<a.length).map(i=>a[i]);
+const gdX=(l,i)=>{const prev=i>0?GDH[i-1]:null,seg=[];
+ if(prev)seg.push(['🔁',T3('Nhắc bài trước','Recap','前回の復習'),'',[`Trước khi học, nhắc nhanh bài trước: ${prev.t}.`,...gdPick3(prev.seg.map(x=>x[2]))]]);
+ if(l.hook)seg.push(['❓',T3('Câu hỏi mở đầu','Opening question','導入の質問'),'',[l.hook,'Nghe hết bài, em sẽ tự trả lời được câu này.']]);
+ seg.push(...l.seg);
+ if(l.quiz&&l.quiz.length)seg.push(['✋',gdQz(),'',[`Giờ là ${['một','hai','ba','bốn','năm'][l.quiz.length-1]||l.quiz.length} câu hỏi nhanh. Mỗi câu thầy chờ bốn giây để em nghĩ.`,...l.quiz.map(q=>'Q:'+q[0]+'||'+q[1])]]);
+ const p=gdPick3(l.seg.map(x=>x[2]));seg.push(['💡',T3('Tóm ý chính','Key points','まとめ'),'',[`Tóm lại, bài hôm nay có ${['một','hai','ba'][p.length-1]} ý.`,...p.map((x,j)=>['Một','Hai','Ba'][j]+', '+x),'Hẹn em ở bài sau.']]);
+ return {...l,seg}};
+const gdList=()=>[...(gdHX||(gdHX=GDH.map(gdX))),gdAK||(gdAK=gdK()),gdAG||(gdAG=gdG())];
 const gdDisp=t=>(t||'').replace(/\{([^{}|]*)(?:\|[^{}]*)?\}/g,'$1');
 const GDJ=/[\u3000-\u303f\u3040-\u30ff\u4e00-\u9fff\uff01-\uff60々〜ー]/,GDN=/[\s.,;:!?()0-9%+=\-–]/;
-const gdRuns=t=>{const out=[];const push=(l,s)=>{s=s.trim();if(l==='v')s=s.replace(/^[,.;:]+\s*/,'');if(!s||!/[^\s.,;:!?()\-–]/.test(s))return;const z=out[out.length-1];if(z&&z[0]===l)z[1]+=' '+s;else out.push([l,s])};
+const gdRuns=t=>{const out=[];const push=(l,s)=>{s=s.trim();if(l==='v')s=s.replace(/^[,.;:]+\s*/,'');if(!s||!/[^\s.,;:!?()\-–]/.test(s))return;const z=out[out.length-1];if(z&&z[0]===l)z[1]+=(l==='j'?'、':' ')+s;else out.push([l,s])};
  (t||'').split(/(\{[^{}]*\})/).forEach(p=>{if(/^\{[^{}]*\}$/.test(p)){const q=p.slice(1,-1).split('|');push('j',q[1]||q[0]);return}
   let cur='',cl=null;for(const ch of p){const l=GDJ.test(ch)?'j':(GDN.test(ch)&&cl?cl:'v');if(cl&&l!==cl){push(cl,cur);cur=''}cl=l;cur+=ch}if(cl)push(cl,cur)});
  return out.map(([l,s])=>[l,l==='v'?s.replace(/(^|\s)-(?=[a-z])/gi,'$1đuôi ').replace(/(đuôi) đuôi /gi,'$1 ').replace(/[→⇄⇅×·<]/g,', '):s])};
 const gdV={};const gdVoices=()=>{try{const vs=speechSynthesis.getVoices()||[];gdV.vi=vs.find(v=>/^vi/i.test(v.lang));gdV.ja=vs.find(v=>/^ja/i.test(v.lang))}catch(e){}};
 try{gdVoices();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',gdVoices)}catch(e){}
-const GP={l:null,s:0,i:0,play:0,tok:0,tm:0,until:0,err:0,ks:-1};
-const gdSpeak=(runs,cb)=>{const tk=GP.tok;let k=0;const nx=()=>{if(tk!==GP.tok)return;if(k>=runs.length){cb&&cb();return}const[l,s]=runs[k++];
- try{const u=new SpeechSynthesisUtterance(s);u.lang=l==='j'?'ja-JP':'vi-VN';const v=l==='j'?gdV.ja:gdV.vi;if(v)u.voice=v;u.rate=GDS.sp*(l==='j'?.92:1);
+const GP={l:null,s:0,i:0,play:0,tok:0,tm:0,until:0,err:0,ks:-1,cd:0};
+const gdSpeak=(runs,cb,who)=>{const tk=GP.tok;let k=0;const nx=()=>{if(tk!==GP.tok)return;if(k>=runs.length){cb&&cb();return}const[l,s]=runs[k++];
+ try{const u=new SpeechSynthesisUtterance(s);u.lang=l==='j'?'ja-JP':'vi-VN';const v=l==='j'?gdV.ja:gdV.vi;if(v)u.voice=v;u.rate=GDS.sp*(l==='j'?.92:1)*(who==='H'?1.05:1);u.pitch=who==='H'?1.35:.95;
   u.onend=()=>{GP.err=0;nx()};u.onerror=()=>{if(tk!==GP.tok)return;if(++GP.err>4){gdPause();toast(T3('Máy chưa đọc được. Vào Cài đặt iPhone › Trợ năng › Nội dung được đọc › Giọng nói để tải giọng tiếng Việt và tiếng Nhật','Speech failed: add Vietnamese and Japanese voices in your device settings','音声が使えません。端末の設定で声を追加してください'),1,1);return}setTimeout(nx,60)};speechSynthesis.speak(u)}
  catch(e){gdPause();toast(T3('Trình duyệt này không đọc được','No speech here','音声が使えません'),1,1)}};nx()};
 const gdPosSave=()=>{if(!GP.l)return;GDS.cur=GP.l.id;GDS.pos[GP.l.id]=[GP.s,Math.min(GP.i,(GP.l.seg[GP.s]||[0,0,0,[]])[3].length)];gdSave()};
@@ -2144,29 +2157,32 @@ const gdSilent=()=>{const n=8000,b=new Uint8Array(44+n),dv=new DataView(b.buffer
 const gdMS=()=>{try{const ms=navigator.mediaSession;if(!GDS.hp){if(gdAu)gdAu.pause();return}if(!gdAu){gdAu=new Audio(gdSilent());gdAu.loop=true}if(GP.play)gdAu.play().catch(()=>{});else gdAu.pause();
  if(ms){if(window.MediaMetadata&&GP.l)ms.metadata=new MediaMetadata({title:GP.l.t,artist:T3('Giảng đường','Lecture hall','講義室')});ms.playbackState=GP.play?'playing':'paused';
   [['play',()=>{if(!GP.play)gdPlay()}],['pause',()=>{if(GP.play)gdPause()}],['previoustrack',()=>gdPrevSeg()],['nexttrack',()=>gdNextSeg(1)],['seekbackward',()=>gdBack()]].forEach(([a,f])=>{try{ms.setActionHandler(a,f)}catch(e){}})}}catch(e){}};
-const gdDraw=()=>{const l=GP.l;if(!l)return;const sg=l.seg[GP.s]||l.seg[l.seg.length-1],n=sg[3].length,tkOn=GP.i>=n,k=$('#gdK');
+const gdCap=ln=>{ln=ln||'';if(ln.startsWith('H:'))return '🙋 '+gdDisp(ln.slice(2));if(ln.startsWith('Q:')){const[q,a]=ln.slice(2).split('||');return '✋ '+gdDisp(q)+(GP.cd>0?'  ⏳ '+GP.cd:GP.cd<0?'  → '+gdDisp(a):'')}return gdDisp(ln)};
+const gdDraw=()=>{const l=GP.l;if(!l)return;const sg=l.seg[GP.s]||l.seg[l.seg.length-1],n=sg[3].length,tkOn=GP.i>=n&&!!sg[2],k=$('#gdK');
  $('#gdT').textContent=l.ic+' '+l.t;$('#gdN').textContent=`${Math.min(GP.s+1,l.seg.length)}/${l.seg.length}`;
  if(GP.ks!==GP.s+':'+l.id){GP.ks=GP.s+':'+l.id;k.textContent=sg[0];const len=[...sg[0]].length;k.className='gdK '+(len<=2?'xl':len<=8?'l':'m');void k.offsetWidth;k.classList.add('in');$('#gdS').textContent=sg[1]}
  $('#gdTk').classList.toggle('on',tkOn);$('#gdTkT').textContent=gdDisp(sg[2]);
- $('#gdC').textContent=GDS.cc&&!tkOn?gdDisp(sg[3][GP.i]||''):'';
+ $('#gdC').textContent=(GDS.cc||GP.cd)&&!tkOn?gdCap(sg[3][GP.i]):'';
  $('#gdPr i').style.width=((GP.s+Math.min(GP.i,n)/Math.max(1,n))/l.seg.length*100).toFixed(1)+'%';
  const pl=$('#gdPl');pl.textContent=GP.play?'⏸':'▶';pl.setAttribute('aria-label',GP.play?T3('Dừng','Pause','一時停止'):T3('Chạy','Play','再生'));$('#gdp').classList.toggle('pl',!!GP.play);
  $('#gdSp').textContent='🐇 '+GDS.sp+'x';const left=GP.until?Math.max(1,Math.ceil((GP.until-Date.now())/60000)):0;$('#gdTm').textContent='⏲ '+(left?left+' '+T3('phút','min','分'):T3('Không hẹn giờ','No timer','タイマーなし'));
  $('#gdCc').setAttribute('aria-pressed',!!GDS.cc);$('#gdHp').setAttribute('aria-pressed',!!GDS.hp)};
 const gdStep=()=>{const l=GP.l;if(!l||!GP.play)return;const sg=l.seg[GP.s];if(!sg){gdEnd();return}const n=sg[3].length,tk=GP.tok;gdDraw();
- if(GP.i<n){gdSpeak(gdRuns(sg[3][GP.i]),()=>{if(tk!==GP.tok)return;GP.i++;gdPosSave();GP.tm=setTimeout(gdStep,260)});return}
- if(GP.i===n){GP.i++;gdDraw();const say=l.auto?sg[4]:1,go=()=>{if(tk!==GP.tok)return;GP.tm=setTimeout(()=>{if(tk===GP.tok)gdNextSeg()},say?900:1500)};if(say)gdSpeak(gdRuns(sg[2]),go);else go();return}
+ if(GP.i<n){const ln=sg[3][GP.i],next=()=>{if(tk!==GP.tok)return;GP.cd=0;GP.i++;gdPosSave();GP.tm=setTimeout(gdStep,260)};GP.cd=0;
+  if(ln.startsWith('Q:')){const[q,a]=ln.slice(2).split('||');gdSpeak(gdRuns('Câu hỏi: '+q),()=>{let c=4;const tick=()=>{if(tk!==GP.tok)return;if(c<=0){GP.cd=-1;gdDraw();gdSpeak(gdRuns('Đáp án: '+a),()=>{GP.tm=setTimeout(next,500)},'T');return}GP.cd=c--;gdDraw();GP.tm=setTimeout(tick,1000)};tick()},'T')}
+  else gdSpeak(gdRuns(ln.replace(/^H:/,'')),next,ln.startsWith('H:')?'H':'T');return}
+ if(GP.i===n){GP.i++;if(!sg[2]){gdNextSeg();return}gdDraw();const say=l.auto?sg[4]:1,go=()=>{if(tk!==GP.tok)return;GP.tm=setTimeout(()=>{if(tk===GP.tok)gdNextSeg()},say?900:1500)};if(say)gdSpeak(gdRuns(sg[2]),go);else go();return}
  gdNextSeg()};
 const gdNextSeg=man=>{const l=GP.l;if(!l)return;const was=GP.play;GP.tok++;clearTimeout(GP.tm);try{speechSynthesis.cancel()}catch(e){}
  if(GP.s+1>=l.seg.length){gdEnd();return}GP.s++;GP.i=0;gdPosSave();if(man)hap(10);
  if(!man&&GP.until&&Date.now()>=GP.until){GP.until=0;gdPause();toast(T3('Hết giờ hẹn, đã dừng giảng','Sleep timer: paused','タイマーで停止'),0,1);return}
  if(was){GP.play=1;gdStep()}else gdDraw()};
 const gdEnd=()=>{const l=GP.l,L=gdList(),j=L.findIndex(x=>x.id===l.id);GDS.done[l.id]=1;GDS.pos[l.id]=[0,0];addXP(l.auto?5:15);toast(T3('Xong bài giảng: ','Lecture done: ','講義完了：')+l.t,0,1);
- const nx=L[(j+1)%L.length];if(GP.play&&nx){GP.l=nx;const p=GDS.pos[nx.id]||[0,0];GP.s=p[0]<nx.seg.length?p[0]:0;GP.i=0;GP.ks=-1;GP.tok++;gdPosSave();gdMS();gdStep()}else{GP.s=0;GP.i=0;gdPosSave();gdPause()}};
+ const nx=L[(j+1)%L.length];if(GP.play&&nx){GP.l=nx;const p=GDS.pos[nx.id]||[0,0];GP.s=p[0]<nx.seg.length?p[0]:0;if(GP.s===0&&nx.seg[0]&&nx.seg[0][0]==='🔁')GP.s=1;GP.i=0;GP.ks=-1;GP.tok++;gdPosSave();gdMS();gdStep()}else{GP.s=0;GP.i=0;gdPosSave();gdPause()}};
 const gdPlay=()=>{if(!GP.l)return;GP.play=1;GP.tok++;clearTimeout(GP.tm);try{speechSynthesis.cancel()}catch(e){}gdVoices();if(GP.s>=GP.l.seg.length){GP.s=0;GP.i=0}gdWake(1);gdMS();hap(12);gdStep()};
-const gdPause=()=>{GP.play=0;GP.tok++;clearTimeout(GP.tm);try{speechSynthesis.cancel()}catch(e){}gdWake(0);gdMS();gdPosSave();gdDraw()};
+const gdPause=()=>{GP.play=0;GP.cd=0;GP.tok++;clearTimeout(GP.tm);try{speechSynthesis.cancel()}catch(e){}gdWake(0);gdMS();gdPosSave();gdDraw()};
 const gdToggle=()=>GP.play?gdPause():gdPlay();
-const gdRestart=()=>{GP.ks=-1;if(GP.play){GP.tok++;clearTimeout(GP.tm);try{speechSynthesis.cancel()}catch(e){}gdStep()}else gdDraw();gdPosSave()};
+const gdRestart=()=>{GP.ks=-1;GP.cd=0;if(GP.play){GP.tok++;clearTimeout(GP.tm);try{speechSynthesis.cancel()}catch(e){}gdStep()}else gdDraw();gdPosSave()};
 const gdBack=()=>{const l=GP.l;if(!l)return;const n=l.seg[GP.s][3].length;if(GP.i>0)GP.i=Math.min(GP.i,n)-1;else if(GP.s>0){GP.s--;GP.i=l.seg[GP.s][3].length-1}hap(8);gdRestart()};
 const gdPrevSeg=()=>{if(!GP.l)return;if(GP.i>1)GP.i=0;else{GP.s=Math.max(0,GP.s-1);GP.i=0}hap(10);gdRestart()};
 const gdOpen=(id,auto)=>{const l=gdList().find(x=>x.id===id)||gdList()[0];if(!l)return;GP.l=l;const p=GDS.pos[l.id]||[0,0];GP.s=p[0]<l.seg.length?p[0]:0;GP.i=Math.min(p[1]||0,l.seg[GP.s][3].length-1);GP.ks=-1;GP.play=0;
@@ -2174,9 +2190,9 @@ const gdOpen=(id,auto)=>{const l=gdList().find(x=>x.id===id)||gdList()[0];if(!l)
 const gdClose=()=>{if(!GP.l)return;gdPause();GP.l=null;const o=$('#gdp');o.classList.remove('on');o.setAttribute('aria-hidden','true');if(gdAu)gdAu.pause();gdRender()};
 const gdResume=()=>gdOpen(GDS.cur||(GDH[0]||gdList()[0]).id,1);
 const gdCard=x=>{const p=GDS.pos[x.id]||[0,0],n=x.seg.length;return `<button class="ntCard gdCard${GDS.done[x.id]?' done':''}" data-gd="${x.id}"><span class="ic">${x.ic}</span><b>${esc(x.t)}</b><small>${esc(x.tag||x.lv||'')} · ${n} ${T3('đoạn','parts','段')}${p[0]?` · ${p[0]+1}/${n}`:GDS.done[x.id]?' · ✓':''}</small></button>`};
-const gdRender=()=>{const L=gdList(),cur=L.find(x=>x.id===GDS.cur),g=$('#gdGo');if(gdAK&&gdAK.t!==gdK().t){gdAK=null;gdAG=null}
+const gdRender=()=>{const L=gdList(),cur=L.find(x=>x.id===GDS.cur),g=$('#gdGo');if(gdAK&&gdAK.tag!==T3('Tự động','Auto','自動')){gdAK=null;gdAG=null;gdHX=null}
  g.textContent=cur?`▶ ${T3('Nghe tiếp','Continue','続きを聞く')}: ${cur.ic} ${cur.t}`:`▶ ${T3('Bắt đầu nghe giảng','Start listening','講義を聞く')}`;
- $('#gdList').innerHTML=GDH.map(gdCard).join('');$('#gdAuto').innerHTML=[gdList()[GDH.length],gdList()[GDH.length+1]].map(gdCard).join('')};
+ const LL=gdList();$('#gdList').innerHTML=LL.slice(0,GDH.length).map(gdCard).join('');$('#gdAuto').innerHTML=LL.slice(GDH.length).map(gdCard).join('')};
 window.__gdR=gdRender;
 $('#gdGo').addEventListener('click',gdResume);
 $('#v-giang-duong').addEventListener('click',e=>{const b=e.target.closest('[data-gd]');if(b)gdOpen(b.dataset.gd,1)});
