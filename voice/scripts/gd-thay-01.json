@@ -1,0 +1,251 @@
+{
+ "voice": "thay",
+ "lang": "vi",
+ "kana": false,
+ "lines": [
+  {
+   "key": "Nghe hết bài, em sẽ tự trả lời được câu này.",
+   "say": "Nghe hết bài, em sẽ tự trả lời được câu này."
+  },
+  {
+   "key": "Có chứ. Em biết chữ ngôn trong ngôn ngữ, ngôn từ chứ? Đó chính là bộ ngôn, tiếng Nhật gọi là {言偏|ごんべん}.",
+   "say": "Có chứ. Em biết chữ ngôn trong ngôn ngữ, ngôn từ chứ? Đó chính là bộ ngôn, tiếng Nhật gọi là 言偏."
+  },
+  {
+   "key": "Thường đứng bên trái chữ. Nghe các chữ này nhé: {話す|はなす} là nói chuyện, {読む|よむ} là đọc, {説明|せつめい} là giải thích.",
+   "say": "Thường đứng bên trái chữ. Nghe các chữ này nhé: 話す là nói chuyện, 読む là đọc, 説明 là giải thích."
+  },
+  {
+   "key": "Ở quán, em nói với khách {ご説明します}, tức là tôi xin giải thích. Chữ giải thích có bộ ngôn, vì giải thích là dùng lời.",
+   "say": "Ở quán, em nói với khách ご説明します, tức là tôi xin giải thích. Chữ giải thích có bộ ngôn, vì giải thích là dùng lời."
+  },
+  {
+   "key": "Thấy bộ ngôn {言偏|ごんべん} bên trái là chữ liên quan đến lời nói.",
+   "say": "Thấy bộ ngôn 言偏 bên trái là chữ liên quan đến lời nói."
+  },
+  {
+   "key": "Đó là bộ thuỷ, nghĩa là nước, gọi là {さんずい}. Ba chấm chính là ba giọt nước.",
+   "say": "Đó là bộ thuỷ, nghĩa là nước, gọi là さんずい. Ba chấm chính là ba giọt nước."
+  },
+  {
+   "key": "{海|うみ} là biển, {洗う|あらう} là rửa, {港|みなと} là cảng.",
+   "say": "海 là biển, 洗う là rửa, 港 là cảng."
+  },
+  {
+   "key": "Sân bay Chubu tên đầy đủ là {中部国際空港|ちゅうぶこくさいくうこう}. Chữ cảng trong {空港|くうこう} cũng có ba chấm, vì cảng ngày xưa là bến nước.",
+   "say": "Sân bay Chubu tên đầy đủ là 中部国際空港. Chữ cảng trong 空港 cũng có ba chấm, vì cảng ngày xưa là bến nước."
+  },
+  {
+   "key": "Ba chấm bên trái là nước. Sân bay là {空港|くうこう}, cảng trên không.",
+   "say": "Ba chấm bên trái là nước. Sân bay là 空港, cảng trên không."
+  },
+  {
+   "key": "Đó là bộ thủ, nghĩa là tay, gọi là {手偏|てへん}.",
+   "say": "Đó là bộ thủ, nghĩa là tay, gọi là 手偏."
+  },
+  {
+   "key": "{持つ|もつ} là cầm, {押す|おす} là ấn, {払う|はらう} là trả tiền, {投げる|なげる} là ném.",
+   "say": "持つ là cầm, 押す là ấn, 払う là trả tiền, 投げる là ném."
+  },
+  {
+   "key": "Ở quán, khi khách trả tiền, em hỏi {お支払いはどうなさいますか}. Chữ trả có bộ tay, vì trả tiền là đưa bằng tay.",
+   "say": "Ở quán, khi khách trả tiền, em hỏi お支払いはどうなさいますか. Chữ trả có bộ tay, vì trả tiền là đưa bằng tay."
+  },
+  {
+   "key": "Ở kho hàng sân bay, {荷物を持つ|にもつをもつ} là cầm hành lý. Cũng là bộ tay.",
+   "say": "Ở kho hàng sân bay, 荷物を持つ là cầm hành lý. Cũng là bộ tay."
+  },
+  {
+   "key": "Bộ tay {手偏|てへん}: chữ chỉ hành động làm bằng tay.",
+   "say": "Bộ tay 手偏: chữ chỉ hành động làm bằng tay."
+  },
+  {
+   "key": "Đó là bộ tâm. Đứng bên trái thì viết thành hai chấm một gạch, gọi là {りっしんべん}. Nằm bên dưới thì giữ nguyên hình {心|こころ}.",
+   "say": "Đó là bộ tâm. Đứng bên trái thì viết thành hai chấm một gạch, gọi là りっしんべん. Nằm bên dưới thì giữ nguyên hình 心."
+  },
+  {
+   "key": "{思う|おもう} là nghĩ, {急ぐ|いそぐ} là vội, {忘れる|わすれる} là quên.",
+   "say": "思う là nghĩ, 急ぐ là vội, 忘れる là quên."
+  },
+  {
+   "key": "Chữ quên gồm chữ vong, nghĩa là mất, đặt trên trái tim. Tâm trí bị mất đi, nên là quên.",
+   "say": "Chữ quên gồm chữ vong, nghĩa là mất, đặt trên trái tim. Tâm trí bị mất đi, nên là quên."
+  },
+  {
+   "key": "Tiếng Việt cũng có chữ vong này, trong vong ân, tức là quên ơn.",
+   "say": "Tiếng Việt cũng có chữ vong này, trong vong ân, tức là quên ơn."
+  },
+  {
+   "key": "Bộ tâm, đứng bên trái hay nằm bên dưới, là chữ về cảm xúc và suy nghĩ.",
+   "say": "Bộ tâm, đứng bên trái hay nằm bên dưới, là chữ về cảm xúc và suy nghĩ."
+  },
+  {
+   "key": "Giờ là ba câu hỏi nhanh. Mỗi câu thầy chờ bốn giây để em nghĩ.",
+   "say": "Giờ là ba câu hỏi nhanh. Mỗi câu thầy chờ bốn giây để em nghĩ."
+  },
+  {
+   "key": "Câu hỏi: Chữ có ba chấm bên trái thường liên quan đến gì?",
+   "say": "Câu hỏi: Chữ có ba chấm bên trái thường liên quan đến gì?"
+  },
+  {
+   "key": "Đáp án: Nước.",
+   "say": "Đáp án: Nước."
+  },
+  {
+   "key": "Câu hỏi: Chữ có bộ ngôn bên trái thường liên quan đến gì?",
+   "say": "Câu hỏi: Chữ có bộ ngôn bên trái thường liên quan đến gì?"
+  },
+  {
+   "key": "Đáp án: Lời nói.",
+   "say": "Đáp án: Lời nói."
+  },
+  {
+   "key": "Câu hỏi: Vì sao chữ quên có trái tim ở dưới?",
+   "say": "Câu hỏi: Vì sao chữ quên có trái tim ở dưới?"
+  },
+  {
+   "key": "Đáp án: Vì tâm trí bị mất đi.",
+   "say": "Đáp án: Vì tâm trí bị mất đi."
+  },
+  {
+   "key": "Tóm lại, bài hôm nay có ba ý.",
+   "say": "Tóm lại, bài hôm nay có ba ý."
+  },
+  {
+   "key": "Một, Thấy bộ ngôn {言偏|ごんべん} bên trái là chữ liên quan đến lời nói.",
+   "say": "Một, Thấy bộ ngôn 言偏 bên trái là chữ liên quan đến lời nói."
+  },
+  {
+   "key": "Hai, Bộ tay {手偏|てへん}: chữ chỉ hành động làm bằng tay.",
+   "say": "Hai, Bộ tay 手偏: chữ chỉ hành động làm bằng tay."
+  },
+  {
+   "key": "Ba, Bộ tâm, đứng bên trái hay nằm bên dưới, là chữ về cảm xúc và suy nghĩ.",
+   "say": "Ba, Bộ tâm, đứng bên trái hay nằm bên dưới, là chữ về cảm xúc và suy nghĩ."
+  },
+  {
+   "key": "Hẹn em ở bài sau.",
+   "say": "Hẹn em ở bài sau."
+  },
+  {
+   "key": "Trước khi học, nhắc nhanh bài trước: Bộ thủ: nhìn là đoán được nghĩa.",
+   "say": "Trước khi học, nhắc nhanh bài trước: Bộ thủ: nhìn là đoán được nghĩa."
+  },
+  {
+   "key": "Vì âm Hán Việt và âm On cùng gốc tiếng Hán cổ. Em đã biết sẵn hàng nghìn âm Hán Việt rồi.",
+   "say": "Vì âm Hán Việt và âm On cùng gốc tiếng Hán cổ. Em đã biết sẵn hàng nghìn âm Hán Việt rồi."
+  },
+  {
+   "key": "Quy tắc thứ nhất: Hán Việt có đuôi -ng hoặc -nh.",
+   "say": "Quy tắc thứ nhất: Hán Việt có đuôi -ng hoặc -nh."
+  },
+  {
+   "key": "Đông là {東|とう}, sinh là {生|せい}, minh là {明|めい}, kinh là {京|きょう}.",
+   "say": "Đông là 東, sinh là 生, minh là 明, kinh là 京."
+  },
+  {
+   "key": "Đúng. Thường thành ウ hoặc イ kéo dài. Ví dụ sân bay là {空港|くうこう}, Hán Việt là không cảng. Cả hai chữ đều có đuôi -ng.",
+   "say": "Đúng. Thường thành ウ hoặc イ kéo dài. Ví dụ sân bay là 空港, Hán Việt là không cảng. Cả hai chữ đều có đuôi -ng."
+  },
+  {
+   "key": "Hán Việt có đuôi -ng, -nh thì âm On thường kết thúc bằng ウ hoặc イ.",
+   "say": "Hán Việt có đuôi -ng, -nh thì âm On thường kết thúc bằng ウ hoặc イ."
+  },
+  {
+   "key": "Quy tắc thứ hai: đuôi -n và -m.",
+   "say": "Quy tắc thứ hai: đuôi -n và -m."
+  },
+  {
+   "key": "Tâm là {心|しん}, vấn là {問|もん}, đàm là {談|だん}, văn là {文|ぶん}.",
+   "say": "Tâm là 心, vấn là 問, đàm là 談, văn là 文."
+  },
+  {
+   "key": "Vì tiếng Nhật không phân biệt -n và -m ở cuối, nên cả hai đều thành ン. Cửa hàng là {店|てん}, Hán Việt là điếm, đuôi -m thành ン.",
+   "say": "Vì tiếng Nhật không phân biệt -n và -m ở cuối, nên cả hai đều thành ン. Cửa hàng là 店, Hán Việt là điếm, đuôi -m thành ン."
+  },
+  {
+   "key": "Đuôi -n, -m thì âm On kết thúc bằng ン.",
+   "say": "Đuôi -n, -m thì âm On kết thúc bằng ン."
+  },
+  {
+   "key": "Quy tắc thứ ba: đuôi -c và -ch.",
+   "say": "Quy tắc thứ ba: đuôi -c và -ch."
+  },
+  {
+   "key": "Học là {学|がく}, quốc là {国|こく}, lịch là {歴|れき}, thực là {食|しょく}.",
+   "say": "Học là 学, quốc là 国, lịch là 歴, thực là 食."
+  },
+  {
+   "key": "Đúng rồi. Thực có đuôi -c thành しょく, phẩm có đuôi -m thành ひん. Em vừa dùng hai quy tắc cùng lúc.",
+   "say": "Đúng rồi. Thực có đuôi -c thành しょく, phẩm có đuôi -m thành ひん. Em vừa dùng hai quy tắc cùng lúc."
+  },
+  {
+   "key": "Đuôi -c, -ch thì âm On kết thúc bằng ク hoặc キ.",
+   "say": "Đuôi -c, -ch thì âm On kết thúc bằng ク hoặc キ."
+  },
+  {
+   "key": "Quy tắc thứ tư: đuôi -t thành ツ hoặc チ.",
+   "say": "Quy tắc thứ tư: đuôi -t thành ツ hoặc チ."
+  },
+  {
+   "key": "Nhất là {一|いち}, phát là {発|はつ}, xuất là {出|しゅつ}, thất là {失|しつ}.",
+   "say": "Nhất là 一, phát là 発, xuất là 出, thất là 失."
+  },
+  {
+   "key": "Ở sân bay, {出発|しゅっぱつ} là xuất phát. Khi đứng trước chữ khác, ツ thường thành âm ngắt, nên nghe là {しゅっぱつ}.",
+   "say": "Ở sân bay, 出発 là xuất phát. Khi đứng trước chữ khác, ツ thường thành âm ngắt, nên nghe là しゅっぱつ."
+  },
+  {
+   "key": "Đuôi -p thường thành âm dài ウ: tập là {習|しゅう}, hợp là {合|ごう}.",
+   "say": "Đuôi -p thường thành âm dài ウ: tập là 習, hợp là 合."
+  },
+  {
+   "key": "Đuôi -t thì âm On kết thúc bằng ツ hoặc チ. Đuôi -p thường thành ウ.",
+   "say": "Đuôi -t thì âm On kết thúc bằng ツ hoặc チ. Đuôi -p thường thành ウ."
+  },
+  {
+   "key": "Cuối cùng là phụ âm đầu.",
+   "say": "Cuối cùng là phụ âm đầu."
+  },
+  {
+   "key": "H và kh thường thành hàng カ hoặc ガ: hải là {海|かい}, khí là {気|き}, hàng không là {航空|こうくう}.",
+   "say": "H và kh thường thành hàng カ hoặc ガ: hải là 海, khí là 気, hàng không là 航空."
+  },
+  {
+   "key": "Ph thường thành hàng ハ: phát là {発|はつ}, phương là {方|ほう}.",
+   "say": "Ph thường thành hàng ハ: phát là 発, phương là 方."
+  },
+  {
+   "key": "Không tuyệt đối, nhưng đúng rất nhiều. Gặp chữ mới, em hãy đoán trước rồi kiểm tra lại. Đoán đúng là nhớ lâu.",
+   "say": "Không tuyệt đối, nhưng đúng rất nhiều. Gặp chữ mới, em hãy đoán trước rồi kiểm tra lại. Đoán đúng là nhớ lâu."
+  },
+  {
+   "key": "Phụ âm đầu h, kh thường thành hàng カ hoặc ガ. Ph thường thành hàng ハ.",
+   "say": "Phụ âm đầu h, kh thường thành hàng カ hoặc ガ. Ph thường thành hàng ハ."
+  },
+  {
+   "key": "Câu hỏi: Hán Việt có đuôi -n, âm On thường kết thúc bằng gì?",
+   "say": "Câu hỏi: Hán Việt có đuôi -n, âm On thường kết thúc bằng gì?"
+  },
+  {
+   "key": "Đáp án: ン, ví dụ tâm là {しん}.",
+   "say": "Đáp án: ン, ví dụ tâm là しん."
+  },
+  {
+   "key": "Câu hỏi: Không cảng, tức sân bay, đọc là gì?",
+   "say": "Câu hỏi: Không cảng, tức sân bay, đọc là gì?"
+  },
+  {
+   "key": "Đáp án: {くうこう}.",
+   "say": "Đáp án: くうこう."
+  },
+  {
+   "key": "Câu hỏi: Hán Việt có đuôi -c, âm On thường kết thúc bằng gì?",
+   "say": "Câu hỏi: Hán Việt có đuôi -c, âm On thường kết thúc bằng gì?"
+  },
+  {
+   "key": "Đáp án: ク hoặc キ, ví dụ học là {がく}.",
+   "say": "Đáp án: ク hoặc キ, ví dụ học là がく."
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "voice": "tro",
+ "lang": "vi",
+ "kana": false,
+ "lines": [
+  {
+   "key": "Thầy ơi, chữ Hán nhiều nét quá, có cách nào nhìn là đoán được nghĩa không ạ?",
+   "say": "Thầy ơi, chữ Hán nhiều nét quá, có cách nào nhìn là đoán được nghĩa không ạ?"
+  },
+  {
+   "key": "Bộ đó nằm ở đâu ạ?",
+   "say": "Bộ đó nằm ở đâu ạ?"
+  },
+  {
+   "key": "À, chữ nào có bộ ngôn là liên quan đến lời nói!",
+   "say": "À, chữ nào có bộ ngôn là liên quan đến lời nói!"
+  },
+  {
+   "key": "Còn ba chấm bên trái là gì ạ?",
+   "say": "Còn ba chấm bên trái là gì ạ?"
+  },
+  {
+   "key": "Thì ra sân bay là cảng trên không!",
+   "say": "Thì ra sân bay là cảng trên không!"
+  },
+  {
+   "key": "Thế còn bộ nhìn giống chữ tài đứng bên trái ạ?",
+   "say": "Thế còn bộ nhìn giống chữ tài đứng bên trái ạ?"
+  },
+  {
+   "key": "Còn chữ có hình trái tim ạ?",
+   "say": "Còn chữ có hình trái tim ạ?"
+  },
+  {
+   "key": "Thầy ơi, sao người Việt học âm On lại nhanh hơn người nước khác ạ?",
+   "say": "Thầy ơi, sao người Việt học âm On lại nhanh hơn người nước khác ạ?"
+  },
+  {
+   "key": "Vậy đuôi -ng thành âm dài ạ?",
+   "say": "Vậy đuôi -ng thành âm dài ạ?"
+  },
+  {
+   "key": "Sao -m cũng thành ン ạ?",
+   "say": "Sao -m cũng thành ン ạ?"
+  },
+  {
+   "key": "Vậy {食品|しょくひん} là thực phẩm ạ?",
+   "say": "Vậy 食品 là thực phẩm ạ?"
+  },
+  {
+   "key": "Còn đuôi -p ạ?",
+   "say": "Còn đuôi -p ạ?"
+  },
+  {
+   "key": "Quy tắc này lúc nào cũng đúng ạ?",
+   "say": "Quy tắc này lúc nào cũng đúng ạ?"
+  },
+  {
+   "key": "Thầy ơi, ようにする và ようになる khác nhau thế nào ạ? Em toàn nhầm.",
+   "say": "Thầy ơi, ようにする và ようになる khác nhau thế nào ạ? Em toàn nhầm."
+  },
+  {
+   "key": "À, một bên có người làm, một bên tự thay đổi.",
+   "say": "À, một bên có người làm, một bên tự thay đổi."
+  },
+  {
+   "key": "Vậy ようになる hay đi với động từ khả năng ạ?",
+   "say": "Vậy ようになる hay đi với động từ khả năng ạ?"
+  },
+  {
+   "key": "Còn ことにする và ことになる ạ?",
+   "say": "Còn ことにする và ことになる ạ?"
+  },
+  {
+   "key": "Nhưng nếu chính em xin chuyển thì sao ạ?",
+   "say": "Nhưng nếu chính em xin chuyển thì sao ạ?"
+  },
+  {
+   "key": "Thầy ơi, ために và ように đều là để, sao lại có hai cái ạ?",
+   "say": "Thầy ơi, ために và ように đều là để, sao lại có hai cái ạ?"
+  },
+  {
+   "key": "Còn ように thì sao ạ?",
+   "say": "Còn ように thì sao ạ?"
+  },
+  {
+   "key": "Vậy nói 忘れないために có sai không ạ?",
+   "say": "Vậy nói 忘れないために có sai không ạ?"
+  },
+  {
+   "key": "Thầy ơi, sao người Nhật nói bị mưa rơi ạ? Nghe lạ quá.",
+   "say": "Thầy ơi, sao người Nhật nói bị mưa rơi ạ? Nghe lạ quá."
+  },
+  {
+   "key": "Ơ, 食べられる cũng là thể khả năng mà thầy?",
+   "say": "Ơ, 食べられる cũng là thể khả năng mà thầy?"
+  },
+  {
+   "key": "À, vậy là để than mà không trách thẳng ai ạ?",
+   "say": "À, vậy là để than mà không trách thẳng ai ạ?"
+  },
+  {
+   "key": "Vậy bị động lúc nào cũng mang nghĩa xấu ạ?",
+   "say": "Vậy bị động lúc nào cũng mang nghĩa xấu ạ?"
+  },
+  {
+   "key": "Thầy ơi, させていただきます nghe ở đâu cũng thấy, nghĩa là gì ạ?",
+   "say": "Thầy ơi, させていただきます nghe ở đâu cũng thấy, nghĩa là gì ạ?"
+  },
+  {
+   "key": "Nghĩa là bắt người khác làm ạ?",
+   "say": "Nghĩa là bắt người khác làm ạ?"
+  },
+  {
+   "key": "Câu này lịch sự hơn 帰りたいです ạ?",
+   "say": "Câu này lịch sự hơn 帰りたいです ạ?"
+  },
+  {
+   "key": "Vậy dùng càng nhiều càng tốt ạ?",
+   "say": "Vậy dùng càng nhiều càng tốt ạ?"
+  },
+  {
+   "key": "Thầy ơi, khi đối tác hỏi chủ quán, em có được nói オーナーはいらっしゃいません không ạ?",
+   "say": "Thầy ơi, khi đối tác hỏi chủ quán, em có được nói オーナーはいらっしゃいません không ạ?"
+  },
+  {
+   "key": "Vậy nâng hay hạ là dựa vào ai làm hành động ạ?",
+   "say": "Vậy nâng hay hạ là dựa vào ai làm hành động ạ?"
+  },
+  {
+   "key": "Nếu em nói với khách 伺ってください thì sao ạ?",
+   "say": "Nếu em nói với khách 伺ってください thì sao ạ?"
+  },
+  {
+   "key": "Thầy ơi, em gọi cho đối tác lần đầu, sao họ vẫn nói お世話になっております ạ?",
+   "say": "Thầy ơi, em gọi cho đối tác lần đầu, sao họ vẫn nói お世話になっております ạ?"
+  },
+  {
+   "key": "Tiếng Việt cũng có kiểu chào như vậy không ạ?",
+   "say": "Tiếng Việt cũng có kiểu chào như vậy không ạ?"
+  },
+  {
+   "key": "Giống tiếng Việt: gửi đi, gửi giúp nhé, phiền anh gửi giúp ạ.",
+   "say": "Giống tiếng Việt: gửi đi, gửi giúp nhé, phiền anh gửi giúp ạ."
+  },
+  {
+   "key": "Câu đệm giống tiếng Việt phiền anh, làm ơn ạ?",
+   "say": "Câu đệm giống tiếng Việt phiền anh, làm ơn ạ?"
+  },
+  {
+   "key": "Thầy ơi, khách phàn nàn mà mình chưa biết ai sai, có nên xin lỗi trước không ạ?",
+   "say": "Thầy ơi, khách phàn nàn mà mình chưa biết ai sai, có nên xin lỗi trước không ạ?"
+  },
+  {
+   "key": "Vậy với khách thì luôn dùng 申し訳ございません ạ?",
+   "say": "Vậy với khách thì luôn dùng 申し訳ございません ạ?"
+  },
+  {
+   "key": "Như vậy có phải là nhận hết lỗi không ạ?",
+   "say": "Như vậy có phải là nhận hết lỗi không ạ?"
+  }
+ ]
+}

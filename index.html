@@ -2150,11 +2150,18 @@ const gdSpeak=(runs,cb,who)=>{const tk=GP.tok;let k=0;const nx=()=>{if(tk!==GP.t
  try{const u=new SpeechSynthesisUtterance(s);u.lang=l==='j'?'ja-JP':'vi-VN';const v=l==='j'?gdV.ja:gdV.vi;if(v)u.voice=v;u.rate=GDS.sp*(l==='j'?.92:1)*(who==='H'?1.05:1);u.pitch=who==='H'?1.35:.95;
   u.onend=()=>{GP.err=0;nx()};u.onerror=()=>{if(tk!==GP.tok)return;if(++GP.err>4){gdPause();toast(T3('Máy chưa đọc được. Vào Cài đặt iPhone › Trợ năng › Nội dung được đọc › Giọng nói để tải giọng tiếng Việt và tiếng Nhật','Speech failed: add Vietnamese and Japanese voices in your device settings','音声が使えません。端末の設定で声を追加してください'),1,1);return}setTimeout(nx,60)};speechSynthesis.speak(u)}
  catch(e){gdPause();toast(T3('Trình duyệt này không đọc được','No speech here','音声が使えません'),1,1)}};nx()};
+const GDA={clips:{}};try{fetch('audio/manifest.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.clips)GDA.clips=j.clips}).catch(()=>{})}catch(e){}
+let gdAE=null;
+const gdHush=()=>{try{speechSynthesis.cancel()}catch(e){}if(gdAE)try{gdAE.pause()}catch(e){}};
+const gdSay=(text,who,cb)=>{const f=GDA.clips[(who==='H'?'tro':'thay')+'|'+text],tk=GP.tok,tts=()=>{if(GP.bg){gdPause();return}gdSpeak(gdRuns(text),cb,who)};
+ if(!f){tts();return}
+ try{if(!gdAE){gdAE=new Audio();gdAE.preload='auto'}const a=gdAE;a.onended=()=>{if(tk===GP.tok&&cb)cb()};a.onerror=()=>{if(tk===GP.tok)tts()};a.src=f;a.playbackRate=GDS.sp;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{if(tk===GP.tok&&a.paused)tts()})}catch(e){tts()}};
+window.__gdAll=()=>gdList().slice(0,GDH.length);
 const gdPosSave=()=>{if(!GP.l)return;GDS.cur=GP.l.id;GDS.pos[GP.l.id]=[GP.s,Math.min(GP.i,(GP.l.seg[GP.s]||[0,0,0,[]])[3].length)];gdSave()};
 let gdWL=null;const gdWake=on=>{try{if(on&&navigator.wakeLock&&!gdWL)navigator.wakeLock.request('screen').then(w=>{gdWL=w;if(w.addEventListener)w.addEventListener('release',()=>{gdWL=null})}).catch(()=>{});if(!on&&gdWL){gdWL.release().catch(()=>{});gdWL=null}}catch(e){}};
 let gdAu=null;
 const gdSilent=()=>{const n=8000,b=new Uint8Array(44+n),dv=new DataView(b.buffer),w=(o,s)=>[...s].forEach((c,i)=>b[o+i]=c.charCodeAt(0));w(0,'RIFF');dv.setUint32(4,36+n,true);w(8,'WAVEfmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,8000,true);dv.setUint32(28,8000,true);dv.setUint16(32,1,true);dv.setUint16(34,8,true);w(36,'data');dv.setUint32(40,n,true);b.fill(128,44);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))};
-const gdMS=()=>{try{const ms=navigator.mediaSession;if(!GDS.hp){if(gdAu)gdAu.pause();return}if(!gdAu){gdAu=new Audio(gdSilent());gdAu.loop=true}if(GP.play)gdAu.play().catch(()=>{});else gdAu.pause();
+const gdMS=()=>{try{const ms=navigator.mediaSession;if(!GDS.hp){if(gdAu)gdAu.pause()}else{if(!gdAu){gdAu=new Audio(gdSilent());gdAu.loop=true}if(GP.play)gdAu.play().catch(()=>{});else gdAu.pause()}
  if(ms){if(window.MediaMetadata&&GP.l)ms.metadata=new MediaMetadata({title:GP.l.t,artist:T3('Giảng đường','Lecture hall','講義室')});ms.playbackState=GP.play?'playing':'paused';
   [['play',()=>{if(!GP.play)gdPlay()}],['pause',()=>{if(GP.play)gdPause()}],['previoustrack',()=>gdPrevSeg()],['nexttrack',()=>gdNextSeg(1)],['seekbackward',()=>gdBack()]].forEach(([a,f])=>{try{ms.setActionHandler(a,f)}catch(e){}})}}catch(e){}};
 const gdCap=ln=>{ln=ln||'';if(ln.startsWith('H:'))return '🙋 '+gdDisp(ln.slice(2));if(ln.startsWith('Q:')){const[q,a]=ln.slice(2).split('||');return '✋ '+gdDisp(q)+(GP.cd>0?'  ⏳ '+GP.cd:GP.cd<0?'  → '+gdDisp(a):'')}return gdDisp(ln)};
@@ -2169,20 +2176,20 @@ const gdDraw=()=>{const l=GP.l;if(!l)return;const sg=l.seg[GP.s]||l.seg[l.seg.le
  $('#gdCc').setAttribute('aria-pressed',!!GDS.cc);$('#gdHp').setAttribute('aria-pressed',!!GDS.hp)};
 const gdStep=()=>{const l=GP.l;if(!l||!GP.play)return;const sg=l.seg[GP.s];if(!sg){gdEnd();return}const n=sg[3].length,tk=GP.tok;gdDraw();
  if(GP.i<n){const ln=sg[3][GP.i],next=()=>{if(tk!==GP.tok)return;GP.cd=0;GP.i++;gdPosSave();GP.tm=setTimeout(gdStep,260)};GP.cd=0;
-  if(ln.startsWith('Q:')){const[q,a]=ln.slice(2).split('||');gdSpeak(gdRuns('Câu hỏi: '+q),()=>{let c=4;const tick=()=>{if(tk!==GP.tok)return;if(c<=0){GP.cd=-1;gdDraw();gdSpeak(gdRuns('Đáp án: '+a),()=>{GP.tm=setTimeout(next,500)},'T');return}GP.cd=c--;gdDraw();GP.tm=setTimeout(tick,1000)};tick()},'T')}
-  else gdSpeak(gdRuns(ln.replace(/^H:/,'')),next,ln.startsWith('H:')?'H':'T');return}
- if(GP.i===n){GP.i++;if(!sg[2]){gdNextSeg();return}gdDraw();const say=l.auto?sg[4]:1,go=()=>{if(tk!==GP.tok)return;GP.tm=setTimeout(()=>{if(tk===GP.tok)gdNextSeg()},say?900:1500)};if(say)gdSpeak(gdRuns(sg[2]),go);else go();return}
+  if(ln.startsWith('Q:')){const[q,a]=ln.slice(2).split('||');gdSay('Câu hỏi: '+q,'T',()=>{let c=4;const tick=()=>{if(tk!==GP.tok)return;if(c<=0){GP.cd=-1;gdDraw();gdSay('Đáp án: '+a,'T',()=>{GP.tm=setTimeout(next,500)});return}GP.cd=c--;gdDraw();GP.tm=setTimeout(tick,1000)};tick()})}
+  else gdSay(ln.replace(/^H:/,''),ln.startsWith('H:')?'H':'T',next);return}
+ if(GP.i===n){GP.i++;if(!sg[2]){gdNextSeg();return}gdDraw();const say=l.auto?sg[4]:1,go=()=>{if(tk!==GP.tok)return;GP.tm=setTimeout(()=>{if(tk===GP.tok)gdNextSeg()},say?900:1500)};if(say)gdSay(sg[2],'T',go);else go();return}
  gdNextSeg()};
-const gdNextSeg=man=>{const l=GP.l;if(!l)return;const was=GP.play;GP.tok++;clearTimeout(GP.tm);try{speechSynthesis.cancel()}catch(e){}
+const gdNextSeg=man=>{const l=GP.l;if(!l)return;const was=GP.play;GP.tok++;clearTimeout(GP.tm);gdHush()
  if(GP.s+1>=l.seg.length){gdEnd();return}GP.s++;GP.i=0;gdPosSave();if(man)hap(10);
  if(!man&&GP.until&&Date.now()>=GP.until){GP.until=0;gdPause();toast(T3('Hết giờ hẹn, đã dừng giảng','Sleep timer: paused','タイマーで停止'),0,1);return}
  if(was){GP.play=1;gdStep()}else gdDraw()};
 const gdEnd=()=>{const l=GP.l,L=gdList(),j=L.findIndex(x=>x.id===l.id);GDS.done[l.id]=1;GDS.pos[l.id]=[0,0];addXP(l.auto?5:15);toast(T3('Xong bài giảng: ','Lecture done: ','講義完了：')+l.t,0,1);
  const nx=L[(j+1)%L.length];if(GP.play&&nx){GP.l=nx;const p=GDS.pos[nx.id]||[0,0];GP.s=p[0]<nx.seg.length?p[0]:0;if(GP.s===0&&nx.seg[0]&&nx.seg[0][0]==='🔁')GP.s=1;GP.i=0;GP.ks=-1;GP.tok++;gdPosSave();gdMS();gdStep()}else{GP.s=0;GP.i=0;gdPosSave();gdPause()}};
-const gdPlay=()=>{if(!GP.l)return;GP.play=1;GP.tok++;clearTimeout(GP.tm);try{speechSynthesis.cancel()}catch(e){}gdVoices();if(GP.s>=GP.l.seg.length){GP.s=0;GP.i=0}gdWake(1);gdMS();hap(12);gdStep()};
-const gdPause=()=>{GP.play=0;GP.cd=0;GP.tok++;clearTimeout(GP.tm);try{speechSynthesis.cancel()}catch(e){}gdWake(0);gdMS();gdPosSave();gdDraw()};
+const gdPlay=()=>{if(!GP.l)return;GP.play=1;GP.tok++;clearTimeout(GP.tm);gdHush();gdVoices();if(GP.s>=GP.l.seg.length){GP.s=0;GP.i=0}gdWake(1);gdMS();hap(12);gdStep()};
+const gdPause=()=>{GP.play=0;GP.cd=0;GP.tok++;clearTimeout(GP.tm);gdHush();gdWake(0);gdMS();gdPosSave();gdDraw()};
 const gdToggle=()=>GP.play?gdPause():gdPlay();
-const gdRestart=()=>{GP.ks=-1;GP.cd=0;if(GP.play){GP.tok++;clearTimeout(GP.tm);try{speechSynthesis.cancel()}catch(e){}gdStep()}else gdDraw();gdPosSave()};
+const gdRestart=()=>{GP.ks=-1;GP.cd=0;if(GP.play){GP.tok++;clearTimeout(GP.tm);gdHush();gdStep()}else gdDraw();gdPosSave()};
 const gdBack=()=>{const l=GP.l;if(!l)return;const n=l.seg[GP.s][3].length;if(GP.i>0)GP.i=Math.min(GP.i,n)-1;else if(GP.s>0){GP.s--;GP.i=l.seg[GP.s][3].length-1}hap(8);gdRestart()};
 const gdPrevSeg=()=>{if(!GP.l)return;if(GP.i>1)GP.i=0;else{GP.s=Math.max(0,GP.s-1);GP.i=0}hap(10);gdRestart()};
 const gdOpen=(id,auto)=>{const l=gdList().find(x=>x.id===id)||gdList()[0];if(!l)return;GP.l=l;const p=GDS.pos[l.id]||[0,0];GP.s=p[0]<l.seg.length?p[0]:0;GP.i=Math.min(p[1]||0,l.seg[GP.s][3].length-1);GP.ks=-1;GP.play=0;
@@ -2212,7 +2219,7 @@ $('#gdHp').addEventListener('click',()=>{GDS.hp=GDS.hp?0:1;gdSave();hap(6);gdMS(
  o.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){sw=1;if(dx<0)gdPrevSeg();else gdNextSeg(1)}});
  o.addEventListener('click',e=>{if(sw){sw=0;return}if(e.target.closest('button,.gdMenu'))return;if(!$('#gdMenu').hidden){$('#gdMenu').hidden=true;return}gdToggle()});
  document.addEventListener('keydown',e=>{if(!GP.l)return;if(e.key==='Escape')gdClose();else if(e.key===' '){e.preventDefault();gdToggle()}else if(e.key==='ArrowLeft')gdPrevSeg();else if(e.key==='ArrowRight')gdNextSeg(1)});
- document.addEventListener('visibilitychange',()=>{if(GP.l&&document.hidden&&GP.play)gdPause()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){GP.bg=1;if(GP.l&&GP.play&&!(gdAE&&!gdAE.paused))gdPause()}else GP.bg=0});
 }
 gdRender();
 route();

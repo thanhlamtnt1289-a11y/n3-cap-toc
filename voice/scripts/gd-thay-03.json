@@ -1,0 +1,251 @@
+{
+ "voice": "thay",
+ "lang": "vi",
+ "kana": false,
+ "lines": [
+  {
+   "key": "Giờ trả lời câu hỏi lúc đầu. Tiếng Nhật có bị động phiền toái, tiếng Việt không có.",
+   "say": "Giờ trả lời câu hỏi lúc đầu. Tiếng Nhật có bị động phiền toái, tiếng Việt không có."
+  },
+  {
+   "key": "{雨に降られました}. Dịch sát là tôi bị mưa rơi. Nghĩa là tôi bị mắc mưa, thật xui.",
+   "say": "雨に降られました. Dịch sát là tôi bị mưa rơi. Nghĩa là tôi bị mắc mưa, thật xui."
+  },
+  {
+   "key": "{隣の人にタバコを吸われました}. Người bên cạnh hút thuốc, và tôi là người chịu khổ.",
+   "say": "隣の人にタバコを吸われました. Người bên cạnh hút thuốc, và tôi là người chịu khổ."
+  },
+  {
+   "key": "Chính xác. Người Nhật than nhẹ nhàng bằng bị động.",
+   "say": "Chính xác. Người Nhật than nhẹ nhàng bằng bị động."
+  },
+  {
+   "key": "Bị động phiền toái: kể việc mình chịu ảnh hưởng, kể cả bởi trời mưa.",
+   "say": "Bị động phiền toái: kể việc mình chịu ảnh hưởng, kể cả bởi trời mưa."
+  },
+  {
+   "key": "Không. Đây là chỗ người Việt hay hiểu sai, vì chữ bị trong tiếng Việt thường mang nghĩa xấu.",
+   "say": "Không. Đây là chỗ người Việt hay hiểu sai, vì chữ bị trong tiếng Việt thường mang nghĩa xấu."
+  },
+  {
+   "key": "Văn trang trọng dùng bị động để nói khách quan: {新しいメニューが発表されました}. Thực đơn mới đã được công bố.",
+   "say": "Văn trang trọng dùng bị động để nói khách quan: 新しいメニューが発表されました. Thực đơn mới đã được công bố."
+  },
+  {
+   "key": "Ở sân bay: {出発時刻が変更されました}. Giờ khởi hành đã được thay đổi.",
+   "say": "Ở sân bay: 出発時刻が変更されました. Giờ khởi hành đã được thay đổi."
+  },
+  {
+   "key": "Bị động không luôn là xấu: văn trang trọng dùng nó để nói khách quan.",
+   "say": "Bị động không luôn là xấu: văn trang trọng dùng nó để nói khách quan."
+  },
+  {
+   "key": "Câu hỏi: Tôi bị mắc mưa. Nói thế nào?",
+   "say": "Câu hỏi: Tôi bị mắc mưa. Nói thế nào?"
+  },
+  {
+   "key": "Đáp án: {雨に降られました}.",
+   "say": "Đáp án: 雨に降られました."
+  },
+  {
+   "key": "Câu hỏi: Động từ {言う|いう} đổi sang bị động thành gì?",
+   "say": "Câu hỏi: Động từ 言う đổi sang bị động thành gì?"
+  },
+  {
+   "key": "Đáp án: {言われる|いわれる}.",
+   "say": "Đáp án: 言われる."
+  },
+  {
+   "key": "Câu hỏi: Bị động trong tiếng Nhật có luôn mang nghĩa xấu không?",
+   "say": "Câu hỏi: Bị động trong tiếng Nhật có luôn mang nghĩa xấu không?"
+  },
+  {
+   "key": "Đáp án: Không. Văn trang trọng dùng để nói khách quan.",
+   "say": "Đáp án: Không. Văn trang trọng dùng để nói khách quan."
+  },
+  {
+   "key": "Một, Nhóm 1: đuôi hàng あ + れる. Nhóm 2: られる. する thành される.",
+   "say": "Một, Nhóm 1: đuôi hàng あ + れる. Nhóm 2: られる. する thành される."
+  },
+  {
+   "key": "Hai, Bị động phiền toái: kể việc mình chịu ảnh hưởng, kể cả bởi trời mưa.",
+   "say": "Hai, Bị động phiền toái: kể việc mình chịu ảnh hưởng, kể cả bởi trời mưa."
+  },
+  {
+   "key": "Ba, Bị động không luôn là xấu: văn trang trọng dùng nó để nói khách quan.",
+   "say": "Ba, Bị động không luôn là xấu: văn trang trọng dùng nó để nói khách quan."
+  },
+  {
+   "key": "Trước khi học, nhắc nhanh bài trước: Bị động: người Nhật than phiền nhẹ.",
+   "say": "Trước khi học, nhắc nhanh bài trước: Bị động: người Nhật than phiền nhẹ."
+  },
+  {
+   "key": "Muốn hiểu, phải bắt đầu từ thể sai khiến.",
+   "say": "Muốn hiểu, phải bắt đầu từ thể sai khiến."
+  },
+  {
+   "key": "Nhóm một đổi sang hàng あ rồi thêm {せる}: {行く|いく} thành {行かせる|いかせる}.",
+   "say": "Nhóm một đổi sang hàng あ rồi thêm せる: 行く thành 行かせる."
+  },
+  {
+   "key": "Nhóm hai thêm {させる}: {食べる|たべる} thành {食べさせる|たべさせる}. Còn {する} thành {させる}.",
+   "say": "Nhóm hai thêm させる: 食べる thành 食べさせる. Còn する thành させる."
+  },
+  {
+   "key": "Vừa bắt, vừa cho phép. {子どもに野菜を食べさせます} là bắt con ăn rau. {子どもを公園で遊ばせます} là cho con chơi ở công viên.",
+   "say": "Vừa bắt, vừa cho phép. 子どもに野菜を食べさせます là bắt con ăn rau. 子どもを公園で遊ばせます là cho con chơi ở công viên."
+  },
+  {
+   "key": "せる・させる vừa là bắt làm, vừa là cho phép làm. Ngữ cảnh quyết định.",
+   "say": "せる・させる vừa là bắt làm, vừa là cho phép làm. Ngữ cảnh quyết định."
+  },
+  {
+   "key": "Ghép với {てください}, câu thành lời xin phép.",
+   "say": "Ghép với てください, câu thành lời xin phép."
+  },
+  {
+   "key": "{今日は早く帰らせてください}. Xin cho tôi về sớm hôm nay.",
+   "say": "今日は早く帰らせてください. Xin cho tôi về sớm hôm nay."
+  },
+  {
+   "key": "Đúng. {帰りたいです} chỉ nói mong muốn. {帰らせてください} là xin quản lý cho phép.",
+   "say": "Đúng. 帰りたいです chỉ nói mong muốn. 帰らせてください là xin quản lý cho phép."
+  },
+  {
+   "key": "させてください: xin cho phép tôi làm.",
+   "say": "させてください: xin cho phép tôi làm."
+  },
+  {
+   "key": "Giờ đến câu hỏi lúc đầu. {させていただきます} là tôi xin phép được làm, mức rất lịch sự.",
+   "say": "Giờ đến câu hỏi lúc đầu. させていただきます là tôi xin phép được làm, mức rất lịch sự."
+  },
+  {
+   "key": "{確認させていただきます}. Tôi xin phép kiểm tra.",
+   "say": "確認させていただきます. Tôi xin phép kiểm tra."
+  },
+  {
+   "key": "Thì ra là thế: nghĩa đen là tôi nhận ân huệ được cho phép làm.",
+   "say": "Thì ra là thế: nghĩa đen là tôi nhận ân huệ được cho phép làm."
+  },
+  {
+   "key": "Không. Trên biển thông báo, {本日は休業させていただきます} thì hợp. Nói chuyện hằng ngày dùng quá nhiều sẽ nghe gượng.",
+   "say": "Không. Trên biển thông báo, 本日は休業させていただきます thì hợp. Nói chuyện hằng ngày dùng quá nhiều sẽ nghe gượng."
+  },
+  {
+   "key": "させていただく: tôi xin phép làm. Lịch sự, nhưng dùng nhiều quá sẽ thừa.",
+   "say": "させていただく: tôi xin phép làm. Lịch sự, nhưng dùng nhiều quá sẽ thừa."
+  },
+  {
+   "key": "Câu hỏi: Xin cho tôi về sớm. Nói thế nào?",
+   "say": "Câu hỏi: Xin cho tôi về sớm. Nói thế nào?"
+  },
+  {
+   "key": "Đáp án: {早く帰らせてください}.",
+   "say": "Đáp án: 早く帰らせてください."
+  },
+  {
+   "key": "Câu hỏi: Động từ {食べる|たべる} đổi sang thể sai khiến thành gì?",
+   "say": "Câu hỏi: Động từ 食べる đổi sang thể sai khiến thành gì?"
+  },
+  {
+   "key": "Đáp án: {食べさせる|たべさせる}.",
+   "say": "Đáp án: 食べさせる."
+  },
+  {
+   "key": "Câu hỏi: させていただきます nghĩa đen là gì?",
+   "say": "Câu hỏi: させていただきます nghĩa đen là gì?"
+  },
+  {
+   "key": "Đáp án: Tôi nhận ân huệ được cho phép làm.",
+   "say": "Đáp án: Tôi nhận ân huệ được cho phép làm."
+  },
+  {
+   "key": "Một, せる・させる vừa là bắt làm, vừa là cho phép làm. Ngữ cảnh quyết định.",
+   "say": "Một, せる・させる vừa là bắt làm, vừa là cho phép làm. Ngữ cảnh quyết định."
+  },
+  {
+   "key": "Hai, させてください: xin cho phép tôi làm.",
+   "say": "Hai, させてください: xin cho phép tôi làm."
+  },
+  {
+   "key": "Ba, させていただく: tôi xin phép làm. Lịch sự, nhưng dùng nhiều quá sẽ thừa.",
+   "say": "Ba, させていただく: tôi xin phép làm. Lịch sự, nhưng dùng nhiều quá sẽ thừa."
+  },
+  {
+   "key": "Trước khi học, nhắc nhanh bài trước: Sai khiến: bắt làm hay cho phép.",
+   "say": "Trước khi học, nhắc nhanh bài trước: Sai khiến: bắt làm hay cho phép."
+  },
+  {
+   "key": "Câu này rất nhiều người sai. Để trả lời, ta cần biết kính ngữ có hai hướng.",
+   "say": "Câu này rất nhiều người sai. Để trả lời, ta cần biết kính ngữ có hai hướng."
+  },
+  {
+   "key": "{尊敬語|そんけいご} nâng hành động của người khác lên.",
+   "say": "尊敬語 nâng hành động của người khác lên."
+  },
+  {
+   "key": "{謙譲語|けんじょうご} hạ hành động của chính mình xuống.",
+   "say": "謙譲語 hạ hành động của chính mình xuống."
+  },
+  {
+   "key": "Cùng là việc đến: khách đến thì nói {いらっしゃる}, còn mình đến thì nói {参る|まいる} hoặc {伺う|うかがう}.",
+   "say": "Cùng là việc đến: khách đến thì nói いらっしゃる, còn mình đến thì nói 参る hoặc 伺う."
+  },
+  {
+   "key": "Đúng vậy.",
+   "say": "Đúng vậy."
+  },
+  {
+   "key": "Việc của đối phương thì nâng lên. Việc của mình thì hạ xuống.",
+   "say": "Việc của đối phương thì nâng lên. Việc của mình thì hạ xuống."
+  },
+  {
+   "key": "Trong bài hẹn lịch gặp, đối tác nói {お店に伺いたいのですが}. Họ hạ mình, vì đến cửa hàng của em là việc của họ.",
+   "say": "Trong bài hẹn lịch gặp, đối tác nói お店に伺いたいのですが. Họ hạ mình, vì đến cửa hàng của em là việc của họ."
+  },
+  {
+   "key": "Khi nói về việc khách sẽ đến, hãy dùng {お越しになる|おこしになる} hoặc {いらっしゃる}.",
+   "say": "Khi nói về việc khách sẽ đến, hãy dùng お越しになる hoặc いらっしゃる."
+  },
+  {
+   "key": "Sai, vì em đang bắt khách hạ mình. Hãy nói {お越しください|おこしください}.",
+   "say": "Sai, vì em đang bắt khách hạ mình. Hãy nói お越しください."
+  },
+  {
+   "key": "伺う: tôi đến hoặc tôi hỏi, khiêm nhường. Chỉ dùng cho việc của mình.",
+   "say": "伺う: tôi đến hoặc tôi hỏi, khiêm nhường. Chỉ dùng cho việc của mình."
+  },
+  {
+   "key": "Giờ trả lời câu hỏi lúc đầu. Với người ngoài, sếp của em cũng là người nhà.",
+   "say": "Giờ trả lời câu hỏi lúc đầu. Với người ngoài, sếp của em cũng là người nhà."
+  },
+  {
+   "key": "Nên không nói {オーナーはいらっしゃいません}, mà nói {オーナーはただいま席を外しております}.",
+   "say": "Nên không nói オーナーはいらっしゃいません, mà nói オーナーはただいま席を外しております."
+  },
+  {
+   "key": "Tiếng Việt không có điều này. Trước mặt khách, ta vẫn gọi sếp một cách kính trọng.",
+   "say": "Tiếng Việt không có điều này. Trước mặt khách, ta vẫn gọi sếp một cách kính trọng."
+  },
+  {
+   "key": "Thì ra là thế: tiếng Nhật chia người trong và người ngoài. Với người ngoài, cả quán mình là một phía, cùng hạ xuống.",
+   "say": "Thì ra là thế: tiếng Nhật chia người trong và người ngoài. Với người ngoài, cả quán mình là một phía, cùng hạ xuống."
+  },
+  {
+   "key": "Nói với người ngoài, sếp mình cũng là người nhà: không dùng kính ngữ cho sếp.",
+   "say": "Nói với người ngoài, sếp mình cũng là người nhà: không dùng kính ngữ cho sếp."
+  },
+  {
+   "key": "Câu hỏi: Khách đến cửa hàng. Dùng いらっしゃる hay {伺う|うかがう}?",
+   "say": "Câu hỏi: Khách đến cửa hàng. Dùng いらっしゃる hay 伺う?"
+  },
+  {
+   "key": "Đáp án: {いらっしゃる}.",
+   "say": "Đáp án: いらっしゃる."
+  },
+  {
+   "key": "Câu hỏi: Mình sẽ đến công ty đối tác. Dùng いらっしゃる hay {伺う|うかがう}?",
+   "say": "Câu hỏi: Mình sẽ đến công ty đối tác. Dùng いらっしゃる hay 伺う?"
+  }
+ ]
+}

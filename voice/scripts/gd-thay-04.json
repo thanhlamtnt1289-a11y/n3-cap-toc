@@ -1,0 +1,239 @@
+{
+ "voice": "thay",
+ "lang": "vi",
+ "kana": false,
+ "lines": [
+  {
+   "key": "Đáp án: {伺う|うかがう}.",
+   "say": "Đáp án: 伺う."
+  },
+  {
+   "key": "Câu hỏi: Chủ quán vắng, đối tác gọi hỏi. Nói thế nào?",
+   "say": "Câu hỏi: Chủ quán vắng, đối tác gọi hỏi. Nói thế nào?"
+  },
+  {
+   "key": "Đáp án: {オーナーはただいま席を外しております}.",
+   "say": "Đáp án: オーナーはただいま席を外しております."
+  },
+  {
+   "key": "Một, Việc của đối phương thì nâng lên. Việc của mình thì hạ xuống.",
+   "say": "Một, Việc của đối phương thì nâng lên. Việc của mình thì hạ xuống."
+  },
+  {
+   "key": "Hai, 伺う: tôi đến hoặc tôi hỏi, khiêm nhường. Chỉ dùng cho việc của mình.",
+   "say": "Hai, 伺う: tôi đến hoặc tôi hỏi, khiêm nhường. Chỉ dùng cho việc của mình."
+  },
+  {
+   "key": "Ba, Nói với người ngoài, sếp mình cũng là người nhà: không dùng kính ngữ cho sếp.",
+   "say": "Ba, Nói với người ngoài, sếp mình cũng là người nhà: không dùng kính ngữ cho sếp."
+  },
+  {
+   "key": "Trước khi học, nhắc nhanh bài trước: Kính ngữ với đối tác: nâng người, hạ mình.",
+   "say": "Trước khi học, nhắc nhanh bài trước: Kính ngữ với đối tác: nâng người, hạ mình."
+  },
+  {
+   "key": "Vì câu đó là lời chào trong công việc, không cần hiểu theo nghĩa đen.",
+   "say": "Vì câu đó là lời chào trong công việc, không cần hiểu theo nghĩa đen."
+  },
+  {
+   "key": "Nghĩa đen là luôn được anh chị giúp đỡ. Thực tế nó giống như xin chào khi làm việc.",
+   "say": "Nghĩa đen là luôn được anh chị giúp đỡ. Thực tế nó giống như xin chào khi làm việc."
+  },
+  {
+   "key": "Nếu muốn chính xác cho lần đầu, có thể nói {はじめてご連絡いたします}.",
+   "say": "Nếu muốn chính xác cho lần đầu, có thể nói はじめてご連絡いたします."
+  },
+  {
+   "key": "Có, như chữ kính gửi trong email. Không ai hiểu theo nghĩa đen là gửi một cách kính trọng.",
+   "say": "Có, như chữ kính gửi trong email. Không ai hiểu theo nghĩa đen là gửi một cách kính trọng."
+  },
+  {
+   "key": "お世話になっております là lời chào trong công việc, không cần hiểu theo nghĩa đen.",
+   "say": "お世話になっております là lời chào trong công việc, không cần hiểu theo nghĩa đen."
+  },
+  {
+   "key": "Khi nhờ vả, tiếng Nhật có nhiều nấc, càng dài càng lịch sự.",
+   "say": "Khi nhờ vả, tiếng Nhật có nhiều nấc, càng dài càng lịch sự."
+  },
+  {
+   "key": "{送ってください}. Gửi giúp tôi. Dùng với nhân viên.",
+   "say": "送ってください. Gửi giúp tôi. Dùng với nhân viên."
+  },
+  {
+   "key": "{送ってもらえますか}. Gửi giúp được không, thân mật hơn.",
+   "say": "送ってもらえますか. Gửi giúp được không, thân mật hơn."
+  },
+  {
+   "key": "{送っていただけますか}. Lịch sự, dùng với đối tác.",
+   "say": "送っていただけますか. Lịch sự, dùng với đối tác."
+  },
+  {
+   "key": "{送っていただけますでしょうか}. Rất lịch sự, hợp để viết email.",
+   "say": "送っていただけますでしょうか. Rất lịch sự, hợp để viết email."
+  },
+  {
+   "key": "Càng dài càng lịch sự: てください, てもらえますか, ていただけますか, ていただけますでしょうか.",
+   "say": "Càng dài càng lịch sự: てください, てもらえますか, ていただけますか, ていただけますでしょうか."
+  },
+  {
+   "key": "Người Nhật còn đặt một câu đệm trước khi nhờ, gọi là {クッション言葉|くっしょんことば}.",
+   "say": "Người Nhật còn đặt một câu đệm trước khi nhờ, gọi là クッション言葉."
+  },
+  {
+   "key": "{恐れ入りますが|おそれいりますが}, {お手数ですが|おてすうですが}, {申し訳ありませんが|もうしわけありませんが}.",
+   "say": "恐れ入りますが, お手数ですが, 申し訳ありませんが."
+  },
+  {
+   "key": "Ví dụ ở kho hàng: {お手数ですが、こちらにサインをお願いします}. Phiền anh ký vào đây giúp.",
+   "say": "Ví dụ ở kho hàng: お手数ですが、こちらにサインをお願いします. Phiền anh ký vào đây giúp."
+  },
+  {
+   "key": "Đúng. Câu đệm giống như gõ cửa trước khi bước vào phòng.",
+   "say": "Đúng. Câu đệm giống như gõ cửa trước khi bước vào phòng."
+  },
+  {
+   "key": "Đặt một câu đệm trước lời nhờ để câu nghe mềm hơn.",
+   "say": "Đặt một câu đệm trước lời nhờ để câu nghe mềm hơn."
+  },
+  {
+   "key": "Câu hỏi: Câu nào lịch sự nhất: {送ってください} hay {送っていただけますでしょうか}?",
+   "say": "Câu hỏi: Câu nào lịch sự nhất: 送ってください hay 送っていただけますでしょうか?"
+  },
+  {
+   "key": "Đáp án: {送っていただけますでしょうか}.",
+   "say": "Đáp án: 送っていただけますでしょうか."
+  },
+  {
+   "key": "Câu hỏi: Câu đệm tiếng Nhật gọi là gì?",
+   "say": "Câu hỏi: Câu đệm tiếng Nhật gọi là gì?"
+  },
+  {
+   "key": "Đáp án: {クッション言葉|くっしょんことば}.",
+   "say": "Đáp án: クッション言葉."
+  },
+  {
+   "key": "Câu hỏi: お世話になっております có cần hiểu theo nghĩa đen không?",
+   "say": "Câu hỏi: お世話になっております có cần hiểu theo nghĩa đen không?"
+  },
+  {
+   "key": "Đáp án: Không. Đó là lời chào trong công việc.",
+   "say": "Đáp án: Không. Đó là lời chào trong công việc."
+  },
+  {
+   "key": "Một, お世話になっております là lời chào trong công việc, không cần hiểu theo nghĩa đen.",
+   "say": "Một, お世話になっております là lời chào trong công việc, không cần hiểu theo nghĩa đen."
+  },
+  {
+   "key": "Hai, Càng dài càng lịch sự: てください, てもらえますか, ていただけますか, ていただけますでしょうか.",
+   "say": "Hai, Càng dài càng lịch sự: てください, てもらえますか, ていただけますか, ていただけますでしょうか."
+  },
+  {
+   "key": "Ba, Đặt một câu đệm trước lời nhờ để câu nghe mềm hơn.",
+   "say": "Ba, Đặt một câu đệm trước lời nhờ để câu nghe mềm hơn."
+  },
+  {
+   "key": "Trước khi học, nhắc nhanh bài trước: Câu đệm và nấc lịch sự khi nhờ vả.",
+   "say": "Trước khi học, nhắc nhanh bài trước: Câu đệm và nấc lịch sự khi nhờ vả."
+  },
+  {
+   "key": "Trước hết, tiếng Nhật có nhiều cách xin lỗi.",
+   "say": "Trước hết, tiếng Nhật có nhiều cách xin lỗi."
+  },
+  {
+   "key": "{すみません} dùng cho việc nhỏ, hoặc để gọi người khác.",
+   "say": "すみません dùng cho việc nhỏ, hoặc để gọi người khác."
+  },
+  {
+   "key": "{失礼しました} dùng khi lỡ làm phiền nhẹ.",
+   "say": "失礼しました dùng khi lỡ làm phiền nhẹ."
+  },
+  {
+   "key": "{申し訳ありません}, và lịch sự hơn là {申し訳ございません}, dùng khi mình thật sự có lỗi với khách.",
+   "say": "申し訳ありません, và lịch sự hơn là 申し訳ございません, dùng khi mình thật sự có lỗi với khách."
+  },
+  {
+   "key": "Khi có sự cố thì đúng vậy.",
+   "say": "Khi có sự cố thì đúng vậy."
+  },
+  {
+   "key": "すみません cho việc nhỏ. 申し訳ございません khi mình thật sự có lỗi với khách.",
+   "say": "すみません cho việc nhỏ. 申し訳ございません khi mình thật sự có lỗi với khách."
+  },
+  {
+   "key": "Khi khách phàn nàn, người Nhật thường đi theo bốn bước.",
+   "say": "Khi khách phàn nàn, người Nhật thường đi theo bốn bước."
+  },
+  {
+   "key": "Một, xin lỗi về sự bất tiện: {ご迷惑をおかけして申し訳ございません}.",
+   "say": "Một, xin lỗi về sự bất tiện: ご迷惑をおかけして申し訳ございません."
+  },
+  {
+   "key": "Hai, xác nhận lại: {ご注文の内容を確認いたします}.",
+   "say": "Hai, xác nhận lại: ご注文の内容を確認いたします."
+  },
+  {
+   "key": "Ba, xử lý ngay: {すぐにお作り直しいたします}.",
+   "say": "Ba, xử lý ngay: すぐにお作り直しいたします."
+  },
+  {
+   "key": "Bốn, hứa tránh lặp lại: {今後このようなことがないよう、気をつけます}.",
+   "say": "Bốn, hứa tránh lặp lại: 今後このようなことがないよう、気をつけます."
+  },
+  {
+   "key": "Khi có khiếu nại: xin lỗi trước, xác nhận, xử lý, rồi hứa tránh lặp lại.",
+   "say": "Khi có khiếu nại: xin lỗi trước, xác nhận, xử lý, rồi hứa tránh lặp lại."
+  },
+  {
+   "key": "Giờ trả lời câu hỏi lúc đầu: có, người Nhật xin lỗi trước, kể cả khi chưa rõ ai sai.",
+   "say": "Giờ trả lời câu hỏi lúc đầu: có, người Nhật xin lỗi trước, kể cả khi chưa rõ ai sai."
+  },
+  {
+   "key": "Không. Xin lỗi vì sự bất tiện chỉ để làm dịu cảm xúc của khách. Người Việt hay ngại xin lỗi vì sợ bị coi là nhận lỗi.",
+   "say": "Không. Xin lỗi vì sự bất tiện chỉ để làm dịu cảm xúc của khách. Người Việt hay ngại xin lỗi vì sợ bị coi là nhận lỗi."
+  },
+  {
+   "key": "Cuối cùng, cảm ơn khách đã báo: {ご指摘ありがとうございました}. Khách sẽ ra về với cảm giác được tôn trọng.",
+   "say": "Cuối cùng, cảm ơn khách đã báo: ご指摘ありがとうございました. Khách sẽ ra về với cảm giác được tôn trọng."
+  },
+  {
+   "key": "Xin lỗi vì sự bất tiện chưa phải nhận lỗi. Kết thúc bằng lời cảm ơn khách đã báo.",
+   "say": "Xin lỗi vì sự bất tiện chưa phải nhận lỗi. Kết thúc bằng lời cảm ơn khách đã báo."
+  },
+  {
+   "key": "Câu hỏi: Lỡ làm phiền nhẹ, nói gì?",
+   "say": "Câu hỏi: Lỡ làm phiền nhẹ, nói gì?"
+  },
+  {
+   "key": "Đáp án: {失礼しました}.",
+   "say": "Đáp án: 失礼しました."
+  },
+  {
+   "key": "Câu hỏi: Bước đầu tiên khi khách phàn nàn là gì?",
+   "say": "Câu hỏi: Bước đầu tiên khi khách phàn nàn là gì?"
+  },
+  {
+   "key": "Đáp án: Xin lỗi về sự bất tiện. {ご迷惑をおかけして申し訳ございません}.",
+   "say": "Đáp án: Xin lỗi về sự bất tiện. ご迷惑をおかけして申し訳ございません."
+  },
+  {
+   "key": "Câu hỏi: Xin lỗi vì sự bất tiện có phải là nhận hết lỗi không?",
+   "say": "Câu hỏi: Xin lỗi vì sự bất tiện có phải là nhận hết lỗi không?"
+  },
+  {
+   "key": "Đáp án: Không, chỉ để làm dịu cảm xúc của khách.",
+   "say": "Đáp án: Không, chỉ để làm dịu cảm xúc của khách."
+  },
+  {
+   "key": "Một, すみません cho việc nhỏ. 申し訳ございません khi mình thật sự có lỗi với khách.",
+   "say": "Một, すみません cho việc nhỏ. 申し訳ございません khi mình thật sự có lỗi với khách."
+  },
+  {
+   "key": "Hai, Khi có khiếu nại: xin lỗi trước, xác nhận, xử lý, rồi hứa tránh lặp lại.",
+   "say": "Hai, Khi có khiếu nại: xin lỗi trước, xác nhận, xử lý, rồi hứa tránh lặp lại."
+  },
+  {
+   "key": "Ba, Xin lỗi vì sự bất tiện chưa phải nhận lỗi. Kết thúc bằng lời cảm ơn khách đã báo.",
+   "say": "Ba, Xin lỗi vì sự bất tiện chưa phải nhận lỗi. Kết thúc bằng lời cảm ơn khách đã báo."
+  }
+ ]
+}

@@ -1,0 +1,251 @@
+{
+ "voice": "thay",
+ "lang": "vi",
+ "kana": false,
+ "lines": [
+  {
+   "key": "Một, Hán Việt có đuôi -ng, -nh thì âm On thường kết thúc bằng ウ hoặc イ.",
+   "say": "Một, Hán Việt có đuôi -ng, -nh thì âm On thường kết thúc bằng ウ hoặc イ."
+  },
+  {
+   "key": "Hai, Đuôi -c, -ch thì âm On kết thúc bằng ク hoặc キ.",
+   "say": "Hai, Đuôi -c, -ch thì âm On kết thúc bằng ク hoặc キ."
+  },
+  {
+   "key": "Ba, Phụ âm đầu h, kh thường thành hàng カ hoặc ガ. Ph thường thành hàng ハ.",
+   "say": "Ba, Phụ âm đầu h, kh thường thành hàng カ hoặc ガ. Ph thường thành hàng ハ."
+  },
+  {
+   "key": "Trước khi học, nhắc nhanh bài trước: Từ âm Hán Việt đoán âm On.",
+   "say": "Trước khi học, nhắc nhanh bài trước: Từ âm Hán Việt đoán âm On."
+  },
+  {
+   "key": "Muốn hiểu, em chỉ cần nhớ một cặp: {する} và {なる}.",
+   "say": "Muốn hiểu, em chỉ cần nhớ một cặp: する và なる."
+  },
+  {
+   "key": "{する} là làm, có người chủ động. {なる} là trở thành, tự nó diễn ra.",
+   "say": "する là làm, có người chủ động. なる là trở thành, tự nó diễn ra."
+  },
+  {
+   "key": "Tiếng Việt cũng vậy: tôi làm cho phòng sạch, khác với phòng trở nên sạch.",
+   "say": "Tiếng Việt cũng vậy: tôi làm cho phòng sạch, khác với phòng trở nên sạch."
+  },
+  {
+   "key": "する: có người chủ động làm. なる: tự nó thành ra như vậy.",
+   "say": "する: có người chủ động làm. なる: tự nó thành ra như vậy."
+  },
+  {
+   "key": "Đúng. Nên {ようにする} là mình cố gắng tạo thói quen.",
+   "say": "Đúng. Nên ようにする là mình cố gắng tạo thói quen."
+  },
+  {
+   "key": "{毎日野菜を食べるようにしています}. Tôi cố gắng ăn rau mỗi ngày.",
+   "say": "毎日野菜を食べるようにしています. Tôi cố gắng ăn rau mỗi ngày."
+  },
+  {
+   "key": "Còn {ようになる} là kết quả đã thay đổi: trước không được, giờ đã được.",
+   "say": "Còn ようになる là kết quả đã thay đổi: trước không được, giờ đã được."
+  },
+  {
+   "key": "{日本語の電話に出られるようになりました}. Giờ tôi đã nghe được điện thoại tiếng Nhật.",
+   "say": "日本語の電話に出られるようになりました. Giờ tôi đã nghe được điện thoại tiếng Nhật."
+  },
+  {
+   "key": "Đúng vậy, như {読める}, {話せる}, {出られる}.",
+   "say": "Đúng vậy, như 読める, 話せる, 出られる."
+  },
+  {
+   "key": "ようにする: mình cố gắng. ようになる: kết quả đã thay đổi.",
+   "say": "ようにする: mình cố gắng. ようになる: kết quả đã thay đổi."
+  },
+  {
+   "key": "Cùng một cách nghĩ. {ことにする} là tôi tự quyết.",
+   "say": "Cùng một cách nghĩ. ことにする là tôi tự quyết."
+  },
+  {
+   "key": "{来月からタバコをやめることにしました}. Tôi đã quyết định bỏ thuốc lá.",
+   "say": "来月からタバコをやめることにしました. Tôi đã quyết định bỏ thuốc lá."
+  },
+  {
+   "key": "{ことになる} là được quyết định, không phải do tôi.",
+   "say": "ことになる là được quyết định, không phải do tôi."
+  },
+  {
+   "key": "{来月からセントレア店に異動することになりました}. Tháng sau tôi chuyển sang cửa hàng ở Centrair. Người quyết là công ty.",
+   "say": "来月からセントレア店に異動することになりました. Tháng sau tôi chuyển sang cửa hàng ở Centrair. Người quyết là công ty."
+  },
+  {
+   "key": "ことにする: tôi quyết. ことになる: được quyết định, không phải do tôi.",
+   "say": "ことにする: tôi quyết. ことになる: được quyết định, không phải do tôi."
+  },
+  {
+   "key": "Người Nhật vẫn hay nói {ことになりました}. Nghe khiêm tốn, như thể mọi chuyện đã được sắp đặt, không khoe quyết định của mình.",
+   "say": "Người Nhật vẫn hay nói ことになりました. Nghe khiêm tốn, như thể mọi chuyện đã được sắp đặt, không khoe quyết định của mình."
+  },
+  {
+   "key": "Còn lỗi người Việt hay mắc là dùng {ようになる} để nói quyết tâm.",
+   "say": "Còn lỗi người Việt hay mắc là dùng ようになる để nói quyết tâm."
+  },
+  {
+   "key": "Muốn nói tôi sẽ cố gắng, hãy dùng {ようにします}.",
+   "say": "Muốn nói tôi sẽ cố gắng, hãy dùng ようにします."
+  },
+  {
+   "key": "Báo tin với cấp trên hay khách, người Nhật thích dùng ことになりました.",
+   "say": "Báo tin với cấp trên hay khách, người Nhật thích dùng ことになりました."
+  },
+  {
+   "key": "Câu hỏi: Tôi cố gắng đi ngủ sớm. Dùng ようにする hay ようになる?",
+   "say": "Câu hỏi: Tôi cố gắng đi ngủ sớm. Dùng ようにする hay ようになる?"
+  },
+  {
+   "key": "Đáp án: {ようにする}. {早く寝るようにしています}.",
+   "say": "Đáp án: ようにする. 早く寝るようにしています."
+  },
+  {
+   "key": "Câu hỏi: Công ty quyết định cho tôi chuyển chỗ làm. Dùng ことにする hay ことになる?",
+   "say": "Câu hỏi: Công ty quyết định cho tôi chuyển chỗ làm. Dùng ことにする hay ことになる?"
+  },
+  {
+   "key": "Đáp án: {ことになる}.",
+   "say": "Đáp án: ことになる."
+  },
+  {
+   "key": "Câu hỏi: する và なる, cái nào có người chủ động làm?",
+   "say": "Câu hỏi: する và なる, cái nào có người chủ động làm?"
+  },
+  {
+   "key": "Đáp án: {する}.",
+   "say": "Đáp án: する."
+  },
+  {
+   "key": "Một, する: có người chủ động làm. なる: tự nó thành ra như vậy.",
+   "say": "Một, する: có người chủ động làm. なる: tự nó thành ra như vậy."
+  },
+  {
+   "key": "Hai, ことにする: tôi quyết. ことになる: được quyết định, không phải do tôi.",
+   "say": "Hai, ことにする: tôi quyết. ことになる: được quyết định, không phải do tôi."
+  },
+  {
+   "key": "Ba, Báo tin với cấp trên hay khách, người Nhật thích dùng ことになりました.",
+   "say": "Ba, Báo tin với cấp trên hay khách, người Nhật thích dùng ことになりました."
+  },
+  {
+   "key": "Trước khi học, nhắc nhanh bài trước: する và なる: ai quyết định?.",
+   "say": "Trước khi học, nhắc nhanh bài trước: する và なる: ai quyết định?."
+  },
+  {
+   "key": "Bí mật nằm ở chỗ em có tự điều khiển được hành động đó không.",
+   "say": "Bí mật nằm ở chỗ em có tự điều khiển được hành động đó không."
+  },
+  {
+   "key": "{ために} đi với hành động mình chủ động làm được.",
+   "say": "ために đi với hành động mình chủ động làm được."
+  },
+  {
+   "key": "{家を買うために貯金しています}. Mua nhà là việc mình chủ động quyết.",
+   "say": "家を買うために貯金しています. Mua nhà là việc mình chủ động quyết."
+  },
+  {
+   "key": "Ở sân bay: {荷物を運ぶために台車を使います}. Dùng xe đẩy để chở hành lý.",
+   "say": "Ở sân bay: 荷物を運ぶために台車を使います. Dùng xe đẩy để chở hành lý."
+  },
+  {
+   "key": "ために: đi với hành động mình chủ động làm được.",
+   "say": "ために: đi với hành động mình chủ động làm được."
+  },
+  {
+   "key": "{ように} đi với việc mình không tự điều khiển được: động từ khả năng, dạng phủ định, hay trạng thái.",
+   "say": "ように đi với việc mình không tự điều khiển được: động từ khả năng, dạng phủ định, hay trạng thái."
+  },
+  {
+   "key": "{忘れないようにメモします}. Ghi chú để không quên. Quên không phải việc mình chủ động làm.",
+   "say": "忘れないようにメモします. Ghi chú để không quên. Quên không phải việc mình chủ động làm."
+  },
+  {
+   "key": "{お客様に聞こえるように大きな声で言います}. Nói to để khách nghe được.",
+   "say": "お客様に聞こえるように大きな声で言います. Nói to để khách nghe được."
+  },
+  {
+   "key": "ように: đi với động từ khả năng, dạng phủ định, hay trạng thái mình không điều khiển được.",
+   "say": "ように: đi với động từ khả năng, dạng phủ định, hay trạng thái mình không điều khiển được."
+  },
+  {
+   "key": "Người Nhật vẫn hiểu, nhưng nghe không tự nhiên. Tiếng Việt chỉ có một chữ để, nên người Việt hay dùng ために cho mọi trường hợp.",
+   "say": "Người Nhật vẫn hiểu, nhưng nghe không tự nhiên. Tiếng Việt chỉ có một chữ để, nên người Việt hay dùng ために cho mọi trường hợp."
+  },
+  {
+   "key": "Mẹo: thấy {ない}, hay động từ khả năng như {話せる}, {見える}, {聞こえる}, thì chọn {ように}.",
+   "say": "Mẹo: thấy ない, hay động từ khả năng như 話せる, 見える, 聞こえる, thì chọn ように."
+  },
+  {
+   "key": "Ở quán, em có thể nói với nhân viên: {お客様を待たせないように、早めに準備しましょう}.",
+   "say": "Ở quán, em có thể nói với nhân viên: お客様を待たせないように、早めに準備しましょう."
+  },
+  {
+   "key": "Thấy ない, động từ khả năng, 見える, 聞こえる thì nghĩ ngay đến ように.",
+   "say": "Thấy ない, động từ khả năng, 見える, 聞こえる thì nghĩ ngay đến ように."
+  },
+  {
+   "key": "Câu hỏi: Ghi chú để không quên. Dùng ために hay ように?",
+   "say": "Câu hỏi: Ghi chú để không quên. Dùng ために hay ように?"
+  },
+  {
+   "key": "Đáp án: {ように}. {忘れないようにメモします}.",
+   "say": "Đáp án: ように. 忘れないようにメモします."
+  },
+  {
+   "key": "Câu hỏi: Tiết kiệm để mua nhà. Dùng ために hay ように?",
+   "say": "Câu hỏi: Tiết kiệm để mua nhà. Dùng ために hay ように?"
+  },
+  {
+   "key": "Đáp án: {ために}.",
+   "say": "Đáp án: ために."
+  },
+  {
+   "key": "Câu hỏi: Thấy động từ khả năng như 話せる thì chọn gì?",
+   "say": "Câu hỏi: Thấy động từ khả năng như 話せる thì chọn gì?"
+  },
+  {
+   "key": "Đáp án: {ように}.",
+   "say": "Đáp án: ように."
+  },
+  {
+   "key": "Một, ために: đi với hành động mình chủ động làm được.",
+   "say": "Một, ために: đi với hành động mình chủ động làm được."
+  },
+  {
+   "key": "Hai, ように: đi với động từ khả năng, dạng phủ định, hay trạng thái mình không điều khiển được.",
+   "say": "Hai, ように: đi với động từ khả năng, dạng phủ định, hay trạng thái mình không điều khiển được."
+  },
+  {
+   "key": "Ba, Thấy ない, động từ khả năng, 見える, 聞こえる thì nghĩ ngay đến ように.",
+   "say": "Ba, Thấy ない, động từ khả năng, 見える, 聞こえる thì nghĩ ngay đến ように."
+  },
+  {
+   "key": "Trước khi học, nhắc nhanh bài trước: ために và ように: để làm gì.",
+   "say": "Trước khi học, nhắc nhanh bài trước: ために và ように: để làm gì."
+  },
+  {
+   "key": "Trước tiên học cách chia, rất đều.",
+   "say": "Trước tiên học cách chia, rất đều."
+  },
+  {
+   "key": "Nhóm một, đổi đuôi sang hàng あ rồi thêm {れる}: {言う|いう} thành {言われる|いわれる}, {呼ぶ|よぶ} thành {呼ばれる|よばれる}.",
+   "say": "Nhóm một, đổi đuôi sang hàng あ rồi thêm れる: 言う thành 言われる, 呼ぶ thành 呼ばれる."
+  },
+  {
+   "key": "Nhóm hai thêm {られる}: {食べる|たべる} thành {食べられる|たべられる}. Còn {する} thành {される}, {来る|くる} thành {来られる|こられる}.",
+   "say": "Nhóm hai thêm られる: 食べる thành 食べられる. Còn する thành される, 来る thành 来られる."
+  },
+  {
+   "key": "Đúng, với nhóm hai thì hai thể giống hệt nhau. Phải dựa vào ngữ cảnh. Có trợ từ {に} chỉ người làm thì thường là bị động.",
+   "say": "Đúng, với nhóm hai thì hai thể giống hệt nhau. Phải dựa vào ngữ cảnh. Có trợ từ に chỉ người làm thì thường là bị động."
+  },
+  {
+   "key": "Nhóm 1: đuôi hàng あ + れる. Nhóm 2: られる. する thành される.",
+   "say": "Nhóm 1: đuôi hàng あ + れる. Nhóm 2: られる. する thành される."
+  }
+ ]
+}
